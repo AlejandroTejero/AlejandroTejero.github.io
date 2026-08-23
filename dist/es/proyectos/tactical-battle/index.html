@@ -194,8 +194,96 @@
     </div>
   </div>
 
+  
+  <section class="seccion-resultados reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Resultados</p>
+      <ul class="rejilla-resultados">
+        
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/TacticalBattle/paso3.png" alt="El turno del atacante" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="El turno del atacante" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/TacticalBattle/paso3.png" alt="El turno del atacante">
+        </div>
+      </div>
+      <p class="resultado__titulo">El turno del atacante</p>
+      <p class="resultado__descripcion">Equipo posicionado en el tablero 4x4 y menu de acciones, con las habilidades propias de cada personaje.</p>
+    </li>
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/TacticalBattle/paso1.png" alt="El disparo del Francotirador" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="El disparo del Francotirador" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/TacticalBattle/paso1.png" alt="El disparo del Francotirador">
+        </div>
+      </div>
+      <p class="resultado__titulo">El disparo del Francotirador</p>
+      <p class="resultado__descripcion">Accion elegida y resuelta por el servidor: el Medico rival es alcanzado y eliminado.</p>
+    </li>
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/TacticalBattle/paso2.png" alt="La partida vista desde el otro cliente" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="La partida vista desde el otro cliente" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/TacticalBattle/paso2.png" alt="La partida vista desde el otro cliente">
+        </div>
+      </div>
+      <p class="resultado__titulo">La partida vista desde el otro cliente</p>
+      <p class="resultado__descripcion">El terminal del rival (Sergio), conectado al mismo servidor por su propio socket, esperando su turno.</p>
+    </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="seccion-diagrama reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Arquitectura</p>
+
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador " data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/diagramas/tacticalbattle_diagram.png" alt="Diagrama de arquitectura — Tactical Battle" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — Tactical Battle" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/diagramas/tacticalbattle_diagram.png" alt="Diagrama de arquitectura — Tactical Battle">
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
   <div class="contenedor">
-    <details class="readme-proyecto reveal" open data-readme-key="readme-tactical-battle">
+    <details class="readme-proyecto reveal" data-readme-key="readme-tactical-battle">
       <summary class="readme-proyecto__resumen">
         <span>Ver README del repositorio</span>
         <span class="readme-proyecto__flecha" aria-hidden="true">↓</span>
@@ -280,25 +368,6 @@ python3 cliente.py 127.0.0.1 5001
 </div>
     </details>
   </div>
-
-  
-  <section class="seccion-diagrama reveal">
-    <div class="contenedor">
-      <p class="etiqueta-seccion">Arquitectura</p>
-
-      <button type="button" class="diagrama__disparador" data-diagrama-abrir aria-haspopup="dialog">
-        <img src="/img/diagramas/tacticalbattle_diagram.png" alt="Diagrama de arquitectura — Tactical Battle" loading="lazy">
-        <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
-      </button>
-
-      <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — Tactical Battle" aria-hidden="true">
-        <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-        <img src="/img/diagramas/tacticalbattle_diagram.png" alt="Diagrama de arquitectura — Tactical Battle">
-      </div>
-    </div>
-  </section>
 
 </article>
   </main>

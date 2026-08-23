@@ -194,8 +194,96 @@
     </div>
   </div>
 
+  
+  <section class="seccion-resultados reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Results</p>
+      <ul class="rejilla-resultados">
+        
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/RepoAnalyzer/dependencias.png" alt="Dependency status" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Enlarge</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Dependency status" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Close">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/RepoAnalyzer/dependencias.png" alt="Dependency status">
+        </div>
+      </div>
+      <p class="resultado__titulo">Dependency status</p>
+      <p class="resultado__descripcion">Real analysis of the httpx repository: each dependency classified by how outdated it is compared to its latest PyPI version.</p>
+    </li>
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/RepoAnalyzer/autores-activos.png" alt="Active authors per week" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Enlarge</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Active authors per week" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Close">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/RepoAnalyzer/autores-activos.png" alt="Active authors per week">
+        </div>
+      </div>
+      <p class="resultado__titulo">Active authors per week</p>
+      <p class="resultado__descripcion">Weekly evolution of the number of distinct people committing to the repository.</p>
+    </li>
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/RepoAnalyzer/busfactor.png" alt="Bus factor evolution" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Enlarge</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Bus factor evolution" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Close">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/RepoAnalyzer/busfactor.png" alt="Bus factor evolution">
+        </div>
+      </div>
+      <p class="resultado__titulo">Bus factor evolution</p>
+      <p class="resultado__descripcion">The minimum number of people who hold more than 50% of the project's knowledge, month by month.</p>
+    </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="seccion-diagrama reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Architecture</p>
+
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador " data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/diagramas/repoanalyzer_diagram.png" alt="Architecture diagram — Repo Analyzer" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Enlarge</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Architecture diagram — Repo Analyzer" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Close">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/diagramas/repoanalyzer_diagram.png" alt="Architecture diagram — Repo Analyzer">
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
   <div class="contenedor">
-    <details class="readme-proyecto reveal" open data-readme-key="readme-repo-analyzer">
+    <details class="readme-proyecto reveal" data-readme-key="readme-repo-analyzer">
       <summary class="readme-proyecto__resumen">
         <span>View repository README</span>
         <span class="readme-proyecto__flecha" aria-hidden="true">↓</span>
@@ -265,8 +353,6 @@ python3 -m extractor.dependency_extractor encode httpx
 </div>
     </details>
   </div>
-
-  
 
 </article>
   </main>

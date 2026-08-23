@@ -194,8 +194,96 @@
     </div>
   </div>
 
+  
+  <section class="seccion-resultados reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Resultados</p>
+      <ul class="rejilla-resultados">
+        
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/Invernadero/terminal-simulacion.png" alt="La simulacion funcionando de verdad" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="La simulacion funcionando de verdad" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/Invernadero/terminal-simulacion.png" alt="La simulacion funcionando de verdad">
+        </div>
+      </div>
+      <p class="resultado__titulo">La simulacion funcionando de verdad</p>
+      <p class="resultado__descripcion">Sesion real: login como usuario y lectura de los sensores de aire, temperatura y humedad con sus valores calculados.</p>
+    </li>
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/Invernadero/doxygen-bdsensores.png" alt="Documentacion generada con Doxygen" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Documentacion generada con Doxygen" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/Invernadero/doxygen-bdsensores.png" alt="Documentacion generada con Doxygen">
+        </div>
+      </div>
+      <p class="resultado__titulo">Documentacion generada con Doxygen</p>
+      <p class="resultado__descripcion">Diagrama de colaboracion y documentacion de metodos generados automaticamente a partir de los comentarios del codigo.</p>
+    </li>
+    <li class="resultado">
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador resultado__media" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/Invernadero/gdb-herencia.png" alt="Depuracion con GDB" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Depuracion con GDB" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/Invernadero/gdb-herencia.png" alt="Depuracion con GDB">
+        </div>
+      </div>
+      <p class="resultado__titulo">Depuracion con GDB</p>
+      <p class="resultado__descripcion">Comprobando con breakpoints como se construye la cadena de herencia entre Administrador y Usuario.</p>
+    </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="seccion-diagrama reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Arquitectura</p>
+
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador " data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/diagramas/invernadero_diagram.png" alt="Diagrama de arquitectura — Invernadero IoT" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — Invernadero IoT" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/diagramas/invernadero_diagram.png" alt="Diagrama de arquitectura — Invernadero IoT">
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
   <div class="contenedor">
-    <details class="readme-proyecto reveal" open data-readme-key="readme-invernadero">
+    <details class="readme-proyecto reveal" data-readme-key="readme-invernadero">
       <summary class="readme-proyecto__resumen">
         <span>Ver README del repositorio</span>
         <span class="readme-proyecto__flecha" aria-hidden="true">↓</span>
@@ -232,25 +320,6 @@ make
 </div>
     </details>
   </div>
-
-  
-  <section class="seccion-diagrama reveal">
-    <div class="contenedor">
-      <p class="etiqueta-seccion">Arquitectura</p>
-
-      <button type="button" class="diagrama__disparador" data-diagrama-abrir aria-haspopup="dialog">
-        <img src="/img/diagramas/invernadero_diagram.png" alt="Diagrama de arquitectura — Invernadero IoT" loading="lazy">
-        <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
-      </button>
-
-      <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — Invernadero IoT" aria-hidden="true">
-        <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-        <img src="/img/diagramas/invernadero_diagram.png" alt="Diagrama de arquitectura — Invernadero IoT">
-      </div>
-    </div>
-  </section>
 
 </article>
   </main>

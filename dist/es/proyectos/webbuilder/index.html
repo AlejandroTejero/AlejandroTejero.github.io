@@ -194,8 +194,74 @@
     </div>
   </div>
 
+  
+  <section class="seccion-resultados reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Resultados</p>
+      <ul class="rejilla-resultados">
+        
+    <li class="resultado">
+      <video class="resultado__media" controls preload="metadata" poster="/img/proyectos/WebBuilder/poster-pipeline.jpg" src="/video/proyectos/WebBuilder/pipeline.mp4"></video>
+      <p class="resultado__titulo">Generacion y despliegue automatico</p>
+      <p class="resultado__descripcion">El flujo completo: analisis de la API, generacion del proyecto Django y despliegue automatizado orquestado por n8n en un contenedor Docker.</p>
+    </li>
+    <li class="resultado">
+      <video class="resultado__media" controls preload="metadata" poster="/img/proyectos/WebBuilder/poster-edit-schema.jpg" src="/video/proyectos/WebBuilder/edit-schema.mp4"></video>
+      <p class="resultado__titulo">Edicion del esquema con vista previa</p>
+      <p class="resultado__descripcion">Ajuste de los campos detectados por la IA, con la vista previa del sitio actualizandose en tiempo real.</p>
+    </li>
+    <li class="resultado">
+      <video class="resultado__media" controls preload="metadata" poster="/img/proyectos/WebBuilder/poster-despliegue.jpg" src="/video/proyectos/WebBuilder/despliegue-local.mp4"></video>
+      <p class="resultado__titulo">El proyecto generado, funcionando de verdad</p>
+      <p class="resultado__descripcion">Un proyecto Django generado por WebBuilder arrancando en local, prueba de que el codigo generado es real y funcional.</p>
+    </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="seccion-diagrama reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Arquitectura</p>
+
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador " data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/diagramas/webbuilder_diagram.png" alt="Diagrama de arquitectura — WebBuilder" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — WebBuilder" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/diagramas/webbuilder_diagram.png" alt="Diagrama de arquitectura — WebBuilder">
+        </div>
+      </div>
+
+      
+      <div class="seccion-diagrama--mini">
+        <p class="etiqueta-seccion etiqueta-seccion--mini">Esquema de la base de datos</p>
+        
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador diagrama__disparador--mini" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/proyectos/WebBuilder/diagramaER.png" alt="Esquema de la base de datos — WebBuilder" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Esquema de la base de datos — WebBuilder" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/proyectos/WebBuilder/diagramaER.png" alt="Esquema de la base de datos — WebBuilder">
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
   <div class="contenedor">
-    <details class="readme-proyecto reveal" open data-readme-key="readme-webbuilder">
+    <details class="readme-proyecto reveal" data-readme-key="readme-webbuilder">
       <summary class="readme-proyecto__resumen">
         <span>Ver README del repositorio</span>
         <span class="readme-proyecto__flecha" aria-hidden="true">↓</span>
@@ -512,25 +578,6 @@ Trabajo de Fin de Grado 2025/2026 · Universidad Rey Juan Carlos</p>
 </div></div>
     </details>
   </div>
-
-  
-  <section class="seccion-diagrama reveal">
-    <div class="contenedor">
-      <p class="etiqueta-seccion">Arquitectura</p>
-
-      <button type="button" class="diagrama__disparador" data-diagrama-abrir aria-haspopup="dialog">
-        <img src="/img/diagramas/webbuilder_diagram.png" alt="Diagrama de arquitectura — WebBuilder" loading="lazy">
-        <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
-      </button>
-
-      <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — WebBuilder" aria-hidden="true">
-        <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-        <img src="/img/diagramas/webbuilder_diagram.png" alt="Diagrama de arquitectura — WebBuilder">
-      </div>
-    </div>
-  </section>
 
 </article>
   </main>

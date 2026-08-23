@@ -267,8 +267,12 @@
   if (!disparadores.length) return;
 
   disparadores.forEach((disparador) => {
-    const seccion = disparador.closest('.seccion-diagrama');
-    const overlay = seccion ? seccion.querySelector('[data-diagrama-overlay]') : null;
+    // Se busca el envoltorio ".ampliable" mas cercano en vez de una
+    // seccion concreta, para que este mismo mecanismo sirva igual
+    // para el diagrama de arquitectura, el diagrama secundario, o
+    // cualquier imagen de la galeria de Resultados.
+    const envoltorio = disparador.closest('.ampliable');
+    const overlay = envoltorio ? envoltorio.querySelector('[data-diagrama-overlay]') : null;
     if (!overlay) return;
 
     // Se mueve al final del <body> para que "position: fixed" cubra

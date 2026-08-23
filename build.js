@@ -407,28 +407,95 @@ function renderizarHeroProyecto(proyecto, ctx) {
   </div>`;
 }
 
+// Boton + overlay ampliable, reutilizado por el diagrama principal, el
+// diagrama secundario y cualquier imagen de la galeria de Resultados.
+// ".ampliable" es el envoltorio que main.js usa para encontrar la pareja
+// disparador/overlay correcta, sea cual sea el sitio donde se use.
+function renderizarImagenAmpliable(ruta, alt, ctx, claseDisparador = '') {
+  return `
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador ${claseDisparador}" data-diagrama-abrir aria-haspopup="dialog">
+          <img src="${ruta}" alt="${alt}" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">${ctx.i18n.diagrama_ampliar}</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="${alt}" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="${ctx.i18n.menu_cerrar}">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="${ruta}" alt="${alt}">
+        </div>
+      </div>`;
+}
+
 function renderizarDiagramaProyecto(proyecto, ctx) {
   const ruta = proyecto.diagrama;
   if (!ruta || !existeEnPublic(ruta)) return '';
 
   const alt = `${ctx.i18n.diagrama_alt} — ${escaparHtml(proyecto.titulo)}`;
 
+  const secundario = proyecto.diagrama_secundario;
+  const secundarioExiste = secundario && existeEnPublic(secundario.ruta);
+  const tituloSecundario = secundarioExiste ? limpiar(secundario.titulo[ctx.idioma]) : '';
+  const altSecundario = `${tituloSecundario} — ${escaparHtml(proyecto.titulo)}`;
+
   return `
   <section class="seccion-diagrama reveal">
     <div class="contenedor">
       <p class="etiqueta-seccion">${ctx.i18n.diagrama_titulo}</p>
 
-      <button type="button" class="diagrama__disparador" data-diagrama-abrir aria-haspopup="dialog">
-        <img src="${ruta}" alt="${alt}" loading="lazy">
-        <span class="diagrama__pista" aria-hidden="true">${ctx.i18n.diagrama_ampliar}</span>
-      </button>
+      ${renderizarImagenAmpliable(ruta, alt, ctx)}
 
-      <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="${alt}" aria-hidden="true">
-        <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="${ctx.i18n.menu_cerrar}">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-        <img src="${ruta}" alt="${alt}">
-      </div>
+      ${secundarioExiste ? `
+      <div class="seccion-diagrama--mini">
+        <p class="etiqueta-seccion etiqueta-seccion--mini">${escaparHtml(tituloSecundario)}</p>
+        ${renderizarImagenAmpliable(secundario.ruta, altSecundario, ctx, 'diagrama__disparador--mini')}
+      </div>` : ''}
+    </div>
+  </section>`;
+}
+
+// Cada item de "resultados" puede ser un video propio (mp4 servido desde
+// el propio sitio, con poster) o un video de YouTube (via iframe, sin
+// peso añadido al repo — YouTube sirve el video). Ambos comparten la
+// misma tarjeta visual por fuera.
+function renderizarResultadoItem(item, ctx) {
+  const titulo = limpiar(item.titulo ? item.titulo[ctx.idioma] : '');
+  const descripcion = item.descripcion ? limpiar(item.descripcion[ctx.idioma]) : '';
+
+  let media = '';
+  if (item.tipo === 'video_local' && existeEnPublic(item.ruta)) {
+    const poster = item.poster && existeEnPublic(item.poster) ? ` poster="${item.poster}"` : '';
+    media = `<video class="resultado__media" controls preload="metadata"${poster} src="${item.ruta}"></video>`;
+  } else if (item.tipo === 'video_youtube' && item.id) {
+    media = `<div class="resultado__media resultado__media--youtube">
+      <iframe src="https://www.youtube-nocookie.com/embed/${item.id}" title="${escaparHtml(titulo)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>`;
+  } else if (item.tipo === 'imagen' && existeEnPublic(item.ruta)) {
+    media = renderizarImagenAmpliable(item.ruta, escaparHtml(titulo), ctx, 'resultado__media');
+  } else {
+    return '';
+  }
+
+  return `
+    <li class="resultado">
+      ${media}
+      ${titulo ? `<p class="resultado__titulo">${escaparHtml(titulo)}</p>` : ''}
+      ${descripcion ? `<p class="resultado__descripcion">${escaparHtml(descripcion)}</p>` : ''}
+    </li>`;
+}
+
+function renderizarResultadosProyecto(proyecto, ctx) {
+  const items = (proyecto.resultados || []).map((item) => renderizarResultadoItem(item, ctx)).filter(Boolean);
+  if (!items.length) return '';
+
+  return `
+  <section class="seccion-resultados reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">${ctx.i18n.resultados_titulo}</p>
+      <ul class="rejilla-resultados">
+        ${items.join('')}
+      </ul>
     </div>
   </section>`;
 }
@@ -449,12 +516,21 @@ function renderizarFotoPerfil() {
   return `<span class="retrato__monograma" aria-hidden="true">${escaparHtml(iniciales(site.nombre))}</span>`;
 }
 
+// nota_academica puede ser bilingue ({es,en}) o no existir (null). Antes
+// era texto plano siempre en español — eso hacia que "Matricula de Honor"
+// se colase tal cual en la version en ingles del sitio.
+function textoNotaAcademica(proyecto, ctx) {
+  const nota = proyecto.nota_academica;
+  if (!nota) return '';
+  return limpiar(typeof nota === 'object' ? nota[ctx.idioma] : nota);
+}
+
 // ============================================
 // RENDERIZADO DE PIEZAS REPETIBLES (partials)
 // ============================================
 function renderizarProjectCard(proyecto, ctx, indice = 0, esHero = false, esDuplicado = false) {
   const tech = proyecto.tecnologias.map((t) => `<li>${t}</li>`).join('');
-  const nota = limpiar(proyecto.nota_academica);
+  const nota = textoNotaAcademica(proyecto, ctx);
 
   return reemplazar(esHero ? partials.projectCardHero : partials.projectCard, {
     ...ctx,
@@ -740,7 +816,7 @@ function plantillaParaProyecto(idProyecto) {
 function renderizarSeccionReadme(proyecto, ctx) {
   if (!proyecto.readme_html) return '';
   return `<div class="contenedor">
-    <details class="readme-proyecto reveal" open data-readme-key="readme-${proyecto.id}">
+    <details class="readme-proyecto reveal" data-readme-key="readme-${proyecto.id}">
       <summary class="readme-proyecto__resumen">
         <span>${ctx.i18n.ver_readme}</span>
         <span class="readme-proyecto__flecha" aria-hidden="true">↓</span>
@@ -779,7 +855,7 @@ function generarProyectoDetalle(proyecto, ctx, indice) {
 
   const enlaces = renderizarEnlacesProyecto(proyecto, ctx);
 
-  const nota = limpiar(proyecto.nota_academica);
+  const nota = textoNotaAcademica(proyecto, ctx);
 
   const contenido = reemplazar(plantillaParaProyecto(proyecto.id), {
     ...ctx,
@@ -795,6 +871,7 @@ function generarProyectoDetalle(proyecto, ctx, indice) {
     nota_academica_si_existe: nota ? `<div class="dato"><dt>${ctx.i18n.nota_academica}</dt><dd>${escaparHtml(nota)}</dd></div>` : '',
     acento_proyecto: renderizarAcentoProyecto(proyecto),
     diagrama_proyecto: renderizarDiagramaProyecto(proyecto, ctx),
+    resultados_proyecto: renderizarResultadosProyecto(proyecto, ctx),
     seccion_readme_si_existe: renderizarSeccionReadme(proyecto, ctx),
   });
 

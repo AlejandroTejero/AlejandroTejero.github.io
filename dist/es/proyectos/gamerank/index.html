@@ -217,8 +217,56 @@
     </div>
   </div>
 
+  
+  <section class="seccion-resultados reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Resultados</p>
+      <ul class="rejilla-resultados">
+        
+    <li class="resultado">
+      <div class="resultado__media resultado__media--youtube">
+      <iframe src="https://www.youtube-nocookie.com/embed/R6o8lVPgEIk" title="Funcionalidad obligatoria de la practica" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+      <p class="resultado__titulo">Funcionalidad obligatoria de la practica</p>
+      
+    </li>
+    <li class="resultado">
+      <div class="resultado__media resultado__media--youtube">
+      <iframe src="https://www.youtube-nocookie.com/embed/Ur3qgCoyuu8" title="Funcionalidad opcional, añadida por iniciativa propia" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+      <p class="resultado__titulo">Funcionalidad opcional, añadida por iniciativa propia</p>
+      
+    </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="seccion-diagrama reveal">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Arquitectura</p>
+
+      
+      <div class="ampliable">
+        <button type="button" class="diagrama__disparador " data-diagrama-abrir aria-haspopup="dialog">
+          <img src="/img/diagramas/gamerank_diagram.png" alt="Diagrama de arquitectura — GameRank" loading="lazy">
+          <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
+        </button>
+
+        <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — GameRank" aria-hidden="true">
+          <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+          <img src="/img/diagramas/gamerank_diagram.png" alt="Diagrama de arquitectura — GameRank">
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
   <div class="contenedor">
-    <details class="readme-proyecto reveal" open data-readme-key="readme-gamerank">
+    <details class="readme-proyecto reveal" data-readme-key="readme-gamerank">
       <summary class="readme-proyecto__resumen">
         <span>Ver README del repositorio</span>
         <span class="readme-proyecto__flecha" aria-hidden="true">↓</span>
@@ -315,25 +363,6 @@ python manage.py runserver
 </div>
     </details>
   </div>
-
-  
-  <section class="seccion-diagrama reveal">
-    <div class="contenedor">
-      <p class="etiqueta-seccion">Arquitectura</p>
-
-      <button type="button" class="diagrama__disparador" data-diagrama-abrir aria-haspopup="dialog">
-        <img src="/img/diagramas/gamerank_diagram.png" alt="Diagrama de arquitectura — GameRank" loading="lazy">
-        <span class="diagrama__pista" aria-hidden="true">Ampliar</span>
-      </button>
-
-      <div class="diagrama__overlay" data-diagrama-overlay role="dialog" aria-modal="true" aria-label="Diagrama de arquitectura — GameRank" aria-hidden="true">
-        <button type="button" class="diagrama__overlay-cerrar" data-diagrama-cerrar aria-label="Cerrar">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-        <img src="/img/diagramas/gamerank_diagram.png" alt="Diagrama de arquitectura — GameRank">
-      </div>
-    </div>
-  </section>
 
 </article>
   </main>

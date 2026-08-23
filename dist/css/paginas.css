@@ -63,7 +63,10 @@
    ============================================ */
 .detalle__portada {
   position: relative;
-  aspect-ratio: 16 / 9;
+  /* Misma proporcion que la tarjeta de la rejilla (16:10) — es la
+     misma imagen en los dos sitios, no hay motivo para que un lado
+     recorte distinto que el otro. */
+  aspect-ratio: 16 / 10;
   border-radius: var(--radio-card);
   overflow: hidden;
   border: 1px solid var(--c-borde);

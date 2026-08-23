@@ -1271,3 +1271,89 @@
     max-height: 80vh;
   }
 }
+
+/* ---------- Diagrama secundario (miniatura ampliable) ----------
+   Mismo mecanismo de lightbox que el diagrama principal, pero mas
+   pequeño y discreto — para material "para quien quiera profundizar"
+   (p. ej. el ER de una base de datos) sin restarle protagonismo al
+   diagrama de arquitectura principal. */
+.seccion-diagrama--mini {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+}
+
+.etiqueta-seccion--mini {
+  font-size: 0.6875rem;
+  opacity: 0.75;
+}
+
+.diagrama__disparador--mini {
+  max-width: 320px;
+}
+
+/* ---------- Resultados (galeria de video/imagen) ---------- */
+.seccion-resultados {
+  padding-block: clamp(1rem, 4vw, 2rem) 0;
+}
+
+.rejilla-resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.resultado__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radio-card);
+  border: 1px solid var(--c-borde);
+  background: var(--c-fondo-alt);
+  object-fit: cover;
+  display: block;
+}
+
+/* Cuando la imagen de un resultado es ampliable (botón .diagrama__disparador
+   con la clase .resultado__media encima), se anulan el max-width y el
+   "height: auto" que trae por defecto para diagramas, de forma que se
+   comporte como una imagen de galería normal (recorte a 16:9, ancho
+   completo de la tarjeta) y no como un diagrama centrado y estrecho. */
+.diagrama__disparador.resultado__media {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.diagrama__disparador.resultado__media img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.resultado__media--youtube {
+  position: relative;
+  overflow: hidden;
+}
+
+.resultado__media--youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.resultado__titulo {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.resultado__descripcion {
+  font-size: 0.8125rem;
+  color: var(--c-texto-tenue);
+  line-height: 1.55;
+}
