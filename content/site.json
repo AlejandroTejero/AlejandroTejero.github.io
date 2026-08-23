@@ -7,8 +7,8 @@
   },
   "ubicacion": "Madrid, España",
   "bio": {
-    "es": "Alejandro Tejero — Ingeniero de Telecomunicaciones (Telemática). Proyectos personales de backend, automatización, ciberseguridad, datos e IA.",
-    "en": "Alejandro Tejero — Telecommunications Engineer (Telematics). Personal projects in backend, automation, cybersecurity, data and AI."
+    "es": "Alejandro Tejero, Ingeniero de Telecomunicaciones (Telemática). Proyectos personales de backend, automatización, ciberseguridad, datos e IA.",
+    "en": "Alejandro Tejero, Telecommunications Engineer (Telematics). Personal projects in backend, automation, cybersecurity, data and AI."
   },
   "hero_intro": {
     "es": "Graduado en Ingeniería de Telecomunicaciones, especializado en Telemática. En busca de un puesto en áreas como redes, ciberseguridad, cloud o automatización, para seguir creciendo y desarrollándome profesionalmente.",
@@ -33,13 +33,19 @@
       "Al acabar la carrera, realicé mis prácticas en Robert Bosch España, donde analicé datos de producción, diseñé bases de datos y construí dashboards de seguimiento en Power BI y SAP, esta fue mi primera toma de contacto real con un entorno de trabajo grande y exigente, dándome cuenta de que me gusta hacer las cosas bien, entender por qué se hacen y cuidar los detalles. Ahora sigo esa misma línea investigando, construyendo mis propios proyectos y formándome en áreas como redes, ciberseguridad, cloud, datos e IA. Para mí el aprendizaje no termina con el título, la tecnología no deja de avanzar, y además soy una persona curiosa, así que seguir formándome no es una obligación, es algo que disfruto."
     ],
     "en": [
-      "Welcome, and thanks for taking an interest in my profile and projects. I'm Alejandro Tejero, a Telecommunications Engineer specialized in Telematics from Universidad Rey Juan Carlos. Honestly, a few years ago I wouldn't have bet on getting this far. I was never the best at anything, but my effort made things go relatively well for me. When I started the degree and saw how demanding it was, I knew I had two paths: really start pushing myself, knowing the sacrifices and changes that would take, or change direction. I chose the first, and today I know it was the right call. As the saying goes, those four years turned into the best five, and that's where I truly learned that nothing worthwhile comes without effort, and that if you want to aim high, hard work alone isn't enough - you also need to handle pressure, stay organized, and never back down.",
-      "Getting through the degree often meant putting study or work ahead of plans anyone would rather be doing. That taught me something very clear: your future depends, above all, on you. The most important thing is knowing your goals, your objectives and your dreams - once you have that clear, organization and hard work follow almost on their own.",
-      "After finishing my degree, I did my internship at Robert Bosch España, where I analyzed production data, designed databases and built tracking dashboards in Power BI and SAP. It was my first real contact with a large, demanding work environment, and it's where I realized I like doing things properly, understanding why they're done a certain way, and paying attention to detail. I now follow that same approach when researching and building my own projects, and training myself in areas like networking, cybersecurity, cloud, data and AI. For me, learning doesn't end with the degree - technology never stops moving forward, and I'm a curious person too, so continuing to learn isn't an obligation, it's something I enjoy."
+      "Welcome, and thanks for taking an interest in my profile and projects. I'm Alejandro Tejero, a Telecommunications Engineer specialized in Telematics from Universidad Rey Juan Carlos. Honestly, a few years ago I wouldn't have bet on getting this far. I was never the best at anything, but my effort made things go relatively well for me. When I started the degree and saw how demanding it was, I knew I had two paths: really start pushing myself, knowing the sacrifices and changes that would take, or change direction. I chose the first, and today I know it was the right call. As the saying goes, those four years turned into the best five, and that's where I truly learned that nothing worthwhile comes without effort, and that if you want to aim high, hard work alone isn't enough. You also need to handle pressure, stay organized, and never back down.",
+      "Getting through the degree often meant putting study or work ahead of plans anyone would rather be doing. That taught me something very clear: your future depends, above all, on you. The most important thing is knowing your goals, your objectives and your dreams. Once you have that clear, organization and hard work follow almost on their own.",
+      "After finishing my degree, I did my internship at Robert Bosch España, where I analyzed production data, designed databases and built tracking dashboards in Power BI and SAP. It was my first real contact with a large, demanding work environment, and it's where I realized I like doing things properly, understanding why they're done a certain way, and paying attention to detail. I now follow that same approach when researching and building my own projects, and training myself in areas like networking, cybersecurity, cloud, data and AI. For me, learning doesn't end with the degree. Technology never stops moving forward, and I'm a curious person too, so continuing to learn isn't an obligation, it's something I enjoy."
     ]
   },
   "badges": [
-    { "es": "Madrid, España", "en": "Madrid, Spain" },
-    { "es": "Disponible para incorporación inmediata", "en": "Available to start immediately" }
+    {
+      "es": "Madrid, España",
+      "en": "Madrid, Spain"
+    },
+    {
+      "es": "Disponible para incorporación inmediata",
+      "en": "Available to start immediately"
+    }
   ]
 }
