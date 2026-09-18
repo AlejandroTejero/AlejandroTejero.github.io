@@ -2,8 +2,8 @@
   "nombre": "Alejandro Tejero de la Morena",
   "nombre_corto": "Alejandro Tejero",
   "titulo": {
-    "es": "Ingeniero de Telecomunicaciones · Telemática · En busca de trabajo",
-    "en": "Telecommunications Engineer · Telematics · Looking for work"
+    "es": "Ingeniero de Telecomunicaciones · Telemática",
+    "en": "Telecommunications Engineer · Telematics"
   },
   "ubicacion": "Madrid, España",
   "bio": {
@@ -11,8 +11,8 @@
     "en": "Alejandro Tejero, Telecommunications Engineer (Telematics). Personal projects in backend, automation, cybersecurity, data and AI."
   },
   "hero_intro": {
-    "es": "Graduado en Ingeniería de Telecomunicaciones, especializado en Telemática. En busca de un puesto en áreas como redes, ciberseguridad, cloud o automatización, para seguir creciendo y desarrollándome profesionalmente.",
-    "en": "Graduate in Telecommunications Engineering, specialized in Telematics. Looking for a role in areas like networking, cybersecurity, cloud or automation, to keep growing and developing professionally."
+    "es": "Graduado en Ingeniería de Telecomunicaciones, especializado en Telemática. Interesado en áreas como redes, ciberseguridad, cloud o automatización, siempre buscando seguir creciendo y desarrollándome profesionalmente.",
+    "en": "Graduate in Telecommunications Engineering, specialized in Telematics. Interested in areas like networking, cybersecurity, cloud or automation, always looking to keep growing and developing professionally."
   },
   "contacto": {
     "email": "atejerodelamorena@gmail.com",
@@ -30,22 +30,18 @@
     "es": [
       "Bienvenido y gracias por interesarte por mi perfil y proyectos. Soy Alejandro Tejero, ingeniero de Telecomunicaciones especializado en Telemática por la Universidad Rey Juan Carlos. Si te soy sincero, hace unos años no habría apostado a llegar hasta aquí, nunca fui el mejor en nada, pero mi esfuerzo hizo que todo se me diese relativamente bien. Cuando empecé la carrera y vi la exigencia que necesitaba tuve claro que tenía dos caminos, o comenzar a esforzarme de verdad sabiendo los sacrificios y cambios que esto conllevaba, o cambiar de rumbo. Elegí lo primero, y hoy sé que fue la decisión correcta. Como dice el refrán, estos cuatro años fueron los mejores cinco años, donde aprendí que realmente sin esfuerzo no se consigue nada, y que si quieres apuntar alto hace falta algo más que trabajar duro, hay que saber manejar la presión, tener organización, y no bajar nunca la cabeza.",
       "Sacar adelante la carrera significó, muchas veces, priorizar el estudio o el trabajo antes que planes que a cualquiera le apetecería hacer. Eso me dejó algo muy claro: tu futuro depende, sobre todo, de ti. Lo más importante es tener claras tus metas, tus objetivos y tus sueños, a partir de ahí, la organización y el trabajo salen casi solos.",
-      "Al acabar la carrera, realicé mis prácticas en Robert Bosch España, donde analicé datos de producción, diseñé bases de datos y construí dashboards de seguimiento en Power BI y SAP, esta fue mi primera toma de contacto real con un entorno de trabajo grande y exigente, dándome cuenta de que me gusta hacer las cosas bien, entender por qué se hacen y cuidar los detalles. Ahora sigo esa misma línea investigando, construyendo mis propios proyectos y formándome en áreas como redes, ciberseguridad, cloud, datos e IA. Para mí el aprendizaje no termina con el título, la tecnología no deja de avanzar, y además soy una persona curiosa, así que seguir formándome no es una obligación, es algo que disfruto."
+      "Al acabar la carrera, realicé mis prácticas en Robert Bosch España, donde analicé datos de producción, diseñé bases de datos y construí dashboards de seguimiento en Power BI y SAP, esta fue mi primera toma de contacto real con un entorno de trabajo grande y exigente, dándome cuenta de que me gusta hacer las cosas bien, entender por qué se hacen y cuidar los detalles. Actualmente formo parte del equipo de FCC Industrial como Ingeniero de Telecomunicaciones. Sigo esa misma línea, investigando, construyendo mis propios proyectos y formándome en áreas como redes, ciberseguridad, cloud, datos e IA. Para mí el aprendizaje no termina con el título, la tecnología no deja de avanzar, y además soy una persona curiosa, así que seguir formándome no es una obligación, es algo que disfruto."
     ],
     "en": [
       "Welcome, and thanks for taking an interest in my profile and projects. I'm Alejandro Tejero, a Telecommunications Engineer specialized in Telematics from Universidad Rey Juan Carlos. Honestly, a few years ago I wouldn't have bet on getting this far. I was never the best at anything, but my effort made things go relatively well for me. When I started the degree and saw how demanding it was, I knew I had two paths: really start pushing myself, knowing the sacrifices and changes that would take, or change direction. I chose the first, and today I know it was the right call. As the saying goes, those four years turned into the best five, and that's where I truly learned that nothing worthwhile comes without effort, and that if you want to aim high, hard work alone isn't enough. You also need to handle pressure, stay organized, and never back down.",
       "Getting through the degree often meant putting study or work ahead of plans anyone would rather be doing. That taught me something very clear: your future depends, above all, on you. The most important thing is knowing your goals, your objectives and your dreams. Once you have that clear, organization and hard work follow almost on their own.",
-      "After finishing my degree, I did my internship at Robert Bosch España, where I analyzed production data, designed databases and built tracking dashboards in Power BI and SAP. It was my first real contact with a large, demanding work environment, and it's where I realized I like doing things properly, understanding why they're done a certain way, and paying attention to detail. I now follow that same approach when researching and building my own projects, and training myself in areas like networking, cybersecurity, cloud, data and AI. For me, learning doesn't end with the degree. Technology never stops moving forward, and I'm a curious person too, so continuing to learn isn't an obligation, it's something I enjoy."
+      "After finishing my degree, I did my internship at Robert Bosch España, where I analyzed production data, designed databases and built tracking dashboards in Power BI and SAP. It was my first real contact with a large, demanding work environment, and it's where I realized I like doing things properly, understanding why they're done a certain way, and paying attention to detail. I'm currently part of the team at FCC Industrial as a Telecommunications Engineer. I follow that same approach, researching and building my own projects, and training myself in areas like networking, cybersecurity, cloud, data and AI. For me, learning doesn't end with the degree. Technology never stops moving forward, and I'm a curious person too, so continuing to learn isn't an obligation, it's something I enjoy."
     ]
   },
   "badges": [
     {
       "es": "Madrid, España",
       "en": "Madrid, Spain"
-    },
-    {
-      "es": "Disponible para incorporación inmediata",
-      "en": "Available to start immediately"
     }
   ]
 }

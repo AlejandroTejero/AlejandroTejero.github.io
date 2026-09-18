@@ -29,6 +29,14 @@
   },
   {
     "anio": "2026",
+    "mes": "07",
+    "tipo": "logro",
+    "titulo": { "es": "Ponente en I Jornada seLIA", "en": "Speaker at I Jornada seLIA" },
+    "institucion": "URJC",
+    "descripcion": { "es": "Ponencia sobre WebBuilder en la I Jornada de IA de la URJC", "en": "Talk about WebBuilder at URJC's 1st AI Conference" }
+  },
+  {
+    "anio": "2026",
     "mes": "05",
     "tipo": "experiencia",
     "titulo": { "es": "Prácticas de Ingeniería", "en": "Engineering Internship" },
@@ -38,17 +46,16 @@
   },
   {
     "anio": "2026",
-    "mes": "07",
-    "tipo": "logro",
-    "titulo": { "es": "Ponente en I Jornada seLIA", "en": "Speaker at I Jornada seLIA" },
-    "institucion": "URJC",
-    "descripcion": { "es": "Ponencia sobre WebBuilder en la I Jornada de IA de la URJC", "en": "Talk about WebBuilder at URJC's 1st AI Conference" }
-  },
-  {
-    "anio": "2026",
     "mes": "08",
     "tipo": "educacion",
     "titulo": { "es": "Graduación", "en": "Graduation" },
     "institucion": "Universidad Rey Juan Carlos"
+  },
+  {
+    "anio": "2026",
+    "mes": "09",
+    "tipo": "experiencia",
+    "titulo": { "es": "Ingeniero de Telecomunicaciones", "en": "Telecommunications Engineer" },
+    "institucion": "FCC Industrial"
   }
 ]
