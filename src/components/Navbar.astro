@@ -1,0 +1,60 @@
+---
+import { ruta, t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma; camino: string; seccion: 'inicio' | 'proyectos' | null }
+const { idioma, camino, seccion } = Astro.props;
+const { nav } = t(idioma);
+const inicio = ruta(idioma);
+const enlaces = [
+  { id: 'inicio', texto: nav.inicio, href: inicio },
+  { id: 'sobre-mi', texto: nav.sobreMi, href: `${inicio}#sobre-mi` },
+  { id: 'trayectoria', texto: nav.trayectoria, href: `${inicio}#trayectoria` },
+  { id: 'proyectos', texto: nav.proyectos, href: ruta(idioma, '/proyectos/') },
+  { id: 'contacto', texto: nav.contacto, href: '#contacto' },
+];
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+---
+<header class:list={['bar', { inner: seccion !== 'inicio' }]} id="bar">
+  <nav class="nav" id="nav">
+    <a class="brand" href={inicio}>Alejandro Tejero</a>
+    {enlaces.map((e) => <a href={e.href} data-n={e.id} class:list={{ on: e.id === seccion }}>{e.texto}</a>)}
+  </nav>
+  <div class="tools">
+    <a class="pill" id="lang" href={ruta(otro, camino)} hreflang={otro} aria-label={idioma === 'es' ? 'Switch to English' : 'Cambiar a español'}>
+      {idioma === 'es' ? <Fragment><b>ES</b> / EN</Fragment> : <Fragment>ES / <b>EN</b></Fragment>}
+    </a>
+    <button class="pill" id="theme" data-claro={nav.temaClaro} data-oscuro={nav.temaOscuro} aria-label={nav.temaClaro}>
+      <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="pill" id="burger" aria-expanded="false" aria-controls="nav">{nav.menu}</button>
+  </div>
+</header>
+<script>import '../scripts/navbar';</script>
+<style>
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.bar.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:32px;font-weight:600;font-size:17px}
+.nav a{position:relative;padding:8px 0;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--text);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
+.nav a.brand{display:none;font-weight:700}
+.bar.inner .nav a.brand{display:block}
+.tools{display:flex;gap:8px;align-items:center}
+.tools .pill{height:43px;min-width:43px;padding:0 16px;font-size:15px;white-space:nowrap}.tools .pill svg{width:19px;height:19px}
+#lang{color:var(--muted)}#lang b{color:var(--text)}
+#burger{display:none}
+:global([data-theme=dark]) .luna,:global([data-theme=light]) .sol{display:none}
+@media(max-width:900px){
+ .bar{gap:10px}.tools{gap:6px}.nav{font-size:16px}.tools .pill{height:40px;min-width:40px;padding:0 11px;font-size:14px}
+ #burger{display:inline-flex}
+ .nav a:not(.brand){display:none}.nav a.brand{display:block}
+ /* menú abierto: nombre y botones arriba, enlaces debajo a todo el ancho */
+ .bar.open{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--bg);padding-bottom:22px}
+ .bar.open .nav{display:contents}
+ .bar.open .tools{grid-row:1;grid-column:2}
+ .bar.open .nav a.brand{grid-row:1;grid-column:1}
+ .bar.open .nav a:not(.brand){display:block;grid-column:1/-1;justify-self:start;font-size:30px;padding:6px 0}
+ .bar.open .nav a[data-n=inicio]{margin-top:18px}
+}
+@media(max-width:380px){.nav{font-size:15px}.tools{gap:5px}.tools .pill{padding:0 9px}}
+</style>

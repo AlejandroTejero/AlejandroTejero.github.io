@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../lib/idioma';
+const textos = t('en').noEncontrada;
+---
+<Base idioma="en" camino="/" titulo={textos.titulo}>
+  <div class="top obs"><h1 class="page-title">{textos.titulo}</h1><p>{textos.texto}</p><p><a class="pill" href="/">{textos.volver}</a></p></div>
+</Base>

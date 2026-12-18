@@ -1,0 +1,20 @@
+---
+import competencias from '../data/competencias.json';
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const { ia } = t(idioma);
+---
+<section class="block" id="ia">
+  <div class="head obs"><h2>{ia.titulo}</h2></div>
+  <div class="skills">
+    {competencias.map((c) => <div class="sk"><h3>{c.titulo[idioma]}</h3><ul>{c.items[idioma].map((x) => <li class="tag">{x}</li>)}</ul></div>)}
+  </div>
+</section>
+<style>
+.skills{border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:1fr 3fr;gap:12px 30px;padding:19px 0;border-bottom:1px solid var(--line)}
+.sk h3{font-size:21px;letter-spacing:-.025em}
+.sk ul{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.sk{grid-template-columns:1fr}}
+</style>

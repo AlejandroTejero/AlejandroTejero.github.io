@@ -1,0 +1,35 @@
+/* Reinicio y estilos que comparten varios componentes */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%;height:auto}ul{list-style:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,90px)}
+
+.pill{height:38px;min-width:38px;padding:0 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pill svg{width:17px;height:17px}
+.arrow{width:40px;height:40px;border-radius:50%;background:#fff;color:#0a1434;display:grid;place-items:center;flex:none;transition:transform .45s var(--ease)}
+a:hover>.arrow,button:hover>.arrow{transform:rotate(-45deg)}
+section.block{padding:clamp(80px,9.4vw,138px) var(--pad) 0;scroll-margin-top:0}
+.head{margin-bottom:clamp(32px,4.3vw,60px)}
+.head p{color:var(--muted);max-width:520px;margin-top:16px;font-size:17px}
+/* titles rise through a mask */
+/* (sin JavaScript se ven siempre) */
+:where(.js) :is(.head h2,.page-title){clip-path:inset(0 0 100% 0);translate:0 .35em;transition:clip-path 1s var(--ease),translate 1s var(--ease)}
+.in>h2,.in>.page-title,h2.in,.page-title.in{clip-path:inset(-10% -5% -20% 0);translate:0 0}
+.tag{font-size:13px;font-weight:600;padding:7px 13px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.top{padding:130px var(--pad) 0}
+.page-title{font-size:clamp(58px,11.18vw,189px);letter-spacing:-.065em;line-height:.9}
+.top p{font-size:clamp(18px,1.55vw,22px);color:var(--muted);max-width:600px;margin-top:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+@media(max-width:900px){.top{padding-top:100px}}
+
+/* telón entre páginas y cambio de tema */
+.curtain{position:fixed;inset:0;z-index:60;background:var(--panel);transform:translateY(101%);pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.cubierta .curtain{transform:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.head h2,.page-title,.photo{clip-path:none!important;translate:0 0!important}}

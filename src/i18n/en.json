@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "titulo": "Software engineer",
+    "descripcion": "Telematics and software engineer. I build web products and applications, integrating AI and automation. From idea to deployment."
+  },
+  "nav": {
+    "inicio": "Home",
+    "sobreMi": "About",
+    "trayectoria": "Journey",
+    "proyectos": "Projects",
+    "contacto": "Contact",
+    "menu": "Menu",
+    "temaClaro": "Switch to light mode",
+    "temaOscuro": "Switch to dark mode"
+  },
+  "portada": {
+    "saludo": "Hi, I’m",
+    "descripcion": "Telematics and software engineer. I build web products and applications, integrating AI and automation.",
+    "remate": "From idea to deployment.",
+    "verProyectos": "View projects",
+    "cinta": [
+      "C#",
+      ".NET",
+      "Python",
+      "Django",
+      "Docker",
+      "SQL",
+      "GitHub"
+    ]
+  },
+  "sobreMi": {
+    "titulo": "Who I am"
+  },
+  "trayectoria": {
+    "titulo": "Journey",
+    "tipos": {
+      "educacion": "Education",
+      "experiencia": "Experience",
+      "proyecto": "Project",
+      "logro": "Milestone"
+    }
+  },
+  "charla": {
+    "titulo": "Talk at seLIA 2026",
+    "resumen": "1st Conference on Free Software and Open AI. URJC Fuenlabrada campus, 6 July 2026.",
+    "leer": "Read how it went",
+    "texto": "When I defended my thesis, WebBuilder, my professors invited me to take part in the 1st Conference on Free Software and Open AI (seLIA), on the URJC Fuenlabrada campus. I submitted my proposal to the organizers and it was received better than I expected, with a lot of interest in the project.\n\nThe conference brought together 38 talks and workshops spread across several rooms throughout the day, so I got to attend sessions on very different topics: from deploying local AI models without relying on external providers, to debates on how to regulate free software, to the risks of the unchecked productivity of vibe coding.\n\nI had given presentations before, but this one felt different. It felt like the audience recognizing an effort that usually goes unseen, and it put a fitting close to a stage of my life that was hard but also beautiful, one I look back on with very good memories."
+  },
+  "ia": {
+    "titulo": "Skills"
+  },
+  "proyectos": {
+    "verTodos": "View all projects",
+    "titulo": "Projects",
+    "intro": "Five things I have built, from a C++ simulator to a platform that generates websites with AI.",
+    "abrir": "View project",
+    "repos": "Other projects",
+    "reposIntro": "Course assignments from my degree.",
+    "t1": "What I've",
+    "t2": "built",
+    "unidad": "projects",
+    "arrastrar": "Drag",
+    "ver": "View",
+    "anterior": "Previous",
+    "siguiente": "Next",
+    "vista": {
+      "etiqueta": "Projects view",
+      "carrusel": "Carousel",
+      "lista": "List"
+    },
+    "ayuda": "Drag or use the arrow keys"
+  },
+  "ficha": {
+    "volver": "Back to projects",
+    "periodo": "Period",
+    "nota": "Grade",
+    "resultados": "In action",
+    "arquitectura": "Architecture",
+    "siguiente": "Next project",
+    "ampliar": "Enlarge diagram",
+    "cerrar": "Close",
+    "memoria": "Thesis"
+  },
+  "contacto": {
+    "titulo": "Contact",
+    "escribeme": "Email me",
+    "cv": "Download CV",
+    "subir": "Back to top"
+  },
+  "noEncontrada": {
+    "titulo": "Not found",
+    "texto": "This page does not exist or has moved.",
+    "volver": "Go to the homepage"
+  },
+  "intro": {
+    "saltar": "Skip",
+    "bienvenida": {
+      "titulo": "WELCOME"
+    },
+    "escenas": [
+      {
+        "titulo": "WEB DESIGN",
+        "sub": "Fast, responsive, made to be used."
+      },
+      {
+        "titulo": "AUTOMATION",
+        "sub": "Repetitive work, handled."
+      },
+      {
+        "titulo": "DATA",
+        "sub": "Databases that stay clean, quick and up to date."
+      },
+      {
+        "titulo": "BRANDING",
+        "sub": "An identity that holds together."
+      }
+    ],
+    "cierre": [
+      "Custom software,",
+      "from idea to deploy."
+    ]
+  }
+}

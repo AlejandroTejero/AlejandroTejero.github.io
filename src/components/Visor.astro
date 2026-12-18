@@ -1,0 +1,52 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type proyectos from '../data/proyectos.json';
+import { imagen } from '../lib/imagenes';
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma; resultados: (typeof proyectos)[number]['resultados'] }
+const { idioma, resultados } = Astro.props;
+const laminas = await Promise.all(resultados.map(async (r) => ({
+  ...r, poster: r.video ? (await getImage({ src: imagen(r.imagen) })).src : null,
+})));
+---
+<section class="block">
+  <div class="head obs"><h2>{t(idioma).ficha.resultados}</h2></div>
+  <div class="viewer">
+    <div class="tabs" role="tablist" aria-orientation="vertical">
+      {laminas.map((r, i) => (
+        <button role="tab" id={`tab-${i}`} aria-controls={`lamina-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>
+          <b>{r.titulo[idioma]}</b><span>{r.descripcion[idioma]}</span>
+        </button>
+      ))}
+    </div>
+    <div class="screen">
+      {laminas.map((r, i) => (
+        <div class="lamina" role="tabpanel" id={`lamina-${i}`} aria-labelledby={`tab-${i}`} hidden={i > 0}>
+          {r.video
+            ? <video src={r.video} poster={r.poster} controls preload="none" playsinline></video>
+            : <Image src={imagen(r.imagen)} alt={r.titulo[idioma]} widths={[640, 1200]} sizes="(max-width:900px) 92vw, 65vw" />}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const laminas = [...document.querySelectorAll<HTMLElement>('.lamina')];
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => {
+    tabs.forEach((x, j) => x.setAttribute('aria-selected', String(i === j)));
+    laminas.forEach((l, j) => { l.hidden = i !== j; if (i !== j) l.querySelector('video')?.pause(); });
+  }));
+</script>
+<style>
+.viewer{display:grid;grid-template-columns:1fr 2.3fr;gap:clamp(20px,3vw,50px)}
+.tabs button{display:block;width:100%;text-align:left;padding:18px 0;border-top:2px solid var(--line);opacity:.55;transition:opacity .3s,border-color .3s}
+.tabs button b{display:block;font-size:clamp(18px,1.72vw,24px);letter-spacing:-.03em;line-height:1.1}
+.tabs button span{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+.tabs button[aria-selected=true]{opacity:1;border-color:var(--green)}
+.screen{border-radius:22px;background:var(--panel);aspect-ratio:16/10;overflow:hidden;position:relative}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lamina{height:100%}.screen img,.screen video{display:block;width:100%;height:100%;object-fit:contain;animation:wipe .8s var(--ease)}
+.lamina[hidden]{display:none}
+@media(max-width:900px){.viewer{grid-template-columns:1fr}.tabs button{padding:14px 0}.tabs button:not([aria-selected=true]) span{display:none}}
+</style>

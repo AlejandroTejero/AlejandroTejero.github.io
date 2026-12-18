@@ -1,0 +1,29 @@
+{
+  "nombre": "Alejandro Tejero",
+  "lugar": {
+    "es": "Madrid, España",
+    "en": "Madrid, Spain"
+  },
+  "foto": "perfil.jpg",
+  "bio": {
+    "es": [
+      "Bienvenido y gracias por interesarte en mi perfil y proyectos. Soy Alejandro Tejero, ingeniero de Telecomunicaciones especializado en Telemática por la Universidad Rey Juan Carlos. Hace unos años no habría apostado por llegar hasta aquí, pero con esfuerzo he ido consiguiendo lo que me proponía.",
+      "Al acabar la carrera hice mis prácticas en Robert Bosch España, donde analicé datos de producción, diseñé bases de datos y construí dashboards de seguimiento en Power BI y SAP. Fue mi primer contacto real con un entorno de trabajo grande y exigente, y allí descubrí que me gusta hacer las cosas bien, entender por qué se hacen y cuidar los detalles.",
+      "Hoy formo parte de la división de sistemas de FCC Industrial como ingeniero de software, con desarrollo backend en C# y .NET, diseñando, implementando y manteniendo servicios y código, además de gestionar operaciones en bases de datos. También estamos al día, trabajando con agentes de IA, skills y flujos de automatización.",
+      "En mi tiempo libre sigo esa misma línea, construyendo mis propios proyectos y formándome sobre todo en arquitectura de software e IA, con herramientas como Claude Code, Codex y Copilot CLI. Para mí el aprendizaje no termina con el título. La tecnología avanza mucho más rápido de lo que parece, así que sigo formándome y disfrutando del camino."
+    ],
+    "en": [
+      "Welcome, and thanks for taking an interest in my profile and projects. I'm Alejandro Tejero, a Telecommunications Engineer specialized in Telematics from Universidad Rey Juan Carlos. A few years ago I wouldn't have bet on getting this far, but with effort I've been achieving what I set out to do.",
+      "After finishing my degree I did my internship at Robert Bosch España, where I analyzed production data, designed databases and built tracking dashboards in Power BI and SAP. It was my first real contact with a large, demanding work environment, and it's where I found out that I like doing things properly, understanding why they're done and paying attention to detail.",
+      "Today I'm part of the systems division at FCC Industrial as a software engineer, doing backend development in C# and .NET, designing, implementing and maintaining services and code, as well as handling database operations. We also keep up to date, working with AI agents, skills and automation workflows.",
+      "In my free time I follow the same path, building my own projects and learning above all about software architecture and AI, with tools such as Claude Code, Codex and Copilot CLI. For me, learning doesn't end with the degree. Technology moves much faster than it seems, so I keep learning and enjoying the journey."
+    ]
+  },
+  "email": "atejerodelamorena@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/alejandro-tejero-de-la-morena-38b97a383/",
+  "github": "https://github.com/AlejandroTejero",
+  "cv": {
+    "es": "/cv/CVAlejandroT.pdf",
+    "en": "/cv/CVAlejandroT_EN.pdf"
+  }
+}

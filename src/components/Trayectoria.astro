@@ -1,0 +1,39 @@
+---
+import timeline from '../data/timeline.json';
+import Charla from './Charla.astro';
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const { trayectoria } = t(idioma);
+const tipos: Record<string, string> = trayectoria.tipos;
+---
+<section class="block" id="trayectoria">
+  <div class="head obs"><h2>{trayectoria.titulo}</h2></div>
+  <div class="journey">
+    {timeline.map((h) => (
+      <article class:list={['step', h.tipo]}>
+        <div class="when"><time>{h.anio}</time><span>{tipos[h.tipo]}</span></div>
+        <div>
+          <h3>{h.titulo[idioma]}</h3>
+          {h.institucion && <p class="org">{h.institucion}</p>}
+          {h.descripcion && <p>{h.descripcion[idioma]}</p>}
+        </div>
+      </article>
+    ))}
+  </div>
+  <Charla idioma={idioma} />
+</section>
+<style>
+.journey{position:relative}
+.journey::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.step{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0 26px 38px}
+.step:not(:last-child)::after{content:"";position:absolute;left:38px;right:0;bottom:0;height:1px;background:var(--line)}
+.step::before{content:"";position:absolute;left:0;top:33px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
+.step.experiencia::before,.step.logro::before{background:var(--green);border-color:var(--green)}
+.when{display:flex;flex-direction:column;gap:4px;font-family:"JetBrains Mono",monospace}
+.when time{font-size:17px}
+.when span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.step h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin-bottom:5px}
+.step p{color:var(--muted);max-width:68ch}.step .org{color:var(--mark)}
+@media(max-width:900px){.step{grid-template-columns:1fr;gap:8px}.when{flex-direction:row;align-items:baseline;gap:12px}}
+</style>

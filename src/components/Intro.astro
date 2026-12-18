@@ -1,0 +1,59 @@
+---
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const { intro } = t(idioma);
+// los textos viajan al script como JSON: toda la intro se dibuja en un canvas
+const textos = JSON.stringify({ bienvenida: intro.bienvenida, escenas: intro.escenas, cierre: intro.cierre });
+---
+<script is:inline>
+  // Antes de pintar: solo se ve la primera vez de cada sesión, y nunca con "reducir movimiento"
+  (function () {
+    try {
+      var r = document.documentElement;
+      if (r.classList.contains('cubierta') || location.hash || sessionStorage.getItem('intro')) return;
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      sessionStorage.setItem('intro', '1');
+      r.classList.add('intro-on');
+    } catch (e) {}
+  })();
+</script>
+<div class="intro" id="intro" data-tono="claro">
+  <canvas id="intro-cv" aria-hidden="true"></canvas>
+  <p class="marca" aria-hidden="true"><b></b>portfolio</p>
+  <button class="saltar" id="intro-saltar" type="button">{intro.saltar}<span aria-hidden="true">→</span></button>
+  <div class="prog" aria-hidden="true"><i></i></div>
+  <script type="application/json" id="intro-textos" set:html={textos}></script>
+</div>
+<script>
+  import '../scripts/intro';
+</script>
+<style is:global>
+  /* Mientras suena la intro, la portada espera: sus animaciones empiezan al terminar */
+  html.intro-on { overflow: hidden; }
+  html.intro-on .hero, html.intro-on .hero *, html.intro-on .hero *::before, html.intro-on .hero *::after { animation-play-state: paused !important; }
+</style>
+<style>
+.intro{display:none;position:fixed;inset:0;z-index:70;overflow:hidden;background:#f6f2ea;color:#f4f6fb;font-family:var(--font);cursor:pointer}
+:global(html.intro-on) .intro,.intro.fin-ok,.intro.fin-salto{display:block}
+#intro-cv{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
+.marca{position:absolute;left:var(--pad);top:max(22px,env(safe-area-inset-top));margin-top:10px;display:flex;align-items:center;gap:9px;font:12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,246,251,.72);transition:opacity .5s}
+.marca b{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 12px #5eead4}
+.saltar{position:absolute;z-index:5;right:var(--pad);top:max(16px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;padding:9px 16px;border-radius:99px;border:1px solid rgba(244,246,251,.26);background:rgba(11,16,32,.35);backdrop-filter:blur(10px);color:#f4f6fb;font:600 14px var(--font);cursor:pointer;transition:opacity .5s,background .2s,color .2s}
+.saltar:hover,.saltar:focus-visible{background:#f4f6fb;color:#0b1020;outline:none}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,246,251,.14);transition:opacity .4s}
+.prog i{display:block;height:100%;background:#f4f6fb;transform:scaleX(0);transform-origin:left}
+.intro.corre .prog i{animation:carga var(--dur,10s) linear forwards}
+@keyframes carga{to{transform:none}}
+
+/* sobre fondos claros (menta, lima) los elementos del DOM se oscurecen */
+.intro[data-tono=claro] .marca{color:rgba(11,16,32,.78)}
+.intro[data-tono=claro] .saltar{color:#0b1020;border-color:rgba(11,16,32,.3);background:rgba(255,255,255,.3)}
+.intro[data-tono=claro] .saltar:hover,.intro[data-tono=claro] .saltar:focus-visible{background:#0b1020;color:#f4f6fb}
+.intro[data-tono=claro] .prog{background:rgba(11,16,32,.14)}.intro[data-tono=claro] .prog i{background:#0b1020}
+/* salida: tras completar solo queda la torre (el canvas pinta su propio fondo); si se salta, todo se desvanece */
+.intro.fin-ok{pointer-events:none;background-color:transparent}
+.intro.fin-ok :is(.marca,.saltar,.prog){opacity:0}
+.intro.fin-ok #intro-cv.apaga{opacity:0}
+.intro.fin-salto{pointer-events:none;opacity:0;transition:opacity .45s}
+</style>

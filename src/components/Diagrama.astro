@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../lib/imagenes';
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma; diagrama: string; titulo: string }
+const { idioma, diagrama, titulo } = Astro.props;
+const { ficha } = t(idioma);
+const src = imagen(diagrama);
+const alt = `${ficha.arquitectura} ${titulo}`;
+---
+<section class="block">
+  <div class="head obs"><h2>{ficha.arquitectura}</h2></div>
+  <button class="diagram" id="diag" aria-label={ficha.ampliar}><Image src={src} alt={alt} width={Math.min(src.width, 1600)} /></button>
+</section>
+<dialog id="zoom" aria-label={alt}><button>{ficha.cerrar}</button><Image src={src} alt={alt} width={Math.min(src.width, 3000)} /></dialog>
+<script>
+  const zoom = document.querySelector<HTMLDialogElement>('#zoom');
+  document.querySelector('#diag')?.addEventListener('click', () => zoom?.showModal());
+  zoom?.querySelector('button')?.addEventListener('click', () => zoom.close());
+</script>
+<style>
+.diagram{display:block;width:100%;background:#fff;border-radius:22px;padding:20px;cursor:zoom-in}
+.diagram img{margin:auto;max-height:640px}
+dialog{margin:auto;width:96vw;height:94vh;border:0;border-radius:18px;background:#fff;overflow:auto;padding:20px}
+dialog img{min-width:900px;width:100%}dialog::backdrop{background:rgba(5,10,30,.85)}
+dialog button{position:sticky;left:100%;top:0;float:right;background:#0a1434;color:#fff;border-radius:99px;padding:9px 18px}
+</style>

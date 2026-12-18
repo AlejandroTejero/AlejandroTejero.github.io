@@ -1,0 +1,90 @@
+[
+  {
+    "titulo": {
+      "es": "Desarrollo",
+      "en": "Development"
+    },
+    "items": {
+      "es": [
+        "Python",
+        "Django",
+        "APIs REST",
+        "C",
+        "C++",
+        "SQL",
+        "JavaScript",
+        "Go"
+      ],
+      "en": [
+        "Python",
+        "Django",
+        "REST APIs",
+        "C",
+        "C++",
+        "SQL",
+        "JavaScript",
+        "Go"
+      ]
+    }
+  },
+  {
+    "titulo": {
+      "es": "Datos",
+      "en": "Data"
+    },
+    "items": {
+      "es": [
+        "PostgreSQL",
+        "MySQL",
+        "Power BI",
+        "SAP"
+      ],
+      "en": [
+        "PostgreSQL",
+        "MySQL",
+        "Power BI",
+        "SAP"
+      ]
+    }
+  },
+  {
+    "titulo": {
+      "es": "Sistemas y redes",
+      "en": "Systems and networks"
+    },
+    "items": {
+      "es": [
+        "Linux",
+        "Docker",
+        "Git",
+        "TCP/IP",
+        "OSPF",
+        "Wireshark"
+      ],
+      "en": [
+        "Linux",
+        "Docker",
+        "Git",
+        "TCP/IP",
+        "OSPF",
+        "Wireshark"
+      ]
+    }
+  },
+  {
+    "titulo": {
+      "es": "Idiomas",
+      "en": "Languages"
+    },
+    "items": {
+      "es": [
+        "Español nativo",
+        "Inglés B1, preparando B2"
+      ],
+      "en": [
+        "Spanish, native",
+        "English B1, working towards B2"
+      ]
+    }
+  }
+]

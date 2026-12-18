@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import proyectos from '../data/proyectos.json';
+import { imagen } from '../lib/imagenes';
+import { ruta, t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const textos = t(idioma).proyectos;
+// Para cambiar los de la portada, mueve "destacado" en proyectos.json (máximo 5)
+const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
+---
+<section class="block" id="destacados">
+  <div class="head obs"><h2>{textos.titulo}</h2></div>
+  <div class="cols">
+    {destacados.map((p, i) => (
+      <article class:list={['col', { on: i === 0 }]} tabindex="0" aria-label={p.titulo}>
+        <div class="pic"><Image src={imagen(p.tarjeta)} alt="" widths={[640, 1200, 1800]} sizes="(max-width:900px) 92vw, 950px" /></div>
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <span class="name">{p.titulo}</span>
+        <div class="info">
+          <h3>{p.titulo} <small>{p.periodo}</small></h3>
+          {p.nota && <p class="note">{p.nota[idioma]}</p>}
+          <p class="sum">{p.resumen[idioma].split(' - ')[0]}</p>
+          <div class="foot">
+            <div class="tags">{p.tecnologias.slice(0, 3).map((x) => <span class="tag">{x}</span>)}</div>
+            <a class="go" href={ruta(idioma, `/proyectos/${p.id}/`)}>{textos.abrir} →</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="all" href={ruta(idioma, '/proyectos/')}>{textos.verTodos}<span class="arrow">→</span></a>
+</section>
+<script>
+  const columnas = [...document.querySelectorAll<HTMLElement>('.cols .col')];
+  const abrir = (col: HTMLElement) => columnas.forEach((c) => c.classList.toggle('on', c === col));
+  columnas.forEach((c) => ['mouseenter', 'focusin', 'click'].forEach((ev) => c.addEventListener(ev, () => abrir(c))));
+</script>
+<style>
+#destacados>*{max-width:1420px;margin-inline:auto}
+.cols{display:flex;gap:12px;height:clamp(460px,calc(100svh - 300px),700px)}
+.col{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);cursor:pointer;transition:flex-grow .8s var(--ease),border-color .4s}
+.col.on{flex-grow:5;border-color:var(--mark);cursor:default}
+.pic{position:absolute;inset:0;overflow:hidden;background:#13205a;transition:inset .8s var(--ease)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0b1536 1.2px,transparent 1.7px) 0 0/6px 6px,linear-gradient(rgba(19,32,90,.78),rgba(10,20,52,.95));transition:opacity .6s}
+.on .pic{inset:14px 14px 224px;border-radius:14px}
+.on .pic::after{opacity:0}
+.num{position:absolute;top:18px;left:0;right:0;text-align:center;font:13px "JetBrains Mono",monospace;color:#c3ccf2}
+.name{position:absolute;left:50%;bottom:24px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;color:#fff;font-size:clamp(21px,1.9vw,28px);font-weight:600;letter-spacing:-.03em}
+.on .num,.on .name{display:none}
+.info{position:absolute;left:26px;bottom:22px;width:min(640px,40vw);display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;translate:0 16px;transition:opacity .2s,translate .2s,visibility .2s}
+.on .info{opacity:1;visibility:visible;translate:0 0;transition:opacity .5s .35s,translate .6s .35s var(--ease),visibility 0s .35s}
+h3{font-size:clamp(26px,2.4vw,36px);line-height:1.05}
+h3 small{font:13px "JetBrains Mono",monospace;letter-spacing:0;color:var(--muted);margin-left:8px}
+.note{color:var(--mark);font-weight:600;font-size:14px}
+.sum{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:6px}
+.go{flex:none;background:var(--text);color:var(--bg);border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px}
+.all{display:flex;width:fit-content;align-items:center;gap:12px;margin-top:26px;font-weight:600}
+.all .arrow{background:var(--text);color:var(--bg)}
+@media(max-width:900px){
+ .cols{flex-direction:column;height:auto}
+ .col{flex:none;height:76px;transition:height .7s var(--ease)}.col.on{height:520px}
+ .name{writing-mode:horizontal-tb;rotate:none;translate:none;left:20px;bottom:20px;font-size:22px}
+ .num{left:auto;right:20px;top:27px}
+ .on .pic{inset:12px 12px 280px}
+ .info{left:18px;right:18px;bottom:18px;width:auto}.foot{flex-direction:column;align-items:flex-start}
+}
+</style>

@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TarjetaProyecto from '../../../components/TarjetaProyecto.astro';
+import CarruselProyectos from '../../../components/CarruselProyectos.astro';
+import Repositorios from '../../../components/Repositorios.astro';
+import proyectos from '../../../data/proyectos.json';
+import { idiomas, t, type Idioma } from '../../../lib/idioma';
+export const getStaticPaths = () => idiomas;
+const { idioma } = Astro.props as { idioma: Idioma };
+const textos = t(idioma).proyectos;
+---
+<Base idioma={idioma} camino="/proyectos/" seccion="proyectos" titulo={textos.titulo} descripcion={textos.intro}>
+  <div class="barra" role="group" aria-label={textos.vista.etiqueta}>
+    <button type="button" data-vista-btn="carrusel" aria-pressed="true">{textos.vista.carrusel}</button>
+    <button type="button" data-vista-btn="lista" aria-pressed="false">{textos.vista.lista}</button>
+  </div>
+  <CarruselProyectos idioma={idioma} />
+  <div class="top obs"><h1 class="page-title">{textos.titulo}</h1><p>{textos.intro}</p></div>
+  <div class="stack">{proyectos.map((p, i) => <TarjetaProyecto idioma={idioma} proyecto={p} orden={i} />)}</div>
+  <Repositorios idioma={idioma} />
+</Base>
+<script is:inline>
+try { var v = localStorage.getItem('vista-proyectos'); if (v === 'lista') document.documentElement.dataset.vista = 'lista'; } catch (e) {}
+</script>
+<noscript><style>.carrusel,.barra{display:none!important}.top,.stack{display:block!important}</style></noscript>
+<script>import '../../../scripts/tarjetas'; import '../../../scripts/carrusel';</script>
+<style>
+/* Cabecera y tarjetas a escala de ordenador, centradas */
+.top,.stack{max-width:calc(1120px + var(--pad)*2);margin-inline:auto}
+.top{padding-top:8px}
+/* Dos vistas: carrusel por defecto; la lista es la de siempre */
+.barra{max-width:calc(1280px + var(--pad)*2);margin:0 auto;padding:96px var(--pad) 0;display:flex;justify-content:flex-start;gap:4px;position:relative;z-index:3}
+.barra button{height:34px;padding:0 14px;border-radius:99px;font:600 13px/1 var(--font);color:var(--muted);background:transparent;border:1px solid transparent;cursor:pointer;transition:color .3s,background .3s}
+.barra button[aria-pressed=true]{color:var(--text);background:var(--soft);border-color:var(--line)}
+.barra button:hover{color:var(--text)}
+:global(html:not([data-vista=lista])) :is(.top,.stack){display:none}
+.page-title{font-size:clamp(44px,5vw,72px)}
+.top p{font-size:17px;margin-top:12px}
+.stack{padding:36px var(--pad) 0}
+</style>

@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "titulo": "Ingeniero de software",
+    "descripcion": "Ingeniero telemático y de software. Desarrollo productos y aplicaciones web, integrando IA y automatización. De la idea al despliegue."
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "sobreMi": "Sobre mí",
+    "trayectoria": "Trayectoria",
+    "proyectos": "Proyectos",
+    "contacto": "Contacto",
+    "menu": "Menú",
+    "temaClaro": "Cambiar a modo claro",
+    "temaOscuro": "Cambiar a modo oscuro"
+  },
+  "portada": {
+    "saludo": "Hola, soy",
+    "descripcion": "Ingeniero telemático y de software. Desarrollo productos y aplicaciones web, integrando IA y automatización.",
+    "remate": "De la idea al despliegue.",
+    "verProyectos": "Ver proyectos",
+    "cinta": [
+      "C#",
+      ".NET",
+      "Python",
+      "Django",
+      "Docker",
+      "SQL",
+      "GitHub"
+    ]
+  },
+  "sobreMi": {
+    "titulo": "Quién soy"
+  },
+  "trayectoria": {
+    "titulo": "Trayectoria",
+    "tipos": {
+      "educacion": "Formación",
+      "experiencia": "Experiencia",
+      "proyecto": "Proyecto",
+      "logro": "Logro"
+    }
+  },
+  "charla": {
+    "titulo": "Ponencia en seLIA 2026",
+    "resumen": "I Jornada sobre Software Libre e IA Abierta. URJC, campus de Fuenlabrada, 6 de julio de 2026.",
+    "leer": "Leer cómo fue",
+    "texto": "Al defender mi TFG, WebBuilder, los profesores me invitaron a participar en la I Jornada de Software Libre e IA Abierta (seLIA), en el campus de Fuenlabrada de la URJC. Presenté mi propuesta a la organización y la acogida fue mejor de lo que esperaba, con bastante interés en el proyecto.\n\nLa jornada reunió 38 actividades entre charlas y talleres, repartidas en varias salas a lo largo de todo el día, así que pude asistir a ponencias muy distintas entre sí: desde el despliegue de modelos de IA locales sin depender de proveedores externos, hasta debates sobre cómo regular el software libre o los riesgos de la productividad descontrolada del vibe coding.\n\nAunque ya había hecho presentaciones antes, esta fue distinta. La sentí como un reconocimiento del público a un esfuerzo que normalmente no se ve, y puso un broche perfecto a una etapa de mi vida que fue dura pero también muy bonita, de la que me quedo con muy buenos recuerdos."
+  },
+  "ia": {
+    "titulo": "Competencias"
+  },
+  "proyectos": {
+    "verTodos": "Ver todos los proyectos",
+    "titulo": "Proyectos",
+    "intro": "Cinco cosas que he construido, de un simulador en C++ a una plataforma que genera webs con IA.",
+    "abrir": "Ver proyecto",
+    "repos": "Otros proyectos",
+    "reposIntro": "Prácticas de asignaturas de la carrera.",
+    "t1": "Lo que",
+    "t2": "he hecho",
+    "unidad": "proyectos",
+    "arrastrar": "Arrastrar",
+    "ver": "Ver",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "vista": {
+      "etiqueta": "Vista de proyectos",
+      "carrusel": "Carrusel",
+      "lista": "Lista"
+    },
+    "ayuda": "Arrastra o usa las flechas"
+  },
+  "ficha": {
+    "volver": "Volver a proyectos",
+    "periodo": "Periodo",
+    "nota": "Nota",
+    "resultados": "Funcionando",
+    "arquitectura": "Arquitectura",
+    "siguiente": "Siguiente proyecto",
+    "ampliar": "Ampliar diagrama",
+    "cerrar": "Cerrar",
+    "memoria": "Memoria"
+  },
+  "contacto": {
+    "titulo": "Contacto",
+    "escribeme": "Escríbeme",
+    "cv": "Descargar CV",
+    "subir": "Volver arriba"
+  },
+  "noEncontrada": {
+    "titulo": "No existe",
+    "texto": "Esta página no existe o ha cambiado de sitio.",
+    "volver": "Ir al inicio"
+  },
+  "intro": {
+    "saltar": "Saltar",
+    "bienvenida": {
+      "titulo": "BIENVENIDO"
+    },
+    "escenas": [
+      {
+        "titulo": "DISEÑO WEB",
+        "sub": "Rápido, responsive y hecho para usarse."
+      },
+      {
+        "titulo": "AUTOMATIZACIÓN",
+        "sub": "El trabajo repetitivo, resuelto."
+      },
+      {
+        "titulo": "DATOS",
+        "sub": "Bases de datos limpias, rápidas y al día."
+      },
+      {
+        "titulo": "BRANDING",
+        "sub": "Una identidad coherente."
+      }
+    ],
+    "cierre": [
+      "Software a medida,",
+      "de la idea al despliegue."
+    ]
+  }
+}

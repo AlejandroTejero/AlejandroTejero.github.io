@@ -1,0 +1,97 @@
+[
+  {
+    "anio": "2026",
+    "tipo": "experiencia",
+    "titulo": {
+      "es": "Ingeniero de Software",
+      "en": "Software Engineer"
+    },
+    "institucion": "FCC Industrial",
+    "descripcion": null
+  },
+  {
+    "anio": "2026",
+    "tipo": "educacion",
+    "titulo": {
+      "es": "Graduación",
+      "en": "Graduation"
+    },
+    "institucion": "Universidad Rey Juan Carlos",
+    "descripcion": null
+  },
+  {
+    "anio": "2026",
+    "tipo": "logro",
+    "titulo": {
+      "es": "Ponente en I Jornada seLIA",
+      "en": "Speaker at I Jornada seLIA"
+    },
+    "institucion": "URJC",
+    "descripcion": {
+      "es": "Ponencia sobre WebBuilder en la I Jornada de IA de la URJC",
+      "en": "Talk about WebBuilder at URJC's 1st AI Conference"
+    }
+  },
+  {
+    "anio": "2026",
+    "tipo": "proyecto",
+    "titulo": {
+      "es": "WebBuilder (TFG)",
+      "en": "WebBuilder (Thesis)"
+    },
+    "institucion": null,
+    "descripcion": {
+      "es": "Generación automática de proyectos Django con IA generativa - propuesto a Matrícula de Honor",
+      "en": "Automatic generation of Django projects with generative AI - proposed for highest honors"
+    }
+  },
+  {
+    "anio": "2026",
+    "tipo": "experiencia",
+    "titulo": {
+      "es": "Prácticas de Ingeniería",
+      "en": "Engineering Internship"
+    },
+    "institucion": "Robert Bosch España S.L.U.",
+    "descripcion": {
+      "es": "Análisis de datos, automatización y producción",
+      "en": "Data analysis, automation and production"
+    }
+  },
+  {
+    "anio": "2025",
+    "tipo": "proyecto",
+    "titulo": {
+      "es": "GameRank",
+      "en": "GameRank"
+    },
+    "institucion": null,
+    "descripcion": {
+      "es": "Web catálogo de videojuegos con votos y comentarios - Matrícula de Honor",
+      "en": "Videogame catalog website with votes and comments - Highest honors"
+    }
+  },
+  {
+    "anio": "2023",
+    "tipo": "proyecto",
+    "titulo": {
+      "es": "Invernadero IoT",
+      "en": "IoT Greenhouse"
+    },
+    "institucion": null,
+    "descripcion": {
+      "es": "Simulador de invernadero automatizado, proyecto en C++",
+      "en": "Automated greenhouse simulator, project in C++"
+    }
+  },
+  {
+    "anio": "2021",
+    "tipo": "educacion",
+    "titulo": {
+      "es": "Inicio Ingeniería Telemática",
+      "en": "Started Telematics Engineering"
+    },
+    "institucion": "Universidad Rey Juan Carlos",
+    "descripcion": null
+  }
+]

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../lib/imagenes';
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const { charla } = t(idioma);
+---
+<div class="talk">
+  <div>
+    <h3>{charla.titulo}</h3>
+    <div>
+      <p>{charla.resumen}</p>
+      <details><summary>{charla.leer}</summary><p>{charla.texto}</p></details>
+    </div>
+  </div>
+  <Image src={imagen('seLIA/selia-cartel.png')} alt="seLIA" widths={[480, 957]} sizes="(max-width:900px) 92vw, 42vw" />
+</div>
+<style>
+/* El cartel es cuadrado: su columna también, así no deja bandas ni se recorta */
+.talk{margin:44px auto 0;max-width:1040px;border-radius:24px;background:var(--panel);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:center;overflow:hidden}
+.talk>div{padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:18px}
+.talk h3{font-size:clamp(26px,2.4vw,36px)}
+.talk p{color:#c3ccf2;max-width:520px;font-size:15px}
+.talk img{width:calc(100% - 32px);height:auto;aspect-ratio:1;object-fit:cover;margin:16px 16px 16px 0;border-radius:14px;background:#fff}
+.talk details p{margin-top:14px;font-size:14px;white-space:pre-line}
+.talk summary{cursor:pointer;font-weight:600}
+.talk details{margin-top:18px}
+@media(max-width:900px){.talk{grid-template-columns:minmax(0,1fr) minmax(0,280px)}}
+@media(max-width:600px){.talk{grid-template-columns:1fr}.talk img{width:auto;max-width:calc(100% - 32px);margin:0 16px 16px}}
+</style>

@@ -1,0 +1,5 @@
+/* Colores, tipografía y márgenes de toda la web */
+:root{--font:"Inter Tight Variable","Inter Tight",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--edge:clamp(18px,3vw,44px);--off:.5cm;--pad:calc(var(--edge) + var(--off));--green:#22b45e;--panel:linear-gradient(160deg,#24357a 0%,#13205a 45%,#0b1536 100%)}
+[data-theme=dark]{--bg:#0a1434;--bg2:#0e1a42;--text:#eef1fc;--muted:#97a3d1;--line:rgba(150,170,240,.14);--soft:rgba(120,145,230,.1);--mark:#6ee7a0}
+[data-theme=light]{--bg:#f3f5fb;--bg2:#fff;--text:#0c1638;--muted:#535d85;--line:rgba(12,22,56,.12);--soft:rgba(12,22,56,.055);--mark:#12763c}
+@media(max-width:900px){:root{--off:10px}}

@@ -1,0 +1,101 @@
+[
+  {
+    "nombre": {
+      "es": "Sistemas Operativos",
+      "en": "Operating Systems"
+    },
+    "url": "https://github.com/AlejandroTejero/SistemasOperativos",
+    "detalle": {
+      "es": "C · Shell",
+      "en": "C · Shell"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Python",
+      "en": "Python"
+    },
+    "url": "https://github.com/AlejandroTejero/Python",
+    "detalle": {
+      "es": "Programación de sockets y concurrencia",
+      "en": "Socket programming and concurrency"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Bases de Datos",
+      "en": "Databases"
+    },
+    "url": "https://github.com/AlejandroTejero/BasesDatos",
+    "detalle": {
+      "es": "SQL · Python",
+      "en": "SQL · Python"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Sistemas Distribuidos",
+      "en": "Distributed Systems"
+    },
+    "url": "https://github.com/AlejandroTejero/SistemasDistribuidos",
+    "detalle": {
+      "es": "Go",
+      "en": "Go"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Aplicaciones Telemáticas",
+      "en": "Telematics Applications"
+    },
+    "url": "https://github.com/AlejandroTejero/AplicacionesTelematicas",
+    "detalle": {
+      "es": "HTML · JavaScript",
+      "en": "HTML · JavaScript"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Arquitectura de Redes",
+      "en": "Network Architecture"
+    },
+    "url": "https://github.com/AlejandroTejero/ArquitecturaRedes",
+    "detalle": {
+      "es": "Capturas y análisis de tráfico",
+      "en": "Traffic captures and analysis"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Ensamblador",
+      "en": "Assembly"
+    },
+    "url": "https://github.com/AlejandroTejero/Ensamblador",
+    "detalle": {
+      "es": "ASM",
+      "en": "ASM"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Gestión de Redes y Sistemas",
+      "en": "Network and Systems Management"
+    },
+    "url": "https://github.com/AlejandroTejero/GestionRedesSistemas",
+    "detalle": {
+      "es": "Python",
+      "en": "Python"
+    }
+  },
+  {
+    "nombre": {
+      "es": "Pascal",
+      "en": "Pascal"
+    },
+    "url": "https://github.com/AlejandroTejero/Pascal",
+    "detalle": {
+      "es": "Fundamentos de programación",
+      "en": "Programming fundamentals"
+    }
+  }
+]

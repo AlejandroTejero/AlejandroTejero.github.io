@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '../styles/variables.css';
+import '../styles/base.css';
+import Navbar from '../components/Navbar.astro';
+import Intro from '../components/Intro.astro';
+import Contacto from '../components/Contacto.astro';
+import { ruta, t, type Idioma } from '../lib/idioma';
+
+interface Props {
+  idioma: Idioma;
+  /** Ruta sin idioma, por ejemplo "/proyectos/". */
+  camino: string;
+  seccion?: 'inicio' | 'proyectos' | null;
+  titulo?: string;
+  descripcion?: string;
+}
+const { idioma, camino, seccion = null, titulo, descripcion } = Astro.props;
+const textos = t(idioma);
+const url = (i: Idioma) => new URL(ruta(i, camino), Astro.site).href;
+const tituloPagina = titulo ? `${titulo} · Alejandro Tejero` : `Alejandro Tejero · ${textos.meta.titulo}`;
+const desc = descripcion ?? textos.meta.descripcion;
+---
+<!doctype html>
+<html lang={idioma} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{tituloPagina}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={url(idioma)} />
+    <link rel="alternate" hreflang="es" href={url('es')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={url(idioma)} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Antes de pintar: tema guardado y telón de la página anterior
+      (function (r) {
+        r.classList.add('js');
+        try {
+          r.dataset.theme = localStorage.getItem('theme') || 'dark';
+          if (sessionStorage.getItem('telon')) r.classList.add('cubierta');
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    {seccion === 'inicio' && <Intro idioma={idioma} />}
+    <Navbar idioma={idioma} camino={camino} seccion={seccion} />
+    <main><slot /></main>
+    <Contacto idioma={idioma} enchufe={seccion === 'inicio'} />
+    <div class="curtain" id="curtain"></div>
+    <script>
+      import '../scripts/revelar';
+      import '../scripts/telon';
+    </script>
+  </body>
+</html>
