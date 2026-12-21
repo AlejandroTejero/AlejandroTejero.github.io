@@ -204,7 +204,7 @@ const imgGdb = imagen(gdb.imagen);
 .ctrl button{height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-weight:600;transition:background .2s}
 .ctrl button:hover{background:var(--soft)}
 .ctrl button.main{background:var(--text);color:var(--bg);border-color:var(--text)}
-.term{border-radius:20px;background:color-mix(in srgb,var(--bg) 60%,#000);border:1px solid var(--line);color:#d9e8c9;padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",monospace;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
+.term{border-radius:20px;background:var(--term);--text:var(--term-text);--muted:var(--term-muted);--mark:var(--term-mark);--bg:var(--term-bg);--bg2:var(--term-panel);--line:var(--term-line);border:1px solid var(--line);color:#d9e8c9;padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",monospace;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
 .term header{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-bottom:10px;font-size:12.5px}
 .log{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .log :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

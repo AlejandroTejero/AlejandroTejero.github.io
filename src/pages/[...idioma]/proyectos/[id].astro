@@ -11,7 +11,7 @@ import InformeRepo from '../../../components/firmas/InformeRepo.astro';
 import CabeceraGameRank from '../../../components/firmas/CabeceraGameRank.astro';
 import proyectos from '../../../data/proyectos.json';
 import { imagen } from '../../../lib/imagenes';
-import { variables } from '../../../lib/tema';
+import { paletaProyecto } from '../../../lib/tema';
 import { idiomas, ruta, t, type Idioma } from '../../../lib/idioma';
 
 export const getStaticPaths = () =>
@@ -39,8 +39,8 @@ const laterales: Record<string, any> = { 'gamerank': CabeceraGameRank };
 const Lateral = laterales[p.id];
 // WebBuilder coloca el diagrama junto al vídeo, dentro de su propia pieza
 const diagramaEnFirma = ['webbuilder', 'gamerank', 'invernadero', 'tactical-battle'];
-// La página entera (barra, pie y telón incluidos) toma los colores del proyecto, con el tema claro o el oscuro
-const paleta = `:root,:root[data-theme]{${variables(p.tema)};color-scheme:dark}`;
+// La página entera (barra, pie y telón incluidos) toma los colores del proyecto: su paleta oscura o su versión clara
+const paleta = paletaProyecto(p.tema, p.temaClaro);
 const enlaces = Object.entries(p.enlaces);
 ---
 <Base idioma={idioma} camino={`/proyectos/${p.id}/`} seccion="proyectos" titulo={p.titulo} descripcion={p.resumen[idioma]} sinContacto>
@@ -84,11 +84,14 @@ const enlaces = Object.entries(p.enlaces);
         {p.resultados.length > 0 && <Visor idioma={idioma} resultados={p.resultados} />}
       </Fragment>}
 
+  {!diagramaEnFirma.includes(p.id) && (
+    <div class="arq-centro"><Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} enLinea /></div>
+  )}
+
   <section class="block detalle">
     <div class="head obs"><h2>{ficha.detalle}</h2></div>
     <p class="lead obs">{p.descripcion[idioma]}</p>
   </section>
-  {!diagramaEnFirma.includes(p.id) && <Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} />}
   <div class="fin"></div>
 </Base>
 <style>
@@ -122,6 +125,10 @@ dt{color:var(--muted)}dd{text-align:right;font-weight:600}
 /* el texto del proyecto aparece al hacer scroll */
 :where(.js) .detalle .lead.obs{opacity:0;translate:0 24px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
 .detalle .lead.obs.in{opacity:1;translate:0 0}
+/* arquitectura centrada, encima de "El proyecto" (proyectos que no la llevan en su propia pieza) */
+.arq-centro{display:flex;justify-content:center;padding:clamp(56px,6vw,96px) var(--pad) 0}
+.arq-centro :global(.en-linea){display:flex;flex-direction:column;align-items:center;text-align:center;width:min(560px,100%)}
+.arq-centro :global(.en-linea .diagram){width:100%}
 .fin{height:clamp(80px,9vw,130px)}
 @media(max-width:900px){.phead{padding-top:100px}.grid,.grid.lat{grid-template-columns:1fr}}
 </style>

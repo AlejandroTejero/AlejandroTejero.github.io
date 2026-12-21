@@ -11,6 +11,15 @@
       "linea": "rgba(61,220,132,.18)",
       "degradado": "linear-gradient(160deg,#1c5a37 0%,#0b2416 100%)"
     },
+    "temaClaro": {
+      "fondo": "#dcf8c9",
+      "texto": "#10290a",
+      "suave": "#47623d",
+      "acento": "#2a6a14",
+      "panel": "#edfce2",
+      "linea": "rgba(42,106,20,.18)",
+      "degradado": "linear-gradient(160deg,#c3eea8 0%,#e6fad6 100%)"
+    },
     "titulo": "WebBuilder",
     "resumen": {
       "es": "TFG: convierte cualquier API pública en un proyecto Django desplegable con IA - 9,9, propuesto a Matrícula de Honor",
@@ -93,6 +102,15 @@
       "linea": "rgba(232,121,249,.2)",
       "degradado": "linear-gradient(160deg,#5b2380 0%,#1d1030 100%)"
     },
+    "temaClaro": {
+      "fondo": "#efd9fb",
+      "texto": "#2a0d3a",
+      "suave": "#6a4d7d",
+      "acento": "#7a1f99",
+      "panel": "#f8edfd",
+      "linea": "rgba(122,31,153,.18)",
+      "degradado": "linear-gradient(160deg,#e2bdf6 0%,#f6e8fd 100%)"
+    },
     "titulo": "GameRank",
     "resumen": {
       "es": "Catálogo y ranking social de videojuegos con APIs externas - Matrícula de Honor",
@@ -148,6 +166,15 @@
       "panel": "#211c14",
       "linea": "rgba(241,236,223,.12)",
       "degradado": "linear-gradient(160deg,#4a5a2a 0%,#1f1a10 100%)"
+    },
+    "temaClaro": {
+      "fondo": "#e8f2be",
+      "texto": "#25300a",
+      "suave": "#5b6a35",
+      "acento": "#4d6a10",
+      "panel": "#f4f9db",
+      "linea": "rgba(77,106,16,.18)",
+      "degradado": "linear-gradient(160deg,#d8e79c 0%,#f2f8d6 100%)"
     },
     "titulo": "Invernadero IoT",
     "resumen": {
@@ -223,6 +250,15 @@
       "linea": "rgba(34,211,238,.2)",
       "degradado": "linear-gradient(160deg,#0f4a57 0%,#061a20 100%)"
     },
+    "temaClaro": {
+      "fondo": "#d3f3fa",
+      "texto": "#08303a",
+      "suave": "#3d6a76",
+      "acento": "#0b6b82",
+      "panel": "#e7f9fd",
+      "linea": "rgba(11,107,130,.18)",
+      "degradado": "linear-gradient(160deg,#b3e8f4 0%,#e4f8fc 100%)"
+    },
     "titulo": "Tactical Battle",
     "resumen": {
       "es": "Simulador de combate táctico por turnos, cliente-servidor hecho en Python con sockets",
@@ -296,6 +332,15 @@
       "panel": "#1f1f25",
       "linea": "rgba(242,241,238,.12)",
       "degradado": "linear-gradient(160deg,#3a3a44 0%,#18181d 100%)"
+    },
+    "temaClaro": {
+      "fondo": "#e2e4e8",
+      "texto": "#16191f",
+      "suave": "#586070",
+      "acento": "#d1480c",
+      "panel": "#f1f2f5",
+      "linea": "rgba(22,25,31,.13)",
+      "degradado": "linear-gradient(160deg,#cfd3da 0%,#eef0f3 100%)"
     },
     "titulo": "Repo Analyzer",
     "resumen": {

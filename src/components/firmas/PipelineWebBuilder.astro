@@ -201,7 +201,7 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
 .st.on,.st:hover{opacity:1}.st.on .dot{background:var(--mark);border-color:var(--mark);color:var(--bg)}
 .st.done{opacity:.85}.st.done .dot{border-color:var(--mark);color:var(--mark)}
 .stage{display:flex;flex-direction:column}
-.scr{position:relative;aspect-ratio:16/10;overflow:hidden;background:color-mix(in srgb,var(--bg) 70%,#000)}
+.scr{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--term);--text:var(--term-text);--muted:var(--term-muted);--mark:var(--term-mark);--bg:var(--term-bg);--bg2:var(--term-panel);--line:var(--term-line);color:var(--text)}
 .pane{position:absolute;inset:0;padding:clamp(16px,2.2vw,28px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .6s var(--ease),visibility 0s .25s;overflow:auto}
 .pane.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .15s,transform .6s .15s var(--ease)}
 .pane.media{padding:0;background:#000}

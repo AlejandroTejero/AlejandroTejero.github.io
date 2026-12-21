@@ -153,12 +153,12 @@ const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unid
 .board :global(.lb){display:grid;place-items:center;color:var(--muted)}
 .board :global(.cell){aspect-ratio:1;border-radius:9px;background:color-mix(in srgb,var(--mark) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--mark) 12%,transparent);display:grid;place-items:center;position:relative}
 .board :global(.u){width:78%;height:78%;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:clamp(10px,1vw,12.5px);background:color-mix(in srgb,var(--mark) 22%,var(--bg));border:1px solid var(--mark);animation:drop .5s var(--ease) both}
-.board :global(.u.dead){background:#3a1420;border-color:#fb4b6b;color:#fb4b6b;text-decoration:line-through}
+.board :global(.u.dead){background:color-mix(in srgb,#fb4b6b 20%,var(--bg));border-color:#fb4b6b;color:#fb4b6b;text-decoration:line-through}
 .board :global(.cell.tgt){background:rgba(251,75,107,.22)}
 .board :global(.cell.tgt)::after{content:"";position:absolute;inset:-4px;border:2px solid #fb4b6b;border-radius:11px;animation:ping 1s ease-out infinite}
 @keyframes drop{from{opacity:0;transform:translateY(-12px) scale(.8)}}
 @keyframes ping{from{opacity:1;transform:scale(.85)}to{opacity:0;transform:scale(1.15)}}
-.tlog,.msg{font:12.5px/1.55 "JetBrains Mono",monospace;background:color-mix(in srgb,var(--bg) 70%,#000);border-radius:10px;padding:10px 12px}
+.tlog,.msg{font:12.5px/1.55 "JetBrains Mono",monospace;background:var(--term);--text:var(--term-text);--muted:var(--term-muted);--mark:var(--term-mark);--bg:var(--term-bg);--bg2:var(--term-panel);--line:var(--term-line);color:var(--text);border-radius:10px;padding:10px 12px}
 .tlog{margin-top:12px;height:124px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:color-mix(in srgb,var(--text) 75%,transparent)}
 .tlog :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .match :global(.y){color:var(--mark)}.match :global(.h){color:#fb4b6b}
