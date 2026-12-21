@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import proyectos from '../data/proyectos.json';
 import { imagen } from '../lib/imagenes';
 import { ruta, t, type Idioma } from '../lib/idioma';
+import { variables } from '../lib/tema';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const textos = t(idioma).proyectos;
@@ -13,7 +14,7 @@ const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
   <div class="head obs"><h2>{textos.titulo}</h2></div>
   <div class="cols">
     {destacados.map((p, i) => (
-      <article class:list={['col', { on: i === 0 }]} tabindex="0" aria-label={p.titulo}>
+      <article class:list={['col', { on: i === 0 }]} style={variables(p.tema)} tabindex="0" aria-label={p.titulo}>
         <div class="pic"><Image src={imagen(p.tarjeta)} alt="" widths={[640, 1200, 1800]} sizes="(max-width:900px) 92vw, 950px" /></div>
         <span class="num">{String(i + 1).padStart(2, '0')}</span>
         <span class="name">{p.titulo}</span>
@@ -39,15 +40,15 @@ const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
 <style>
 #destacados>*{max-width:1420px;margin-inline:auto}
 .cols{display:flex;gap:12px;height:clamp(460px,calc(100svh - 300px),700px)}
-.col{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);cursor:pointer;transition:flex-grow .8s var(--ease),border-color .4s}
+.col{color:var(--text);position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);cursor:pointer;transition:flex-grow .8s var(--ease),border-color .4s}
 .col.on{flex-grow:5;border-color:var(--mark);cursor:default}
-.pic{position:absolute;inset:0;overflow:hidden;background:#13205a;transition:inset .8s var(--ease)}
+.pic{position:absolute;inset:0;overflow:hidden;background:var(--bg2);transition:inset .8s var(--ease)}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0b1536 1.2px,transparent 1.7px) 0 0/6px 6px,linear-gradient(rgba(19,32,90,.78),rgba(10,20,52,.95));transition:opacity .6s}
+.pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--bg) 1.2px,transparent 1.7px) 0 0/6px 6px,linear-gradient(color-mix(in srgb,var(--bg2) 80%,transparent),color-mix(in srgb,var(--bg) 95%,transparent));transition:opacity .6s}
 .on .pic{inset:14px 14px 224px;border-radius:14px}
 .on .pic::after{opacity:0}
-.num{position:absolute;top:18px;left:0;right:0;text-align:center;font:13px "JetBrains Mono",monospace;color:#c3ccf2}
-.name{position:absolute;left:50%;bottom:24px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;color:#fff;font-size:clamp(21px,1.9vw,28px);font-weight:600;letter-spacing:-.03em}
+.num{position:absolute;top:18px;left:0;right:0;text-align:center;font:13px "JetBrains Mono",monospace;color:var(--muted)}
+.name{position:absolute;left:50%;bottom:24px;translate:-50% 0;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;color:var(--text);font-size:clamp(21px,1.9vw,28px);font-weight:600;letter-spacing:-.03em}
 .on .num,.on .name{display:none}
 .info{position:absolute;left:26px;bottom:22px;width:min(640px,40vw);display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;translate:0 16px;transition:opacity .2s,translate .2s,visibility .2s}
 .on .info{opacity:1;visibility:visible;translate:0 0;transition:opacity .5s .35s,translate .6s .35s var(--ease),visibility 0s .35s}

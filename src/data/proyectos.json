@@ -2,6 +2,15 @@
   {
     "id": "webbuilder",
     "destacado": true,
+    "tema": {
+      "fondo": "#06110b",
+      "texto": "#e6f7ec",
+      "suave": "#8fb39c",
+      "acento": "#3ddc84",
+      "panel": "#0f2418",
+      "linea": "rgba(61,220,132,.18)",
+      "degradado": "linear-gradient(160deg,#1c5a37 0%,#0b2416 100%)"
+    },
     "titulo": "WebBuilder",
     "resumen": {
       "es": "TFG: convierte cualquier API pública en un proyecto Django desplegable con IA - 9,9, propuesto a Matrícula de Honor",
@@ -75,6 +84,15 @@
   {
     "id": "gamerank",
     "destacado": true,
+    "tema": {
+      "fondo": "#0d0716",
+      "texto": "#f7ecfd",
+      "suave": "#b9a3cc",
+      "acento": "#e879f9",
+      "panel": "#1d1030",
+      "linea": "rgba(232,121,249,.2)",
+      "degradado": "linear-gradient(160deg,#5b2380 0%,#1d1030 100%)"
+    },
     "titulo": "GameRank",
     "resumen": {
       "es": "Catálogo y ranking social de videojuegos con APIs externas - Matrícula de Honor",
@@ -122,6 +140,15 @@
   {
     "id": "invernadero",
     "destacado": true,
+    "tema": {
+      "fondo": "#15120d",
+      "texto": "#f1ecdf",
+      "suave": "#b3a993",
+      "acento": "#9bd34a",
+      "panel": "#211c14",
+      "linea": "rgba(241,236,223,.12)",
+      "degradado": "linear-gradient(160deg,#4a5a2a 0%,#1f1a10 100%)"
+    },
     "titulo": "Invernadero IoT",
     "resumen": {
       "es": "Simulador de invernadero automatizado con sensores y actuadores en C++, mi primer proyecto grande de la carrera",
@@ -187,6 +214,15 @@
   {
     "id": "tactical-battle",
     "destacado": true,
+    "tema": {
+      "fondo": "#040a0e",
+      "texto": "#d9f6fb",
+      "suave": "#7fb3bd",
+      "acento": "#22d3ee",
+      "panel": "#0a1820",
+      "linea": "rgba(34,211,238,.2)",
+      "degradado": "linear-gradient(160deg,#0f4a57 0%,#061a20 100%)"
+    },
     "titulo": "Tactical Battle",
     "resumen": {
       "es": "Simulador de combate táctico por turnos, cliente-servidor hecho en Python con sockets",
@@ -252,6 +288,15 @@
   {
     "id": "repo-analyzer",
     "destacado": true,
+    "tema": {
+      "fondo": "#151519",
+      "texto": "#f2f1ee",
+      "suave": "#a3a3ab",
+      "acento": "#ff7a2f",
+      "panel": "#1f1f25",
+      "linea": "rgba(242,241,238,.12)",
+      "degradado": "linear-gradient(160deg,#3a3a44 0%,#18181d 100%)"
+    },
     "titulo": "Repo Analyzer",
     "resumen": {
       "es": "Herramienta de analítica de repositorios de software en Python: actividad, dependencias y bus factor, con visualización en Altair y notebook Marimo",

@@ -1,0 +1,172 @@
+---
+import type proyectos from '../../data/proyectos.json';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
+const { idioma } = Astro.props;
+
+const T = {
+  es: {
+    titulo: 'Una partida real, turno a turno',
+    intro: 'Reconstruida a partir de las terminales de los dos clientes. Avanza los turnos para ver cómo el servidor coordina a ambos jugadores.',
+    atacante: 'atacante', defensor: 'defensor', servidor: 'servidor', subServidor: 'lobby · partidas · ranking',
+    anterior: 'Anterior', siguiente: 'Siguiente turno', reproducir: 'Reproducir', pausar: 'Pausar', turno: 'Turno',
+    nota: 'Reconstruida a partir de la salida real del programa; algunas líneas van resumidas.',
+    pasos: ['Conexión y emparejamiento', 'Posicionamiento', 'Turno de Alejandro: dispara el Francotirador', 'Resultado: Médico eliminado', 'Turno de Sergio'],
+    unidades: { MED: 'Médico', ART: 'Artillero', FRA: 'Francotirador', INT: 'Inteligencia' },
+  },
+  en: {
+    titulo: 'A real match, turn by turn',
+    intro: 'Rebuilt from both clients’ terminals. Step through the turns to see how the server coordinates the two players.',
+    atacante: 'attacker', defensor: 'defender', servidor: 'server', subServidor: 'lobby · matches · ranking',
+    anterior: 'Previous', siguiente: 'Next turn', reproducir: 'Play', pausar: 'Pause', turno: 'Turn',
+    nota: 'Rebuilt from the program’s real output (in Spanish); some lines are condensed.',
+    pasos: ['Connection and matchmaking', 'Placement', 'Alejandro’s turn: the Sniper fires', 'Result: Medic eliminated', 'Sergio’s turn'],
+    unidades: { MED: 'Medic', ART: 'Gunner', FRA: 'Sniper', INT: 'Intel' },
+  },
+}[idioma];
+
+/* Salida real de los dos clientes (paso1-3 de las capturas) */
+const turnos = [
+  { place: false, turn: '', tgt: '', dead: '',
+    a: ['Cliente corriendo en (127.0.0.1, 50188)', 'Introduzca el nombre de usuario: Alejandro', 'Mi oponente es Sergio', 'Empiezo atacando'],
+    b: ['Cliente corriendo en (127.0.0.1, 42594)', 'Introduzca el nombre de usuario: Sergio', 'Mi oponente es Alejandro', 'Empiezo defendiendo'],
+    m: ['<y>lobby</y> 2 jugadores en espera', '<y>match</y> Alejandro vs Sergio', 'hilo de partida creado'] },
+  { place: true, turn: '', tgt: '', dead: '',
+    a: ['Vamos a posicionar a nuestros personajes', 'Medico en A1 · Artillero en B2', 'Francotirador en C3 · Inteligencia en B4', 'Posicionamiento terminado.'],
+    b: ['Vamos a posicionar a nuestros personajes', 'Medico en A1 · Artillero en A2', 'Francotirador en A3 · Inteligencia en A4', 'Posicionamiento terminado.'],
+    m: ['<y>recv</y> tablero Alejandro', '<y>recv</y> tablero Sergio', 'tableros validados'] },
+  { place: true, turn: 'A', tgt: 'A1', dead: '',
+    a: ['Es nuestro turno.', '5: Dispara a una celda. Daño 3. (Francotirador)', 'Selecciona la accion de este turno: 5', 'Indica las coordenadas a las que disparar: A1'],
+    b: ['Turno de Alejandro', 'Esperando la acción del rival...'],
+    m: ['<y>recv</y> accion=5 celda=A1', 'calculando impacto sobre Sergio...'] },
+  { place: true, turn: '', tgt: '', dead: 'A1',
+    a: ['--- RESULTADO DE LA ACCION ---', '<h>Medico ha sido eliminado</h>'],
+    b: ['--- INFORME ---', '<h>Tu Medico [A1] ha sido eliminado</h>', 'Equipo restante: 3'],
+    m: ['<h>hit</h> A1 · Médico (Sergio)', '<y>send</y> resultado a ambos clientes'] },
+  { place: true, turn: 'B', tgt: '', dead: 'A1',
+    a: ['Turno de Sergio', 'Esperando la acción del rival...'],
+    b: ['Es nuestro turno.', '---SITUACION EQUIPO---', 'Artillero A2 · Francotirador A3 · Inteligencia A4', 'Selecciona la accion de este turno: _'],
+    m: ['<y>turn</y> Sergio', 'esperando accion...'] },
+];
+const equipos = {
+  A: { A1: 'MED', B2: 'ART', C3: 'FRA', B4: 'INT' },
+  B: { A1: 'MED', A2: 'ART', A3: 'FRA', A4: 'INT' },
+};
+const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unidades, turno: T.turno, reproducir: T.reproducir, pausar: T.pausar });
+---
+<section class="block tb">
+  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="match" id="tbMatch" data-d={datos}>
+    <div class="side" data-lado="A"><header>Alejandro <small>{T.atacante} · 127.0.0.1:50188</small></header><div class="board"></div><div class="tlog"></div></div>
+    <div class="server">
+      <div class="srv"><b>{T.servidor}</b><small>{T.subServidor}</small></div>
+      <div class="wire"><i></i></div>
+      <div class="msg" id="tbMsg"></div>
+      <div class="wire back"><i></i></div>
+    </div>
+    <div class="side" data-lado="B"><header>Sergio <small>{T.defensor} · 127.0.0.1:42594</small></header><div class="board"></div><div class="tlog"></div></div>
+  </div>
+  <div class="turnbar">
+    <button type="button" id="tbPrev">{T.anterior}</button>
+    <div class="pips" id="tbPips">{turnos.map(() => <i></i>)}</div>
+    <button type="button" id="tbNext" class="main">{T.siguiente}</button>
+    <button type="button" id="tbPlay">{T.reproducir}</button>
+    <p class="stepname" id="tbName" aria-live="polite"></p>
+  </div>
+  <p class="note">{T.nota}</p>
+</section>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('#tbMatch')!;
+  const D = JSON.parse(caja.dataset.d!);
+  const lados = [...caja.querySelectorAll<HTMLElement>('.side')];
+  const pips = [...document.querySelectorAll<HTMLElement>('#tbPips i')];
+  const play = document.querySelector<HTMLButtonElement>('#tbPlay')!;
+  const cols = ['A', 'B', 'C', 'D'];
+  // <y> y <h> son las dos marcas de color de las terminales; el resto del texto se escapa
+  const linea = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+    .replace(/&#60;(\/?)(y|h)&#62;/g, (_, cierre, t) => (cierre ? '</span>' : `<span class="${t}">`));
+  let i = 2, reloj = 0;
+
+  const tablero = (equipo: Record<string, string>, ver: boolean, tgt: string, dead: string) => {
+    let h = '<span></span>' + cols.map((c) => `<span class="lb">${c}</span>`).join('');
+    for (let r = 1; r <= 4; r++) {
+      h += `<span class="lb">${r}</span>`;
+      for (const c of cols) {
+        const id = c + r, u = ver ? equipo[id] : '';
+        h += `<div class="cell${tgt === id ? ' tgt' : ''}">${u ? `<span class="u${dead === id ? ' dead' : ''}" title="${D.unidades[u]}">${u}</span>` : ''}</div>`;
+      }
+    }
+    return h;
+  };
+  const mostrar = (n: number) => {
+    i = n;
+    const t = D.turnos[n];
+    lados.forEach((lado) => {
+      const L = lado.dataset.lado as 'A' | 'B';
+      lado.querySelector('.board')!.innerHTML = tablero(D.equipos[L], t.place, L === 'B' ? t.tgt : '', L === 'B' ? t.dead : '');
+      lado.querySelector('.tlog')!.innerHTML = (L === 'A' ? t.a : t.b).map((x: string) => `<p>${linea(x)}</p>`).join('');
+      lado.classList.toggle('turn', t.turn === L);
+    });
+    document.querySelector('#tbMsg')!.innerHTML = t.m.map((x: string, k: number) => `<p style="animation-delay:${k * 0.2}s">${linea(x)}</p>`).join('');
+    pips.forEach((p, j) => p.classList.toggle('on', j <= n));
+    document.querySelector('#tbName')!.textContent = `${D.turno} ${n + 1}/${D.turnos.length} · ${D.pasos[n]}`;
+    (document.querySelector('#tbPrev') as HTMLButtonElement).disabled = n === 0;
+  };
+  const parar = () => { clearInterval(reloj); reloj = 0; play.textContent = D.reproducir; };
+  document.querySelector('#tbPrev')!.addEventListener('click', () => { parar(); mostrar(Math.max(0, i - 1)); });
+  document.querySelector('#tbNext')!.addEventListener('click', () => { parar(); mostrar((i + 1) % D.turnos.length); });
+  play.addEventListener('click', () => {
+    if (reloj) return parar();
+    play.textContent = D.pausar;
+    reloj = window.setInterval(() => mostrar((i + 1) % D.turnos.length), 2600);
+  });
+  mostrar(i);
+</script>
+
+<style>
+/* cuadrícula de fondo muy tenue, que se pierde hacia el centro */
+.tb{background-image:radial-gradient(ellipse at 50% 40%,transparent 0,var(--bg) 75%),linear-gradient(color-mix(in srgb,var(--mark) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mark) 5%,transparent) 1px,transparent 1px);background-size:100% 100%,64px 64px,64px 64px}
+.tb h2{font-family:"JetBrains Mono",monospace;letter-spacing:-.06em}
+.match>*{min-width:0}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.side{background:color-mix(in srgb,var(--bg2) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:16px;transition:border-color .3s,box-shadow .3s}
+.side header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;margin-bottom:12px;font-weight:700}
+.side header small{font:12.5px "JetBrains Mono",monospace;color:var(--muted);font-weight:400;text-align:right}
+.side.turn{border-color:var(--mark);box-shadow:0 0 0 1px var(--mark),0 0 40px -10px var(--mark)}
+.board{display:grid;grid-template-columns:22px repeat(4,minmax(0,1fr));gap:5px;font:12px "JetBrains Mono",monospace}
+.board :global(.lb){display:grid;place-items:center;color:var(--muted)}
+.board :global(.cell){aspect-ratio:1;border-radius:9px;background:color-mix(in srgb,var(--mark) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--mark) 12%,transparent);display:grid;place-items:center;position:relative}
+.board :global(.u){width:78%;height:78%;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:clamp(10px,1vw,12.5px);background:color-mix(in srgb,var(--mark) 22%,var(--bg));border:1px solid var(--mark);animation:drop .5s var(--ease) both}
+.board :global(.u.dead){background:#3a1420;border-color:#fb4b6b;color:#fb4b6b;text-decoration:line-through}
+.board :global(.cell.tgt){background:rgba(251,75,107,.22)}
+.board :global(.cell.tgt)::after{content:"";position:absolute;inset:-4px;border:2px solid #fb4b6b;border-radius:11px;animation:ping 1s ease-out infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-12px) scale(.8)}}
+@keyframes ping{from{opacity:1;transform:scale(.85)}to{opacity:0;transform:scale(1.15)}}
+.tlog,.msg{font:12.5px/1.55 "JetBrains Mono",monospace;background:color-mix(in srgb,var(--bg) 70%,#000);border-radius:10px;padding:10px 12px}
+.tlog{margin-top:12px;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:color-mix(in srgb,var(--text) 75%,transparent)}
+.tlog :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match :global(.y){color:var(--mark)}.match :global(.h){color:#fb4b6b}
+.server{display:flex;flex-direction:column;gap:12px;text-align:center}
+.srv{border-radius:18px;border:1px dashed var(--mark);padding:16px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.srv b{display:block;font:600 18px "JetBrains Mono",monospace}
+.srv small{font:12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.wire{position:relative;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
+.wire i{position:absolute;top:0;width:24%;height:100%;background:var(--mark);border-radius:3px;animation:pkt 1.4s linear infinite}
+.wire.back i{animation-direction:reverse}
+@keyframes pkt{from{left:-25%}to{left:100%}}
+.msg{text-align:left;min-height:110px;border:1px solid var(--line)}
+.msg :global(p){animation:pop .4s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+.turnbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:18px}
+.turnbar button{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
+.turnbar button:disabled{opacity:.4;cursor:default}
+.turnbar button.main{background:var(--mark);color:var(--bg);border-color:var(--mark)}
+.pips{display:flex;gap:6px;margin:0 8px}
+.pips i{width:28px;height:6px;border-radius:3px;background:var(--bg2);transition:background .3s}
+.pips i.on{background:var(--mark)}
+.stepname{width:100%;text-align:center;font:600 15px "JetBrains Mono",monospace;margin-top:12px}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.match{grid-template-columns:1fr}.server{order:-1}}
+@media(max-width:600px){.tb h2{font-size:clamp(34px,10vw,48px)}.side{padding:12px}.tlog{height:auto;min-height:110px;font-size:11.5px}.tlog :global(p){white-space:normal}}
+</style>

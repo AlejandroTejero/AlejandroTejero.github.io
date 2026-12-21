@@ -1,0 +1,173 @@
+---
+import { Image } from 'astro:assets';
+import type proyectos from '../../data/proyectos.json';
+import { imagen } from '../../lib/imagenes';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
+const { idioma, proyecto: p } = Astro.props;
+
+const T = {
+  es: {
+    sensores: ['Temperatura', 'Humedad', 'Luz'],
+    actuadores: [['Ventilador', 'si temperatura > 28 ºC'], ['Riego', 'si humedad < 45 %'], ['Lámpara', 'si luz < 300 lux']],
+    pausar: 'Pausar', reanudar: 'Reanudar', calor: 'Provocar ola de calor', noche: 'Hacer de noche',
+    nota: 'Simulación en el navegador que imita la lógica del programa: los actuadores se activan al cruzar los umbrales.',
+    log: { hola: 'Bienvenido, admin. Sesión iniciada.', carga: 'Cargando sensores desde fichero... 3 sensores, 3 actuadores', sensor: 'Sensor', actuador: 'Actuador', calor: 'Evento: ola de calor', noche: 'Evento: anochece' },
+    capo: 'Bajo el capó', capoIntro: 'Cómo está hecho: el diseño orientado a objetos, la documentación generada y la depuración de la herencia.',
+    uml: ['Diagrama de clases', 'Sensores, actuadores y usuarios'],
+  },
+  en: {
+    sensores: ['Temperature', 'Humidity', 'Light'],
+    actuadores: [['Fan', 'if temperature > 28 ºC'], ['Irrigation', 'if humidity < 45 %'], ['Lamp', 'if light < 300 lux']],
+    pausar: 'Pause', reanudar: 'Resume', calor: 'Trigger a heatwave', noche: 'Make it night',
+    nota: 'In-browser simulation that mimics the program logic: actuators switch on when a threshold is crossed.',
+    log: { hola: 'Welcome, admin. Session started.', carga: 'Loading sensors from file... 3 sensors, 3 actuators', sensor: 'Sensor', actuador: 'Actuator', calor: 'Event: heatwave', noche: 'Event: nightfall' },
+    capo: 'Under the hood', capoIntro: 'How it is built: the object-oriented design, the generated documentation and debugging the inheritance chain.',
+    uml: ['Class diagram', 'Sensors, actuators and users'],
+  },
+}[idioma];
+
+const colores = ['#f0643f', '#4aa8f0', '#f2b33d'];
+const unidades = ['ºC', '%', 'lux'];
+// Los otros dos resultados del proyecto: Doxygen y GDB
+const capo = p.resultados.slice(1, 3);
+---
+<section class="inv">
+  <div class="lab" id="invLab" data-tx={JSON.stringify({ ...T.log, sensores: T.sensores, actuadores: T.actuadores.map((a) => a[0]), pausar: T.pausar, reanudar: T.reanudar })}>
+    <div>
+      <div class="gauges">
+        {T.sensores.map((s, i) => (
+          <div class="gg">
+            <svg viewBox="0 0 120 68" aria-hidden="true"><path class="track" d="M10 62 A50 50 0 0 1 110 62" /><path class="arc" d="M10 62 A50 50 0 0 1 110 62" stroke={colores[i]} /></svg>
+            <div class="v"><span>-</span><small>{unidades[i]}</small></div>
+            <span class="n">{s}</span>
+          </div>
+        ))}
+      </div>
+      <div class="acts">
+        {T.actuadores.map(([n, d]) => <div class="act"><i></i><span>{n}<small>{d}</small></span></div>)}
+      </div>
+      <div class="ctrl">
+        <button type="button" class="main" id="invPausa">{T.pausar}</button>
+        <button type="button" id="invCalor">{T.calor}</button>
+        <button type="button" id="invNoche">{T.noche}</button>
+      </div>
+    </div>
+    <div class="term"><header><span>./invernadero --usuario admin</span><span id="invReloj">12:00:00</span></header><div class="log" id="invLog" aria-live="off"></div></div>
+  </div>
+  <p class="note">{T.nota}</p>
+</section>
+
+<section class="block capo">
+  <div class="head obs"><h2>{T.capo}</h2><p>{T.capoIntro}</p></div>
+  <div class="hood">
+    <figure class="uml"><Image src={imagen(p.imagen)} alt={T.uml[0]} widths={[640, 1200]} sizes="(max-width:900px) 92vw, 45vw" /><figcaption>{T.uml[0]}<small>{T.uml[1]}</small></figcaption></figure>
+    {capo.map((r) => <figure><Image src={imagen(r.imagen)} alt={r.titulo[idioma]} widths={[480, 900]} sizes="(max-width:900px) 92vw, 30vw" /><figcaption>{r.titulo[idioma]}<small>{r.descripcion[idioma]}</small></figcaption></figure>)}
+  </div>
+</section>
+
+<script>
+  import { calma } from '../../scripts/util';
+  const lab = document.querySelector<HTMLElement>('#invLab')!;
+  const tx = JSON.parse(lab.dataset.tx!);
+  const arcos = [...lab.querySelectorAll<SVGPathElement>('.arc')];
+  const valores = [...lab.querySelectorAll<HTMLElement>('.v span')];
+  const acts = [...lab.querySelectorAll<HTMLElement>('.act')];
+  const log = document.querySelector<HTMLElement>('#invLog')!;
+  const reloj = document.querySelector<HTMLElement>('#invReloj')!;
+  const LARGO = 157; // longitud del arco del medidor
+
+  const sens = [
+    { v: 24.5, min: 5, max: 40, u: 'ºC' },
+    { v: 58, min: 0, max: 100, u: '%' },
+    { v: 620, min: 0, max: 1000, u: 'lux' },
+  ];
+  const reglas = [() => sens[0].v > 28, () => sens[1].v < 45, () => sens[2].v < 300];
+  let seg = 12 * 3600, pausa = false, calor = 0, noche = 0, antes = reglas.map(() => false), timer = 0;
+
+  const hora = () => [seg / 3600 % 24, seg / 60 % 60, seg % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
+  const linea = (t: string, c = '') => {
+    const p = document.createElement('p'); p.textContent = t; if (c) p.className = c;
+    log.append(p); while (log.children.length > 14) log.firstElementChild!.remove();
+  };
+  const fmt = (i: number) => (i === 2 ? String(Math.round(sens[i].v)) : sens[i].v.toFixed(1));
+  const pintar = () => {
+    sens.forEach((s, i) => {
+      arcos[i].style.strokeDashoffset = String(LARGO * (1 - Math.max(0, Math.min(1, (s.v - s.min) / (s.max - s.min)))));
+      valores[i].textContent = fmt(i).replace('.', document.documentElement.lang === 'es' ? ',' : '.');
+    });
+    reglas.forEach((r, i) => {
+      const on = r();
+      acts[i].classList.toggle('on', on);
+      if (on !== antes[i]) { linea(`[${hora()}] ${tx.actuador} ${tx.actuadores[i]}: ${on ? 'ON' : 'OFF'}`, on ? 'w' : 'a'); antes[i] = on; }
+    });
+    reloj.textContent = hora();
+  };
+  const andar = (s: typeof sens[0], meta: number, k: number) => {
+    s.v += (meta - s.v) * k + (Math.random() - 0.5) * (s.max - s.min) * 0.03;
+    s.v = Math.max(s.min, Math.min(s.max, s.v));
+  };
+  const tic = () => {
+    if (pausa) return;
+    seg += 7;
+    andar(sens[0], calor ? 34 : 24.5, 0.12);
+    andar(sens[1], reglas[1]() ? 62 : calor ? 38 : 56, 0.1);
+    andar(sens[2], noche ? 120 : 620, 0.18);
+    if (calor) calor--; if (noche) noche--;
+    const i = Math.floor(Math.random() * 3);
+    linea(`[${hora()}] ${tx.sensor} ${tx.sensores[i]}: ${fmt(i)} ${sens[i].u}`);
+    pintar();
+  };
+
+  linea(tx.hola, 'a'); linea(tx.carga);
+  pintar();
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    timer = e.isIntersecting ? window.setInterval(tic, calma ? 2500 : 900) : 0;
+  }, { threshold: 0.2 }).observe(lab);
+  document.querySelector('#invPausa')!.addEventListener('click', (e) => {
+    pausa = !pausa; (e.currentTarget as HTMLElement).textContent = pausa ? tx.reanudar : tx.pausar;
+  });
+  document.querySelector('#invCalor')!.addEventListener('click', () => { calor = 14; linea(`[${hora()}] ${tx.calor}`, 'w'); });
+  document.querySelector('#invNoche')!.addEventListener('click', () => { noche = 14; linea(`[${hora()}] ${tx.noche}`, 'w'); });
+</script>
+
+<style>
+.inv{padding:clamp(40px,5vw,70px) var(--pad) 0}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.gauges,.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.acts{margin-top:14px}
+.gg{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px}
+.gg svg{width:100%;height:auto;display:block}
+.track,.arc{fill:none;stroke-width:10;stroke-linecap:round}
+.track{stroke:color-mix(in srgb,var(--text) 10%,transparent)}
+.arc{stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .8s var(--ease)}
+.v{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:-6px;font-variant-numeric:tabular-nums}
+.v small{font-size:.45em;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:3px}
+.n{display:block;font-weight:600;margin-top:6px;color:var(--muted);font-size:15px}
+.act{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);font-weight:600}
+.act i{width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent);flex:none;transition:background .3s,box-shadow .3s}
+.act.on i{background:var(--mark);box-shadow:0 0 0 5px color-mix(in srgb,var(--mark) 22%,transparent),0 0 18px var(--mark)}
+.act small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ctrl button{height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-weight:600;transition:background .2s}
+.ctrl button:hover{background:var(--soft)}
+.ctrl button.main{background:var(--text);color:var(--bg);border-color:var(--text)}
+.term{border-radius:20px;background:color-mix(in srgb,var(--bg) 60%,#000);border:1px solid var(--line);color:#d9e8c9;padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",monospace;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
+.term header{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-bottom:10px;font-size:12.5px}
+.log{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.log :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log :global(.w){color:#f2b33d}.log :global(.a){color:var(--mark)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.hood{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.hood figure{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.hood img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left}
+/* el UML, en blanco sobre azul de plano */
+.uml{background:#13304f!important}
+.uml img{filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen;opacity:.9}
+.uml figcaption{color:#dbe8f7}
+figcaption{padding:12px 16px;font-weight:600;font-size:15px}
+figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+@media(max-width:900px){.lab,.hood{grid-template-columns:1fr}}
+@media(max-width:560px){.acts{grid-template-columns:1fr}.gauges{gap:8px}.gg{padding:10px 10px 12px;border-radius:16px}.v{font-size:22px}.n{font-size:13px}.term{min-height:260px}}
+</style>

@@ -1,0 +1,183 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type proyectos from '../../data/proyectos.json';
+import { imagen } from '../../lib/imagenes';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
+const { idioma, proyecto: p } = Astro.props;
+
+const T = {
+  es: {
+    titulo: 'Del dato al despliegue, en cinco pasos',
+    intro: 'Así trabaja WebBuilder por dentro. Pulsa un paso o deja que avance solo.',
+    pasos: [
+      ['API pública', 'Cualquier JSON, XML o CSV'],
+      ['El LLM analiza', 'Detecta campos, tipos y relaciones'],
+      ['Esquema editable', 'Ajustas el modelo con vista previa'],
+      ['Código generado', 'Modelos, vistas y plantillas Django'],
+      ['Despliegue', 'n8n levanta el contenedor Docker'],
+    ],
+    propone: 'El LLM propone el modelo',
+    ejemplo: 'Dataset de ejemplo',
+    nuevo: 'nuevo proyecto',
+  },
+  en: {
+    titulo: 'From raw data to deployment, in five steps',
+    intro: 'How WebBuilder works inside. Pick a step or let it play on its own.',
+    pasos: [
+      ['Public API', 'Any JSON, XML or CSV'],
+      ['The LLM analyses', 'Detects fields, types and relations'],
+      ['Editable schema', 'Tweak the model with a live preview'],
+      ['Generated code', 'Django models, views and templates'],
+      ['Deployment', 'n8n spins up the Docker container'],
+    ],
+    propone: 'The LLM proposes the model',
+    ejemplo: 'Sample dataset',
+    nuevo: 'new project',
+  },
+}[idioma];
+
+const urls = ['api.datos.ejemplo/bibliotecas.json', 'webbuilder · análisis', 'webbuilder · esquema', 'webbuilder · models.py', 'webbuilder · n8n + docker'];
+const campos = [['nombre', 'CharField'], ['direccion', 'CharField'], ['distrito', 'ForeignKey'], ['lat · lon', 'FloatField'], ['horario', 'TextField'], ['wifi', 'BooleanField']];
+// Vídeos reales del proyecto: edición del esquema, flujo completo y el sitio generado arrancando
+const [flujo, esquema, local] = p.resultados;
+const poster = async (r: typeof flujo) => (await getImage({ src: imagen(r.imagen), width: 1200 })).src;
+const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(flujo), poster(esquema), poster(local)]);
+---
+<div class="wb-hero">
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>webbuilder · landing</span></div>
+    <Image src={imagen(p.imagen)} alt={p.titulo} widths={[720, 1200, 1600]} sizes="(max-width:900px) 92vw, 85vw" loading="eager" />
+  </div>
+</div>
+
+<section class="block wb">
+  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="pipe">
+    <div class="steps" id="wbSteps">
+      <span class="fill" id="wbFill"></span>
+      {T.pasos.map(([n, d], i) => (
+        <button type="button" class="st" data-i={i}><span class="dot">{i + 1}</span><span><b>{n}</b><small>{d}</small></span></button>
+      ))}
+    </div>
+    <div class="browser stage">
+      <div class="bar"><i></i><i></i><i></i><span id="wbUrl" data-urls={JSON.stringify(urls)}>{urls[0]}</span></div>
+      <div class="scr" id="wbStage">
+        <div class="pane on">
+<pre class="code"><span class="c"># GET {urls[0]}</span>
+[
+  &#123;
+    <span class="k">"nombre"</span>: <span class="s">"Biblioteca Central"</span>,
+    <span class="k">"direccion"</span>: <span class="s">"C/ Mayor 12"</span>,
+    <span class="k">"distrito"</span>: <span class="s">"Centro"</span>,
+    <span class="k">"lat"</span>: 40.4168, <span class="k">"lon"</span>: -3.7038,
+    <span class="k">"horario"</span>: <span class="s">"L-V 9:00-21:00"</span>,
+    <span class="k">"wifi"</span>: true
+  &#125;,
+  …
+]</pre>
+          <p class="note">{T.ejemplo}</p>
+        </div>
+        <div class="pane">
+          <b>{T.propone}</b>
+          <div class="fields">{campos.map(([c, tipo], i) => <div style={`--d:${i * 0.12}s`}><span>{c}</span><em>{tipo}</em></div>)}</div>
+        </div>
+        <div class="pane media"><video src={esquema.video!} poster={posterEsquema} muted loop playsinline preload="none" aria-label={esquema.titulo[idioma]}></video></div>
+        <div class="pane">
+<pre class="code"><span class="c"># models.py</span>
+<span class="k">class</span> Distrito(models.Model):
+    nombre = models.CharField(max_length=80)
+
+<span class="k">class</span> Biblioteca(models.Model):
+    nombre    = models.CharField(max_length=200)
+    direccion = models.CharField(max_length=255)
+    distrito  = models.ForeignKey(Distrito, on_delete=models.CASCADE)
+    lat       = models.FloatField()
+    lon       = models.FloatField()
+    horario   = models.TextField(blank=True)
+    wifi      = models.BooleanField(default=False)</pre>
+        </div>
+        <div class="pane media"><video src={flujo.video!} poster={posterFlujo} muted loop playsinline preload="none" aria-label={flujo.titulo[idioma]}></video></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="real">
+    <div><h3>{local.titulo[idioma]}</h3><p>{local.descripcion[idioma]}</p></div>
+    <video src={local.video!} poster={posterLocal} controls playsinline preload="none"></video>
+  </div>
+</section>
+
+<script>
+  import { calma } from '../../scripts/util';
+  const pasos = [...document.querySelectorAll<HTMLButtonElement>('#wbSteps .st')];
+  const paneles = [...document.querySelectorAll<HTMLElement>('#wbStage .pane')];
+  const url = document.querySelector<HTMLElement>('#wbUrl')!;
+  const urls: string[] = JSON.parse(url.dataset.urls!);
+  const relleno = document.querySelector<HTMLElement>('#wbFill')!;
+  let actual = 0, reloj = 0, visible = false;
+
+  const mostrar = (i: number) => {
+    actual = i;
+    pasos.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); b.setAttribute('aria-pressed', String(j === i)); });
+    paneles.forEach((pn, j) => {
+      pn.classList.toggle('on', j === i);
+      const v = pn.querySelector('video');
+      if (!v) return;
+      if (j === i && visible && !calma) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    });
+    url.textContent = urls[i];
+    relleno.style.height = `${pasos[i].offsetTop - pasos[0].offsetTop}px`;
+  };
+  const parar = () => { clearTimeout(reloj); reloj = 0; };
+  // los pasos con vídeo duran más para que dé tiempo a verlo
+  const seguir = () => {
+    parar();
+    if (calma) return;
+    reloj = window.setTimeout(() => { mostrar((actual + 1) % pasos.length); seguir(); }, paneles[actual].querySelector('video') ? 9000 : 4200);
+  };
+  pasos.forEach((b) => b.addEventListener('click', () => { parar(); mostrar(Number(b.dataset.i)); }));
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { mostrar(actual); if (!reloj) seguir(); } else { parar(); paneles.forEach((pn) => pn.querySelector('video')?.pause()); }
+  }, { threshold: 0.35 }).observe(document.querySelector('#wbStage')!);
+  mostrar(0);
+</script>
+
+<style>
+.wb-hero{padding:clamp(40px,5vw,70px) var(--pad) 0}
+.browser{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent)}
+.bar span{margin-left:10px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-hero img{width:100%;height:auto}
+.pipe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.steps{position:relative;display:grid}
+.steps::before,.fill{content:"";position:absolute;left:21px;top:22px;width:2px}
+.steps::before{bottom:22px;background:var(--line)}
+.fill{height:0;background:var(--mark);transition:height .7s var(--ease)}
+.st{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:12px 0;opacity:.5;transition:opacity .4s}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-weight:700;transition:background .4s,border-color .4s,color .4s}
+.st b{display:block;font-size:19px;letter-spacing:-.02em}
+.st small{display:block;font-size:14px;color:var(--muted);line-height:1.35;margin-top:2px}
+.st.on,.st:hover{opacity:1}.st.on .dot{background:var(--mark);border-color:var(--mark);color:var(--bg)}
+.st.done{opacity:.85}.st.done .dot{border-color:var(--mark);color:var(--mark)}
+.stage{display:flex;flex-direction:column}
+.scr{position:relative;aspect-ratio:16/10;overflow:hidden;background:color-mix(in srgb,var(--bg) 70%,#000)}
+.pane{position:absolute;inset:0;padding:clamp(16px,2.2vw,28px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .6s var(--ease),visibility 0s .25s;overflow:auto}
+.pane.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .15s,transform .6s .15s var(--ease)}
+.pane.media{padding:0;background:#000}
+.pane video{width:100%;height:100%;object-fit:contain;display:block}
+.code{font:14px/1.6 "JetBrains Mono",monospace;color:color-mix(in srgb,var(--text) 85%,transparent);white-space:pre}
+.code .k{color:var(--mark)}.code .s{color:#f5d76e}.code .c{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.fields div{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+.pane.on .fields div{animation:pop .5s var(--d) var(--ease) both}
+.fields em{font:13px "JetBrains Mono",monospace;font-style:normal;color:var(--mark)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(48px,6vw,90px)}
+.real h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:12px}
+.real p{color:var(--muted)}
+.real video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000}
+@media(max-width:900px){.pipe,.real{grid-template-columns:1fr}}
+</style>
