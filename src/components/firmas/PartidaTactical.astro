@@ -1,8 +1,9 @@
 ---
 import type proyectos from '../../data/proyectos.json';
 import type { Idioma } from '../../lib/idioma';
+import Diagrama from '../Diagrama.astro';
 interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
-const { idioma } = Astro.props;
+const { idioma, proyecto: p } = Astro.props;
 
 const T = {
   es: {
@@ -55,7 +56,8 @@ const equipos = {
 const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unidades, turno: T.turno, reproducir: T.reproducir, pausar: T.pausar });
 ---
 <section class="block tb">
-  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="intro"><div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div></div>
+  <div class="play">
   <div class="match" id="tbMatch" data-d={datos}>
     <div class="side" data-lado="A"><header>Alejandro <small>{T.atacante} · 127.0.0.1:50188</small></header><div class="board"></div><div class="tlog"></div></div>
     <div class="server">
@@ -74,6 +76,8 @@ const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unid
     <p class="stepname" id="tbName" aria-live="polite"></p>
   </div>
   <p class="note">{T.nota}</p>
+  </div>
+  <div class="arq"><Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} enLinea /></div>
 </section>
 
 <script>
@@ -127,8 +131,19 @@ const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unid
 <style>
 /* cuadrícula de fondo muy tenue, que se pierde hacia el centro */
 .tb{background-image:radial-gradient(ellipse at 50% 40%,transparent 0,var(--bg) 75%),linear-gradient(color-mix(in srgb,var(--mark) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--mark) 5%,transparent) 1px,transparent 1px);background-size:100% 100%,64px 64px,64px 64px}
+.tb{padding-top:0}
+/* primera pantalla: la cabecera del proyecto y, al pie, el título de la partida; los tableros quedan debajo */
+.intro{min-height:max(240px,calc(100svh - 470px));display:flex;align-items:flex-end;padding-bottom:clamp(28px,5svh,56px)}
+/* segunda pantalla: la partida entera (tableros, controles y nota) a pantalla completa */
+.play{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-block:88px 32px}
+/* arquitectura centrada bajo la partida */
+.arq{display:flex;justify-content:center;padding-top:clamp(24px,4vw,56px)}
+.arq :global(.en-linea){display:flex;flex-direction:column;align-items:center;text-align:center}
+.arq :global(.en-linea .diagram){width:min(440px,100%);padding-inline:12px}
+.arq :global(.en-linea .diagram img){max-height:clamp(340px,32vw,460px);width:auto;height:auto}
 .tb h2{font-family:"JetBrains Mono",monospace;letter-spacing:-.06em}
 .match>*{min-width:0}
+.match{max-width:1280px;margin-inline:auto;width:100%}
 .match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}
 .side{background:color-mix(in srgb,var(--bg2) 92%,transparent);border:1px solid var(--line);border-radius:18px;padding:16px;transition:border-color .3s,box-shadow .3s}
 .side header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;margin-bottom:12px;font-weight:700}
@@ -144,7 +159,7 @@ const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unid
 @keyframes drop{from{opacity:0;transform:translateY(-12px) scale(.8)}}
 @keyframes ping{from{opacity:1;transform:scale(.85)}to{opacity:0;transform:scale(1.15)}}
 .tlog,.msg{font:12.5px/1.55 "JetBrains Mono",monospace;background:color-mix(in srgb,var(--bg) 70%,#000);border-radius:10px;padding:10px 12px}
-.tlog{margin-top:12px;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:color-mix(in srgb,var(--text) 75%,transparent)}
+.tlog{margin-top:12px;height:124px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:color-mix(in srgb,var(--text) 75%,transparent)}
 .tlog :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .match :global(.y){color:var(--mark)}.match :global(.h){color:#fb4b6b}
 .server{display:flex;flex-direction:column;gap:12px;text-align:center}

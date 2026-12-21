@@ -15,8 +15,10 @@ interface Props {
   seccion?: 'inicio' | 'proyectos' | null;
   titulo?: string;
   descripcion?: string;
+  /** Sin la sección de contacto: solo queda el pie de página. */
+  sinContacto?: boolean;
 }
-const { idioma, camino, seccion = null, titulo, descripcion } = Astro.props;
+const { idioma, camino, seccion = null, titulo, descripcion, sinContacto = false } = Astro.props;
 const textos = t(idioma);
 const url = (i: Idioma) => new URL(ruta(i, camino), Astro.site).href;
 const tituloPagina = titulo ? `${titulo} · Alejandro Tejero` : `Alejandro Tejero · ${textos.meta.titulo}`;
@@ -53,9 +55,9 @@ const desc = descripcion ?? textos.meta.descripcion;
   </head>
   <body>
     {seccion === 'inicio' && <Intro idioma={idioma} />}
-    <Navbar idioma={idioma} camino={camino} seccion={seccion} />
+    <Navbar idioma={idioma} camino={camino} seccion={seccion} sinContacto={sinContacto} />
     <main><slot /></main>
-    <Contacto idioma={idioma} enchufe={seccion === 'inicio'} />
+    <Contacto idioma={idioma} enchufe={seccion === 'inicio'} soloPie={sinContacto} />
     <div class="curtain" id="curtain"></div>
     <script>
       import '../scripts/revelar';

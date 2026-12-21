@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import type proyectos from '../../data/proyectos.json';
 import { imagen } from '../../lib/imagenes';
-import type { Idioma } from '../../lib/idioma';
+import { t, type Idioma } from '../../lib/idioma';
+import Diagrama from '../Diagrama.astro';
 interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
 const { idioma, proyecto: p } = Astro.props;
 
@@ -29,8 +30,11 @@ const T = {
 
 const colores = ['#f0643f', '#4aa8f0', '#f2b33d'];
 const unidades = ['ºC', '%', 'lux'];
-// Los otros dos resultados del proyecto: Doxygen y GDB
-const capo = p.resultados.slice(1, 3);
+const { ficha } = t(idioma);
+// De los resultados del proyecto solo se muestra la depuración con GDB (el último)
+const gdb = p.resultados[p.resultados.length - 1];
+const imgUml = imagen(p.imagen);
+const imgGdb = imagen(gdb.imagen);
 ---
 <section class="inv">
   <div class="lab" id="invLab" data-tx={JSON.stringify({ ...T.log, sensores: T.sensores, actuadores: T.actuadores.map((a) => a[0]), pausar: T.pausar, reanudar: T.reanudar })}>
@@ -61,10 +65,57 @@ const capo = p.resultados.slice(1, 3);
 <section class="block capo">
   <div class="head obs"><h2>{T.capo}</h2><p>{T.capoIntro}</p></div>
   <div class="hood">
-    <figure class="uml"><Image src={imagen(p.imagen)} alt={T.uml[0]} widths={[640, 1200]} sizes="(max-width:900px) 92vw, 45vw" /><figcaption>{T.uml[0]}<small>{T.uml[1]}</small></figcaption></figure>
-    {capo.map((r) => <figure><Image src={imagen(r.imagen)} alt={r.titulo[idioma]} widths={[480, 900]} sizes="(max-width:900px) 92vw, 30vw" /><figcaption>{r.titulo[idioma]}<small>{r.descripcion[idioma]}</small></figcaption></figure>)}
+    <figure class="uml obs">
+      <button type="button" class="abrir" data-zoom="uml" aria-label={`${ficha.ampliar}: ${T.uml[0]}`}>
+        <Image src={imgUml} alt={T.uml[0]} widths={[800, 1400]} sizes="(max-width:900px) 92vw, 1100px" />
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>{ficha.ampliar}</span>
+      </button>
+      <figcaption>{T.uml[0]}<small>{T.uml[1]}</small></figcaption>
+    </figure>
   </div>
+  <div class="fila2">
+    <figure class="gdb obs">
+      <button type="button" class="abrir" data-zoom="gdb" aria-label={`${ficha.ampliar}: ${gdb.titulo[idioma]}`}>
+        <Image src={imgGdb} alt={gdb.titulo[idioma]} widths={[640, 1100]} sizes="(max-width:900px) 92vw, 55vw" />
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>{ficha.ampliar}</span>
+      </button>
+      <figcaption>{gdb.titulo[idioma]}<small>{gdb.descripcion[idioma]}</small></figcaption>
+    </figure>
+    <div class="arq"><Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} enLinea /></div>
+  </div>
+  <dialog id="zoomHood" aria-label={ficha.ampliar}>
+    <button type="button" class="cerrar">{ficha.cerrar}</button>
+    <Image id="zoomHoodUml" class="z-uml" src={imgUml} alt={T.uml[0]} width={Math.min(imgUml.width, 2600)} loading="lazy" />
+    <Image id="zoomHoodGdb" class="z-gdb" src={imgGdb} alt={gdb.titulo[idioma]} width={Math.min(imgGdb.width, 2200)} loading="lazy" />
+  </dialog>
 </section>
+
+<script>
+  // Ampliar UML y GDB: se abre creciendo desde la imagen pulsada y se cierra volviendo a ella
+  const dlg = document.querySelector<HTMLDialogElement>('#zoomHood');
+  let saliendo = false;
+  const abrirZoom = (b: HTMLElement) => {
+    if (!dlg) return;
+    const cual = b.dataset.zoom;
+    dlg.dataset.cual = cual;
+    const r = b.getBoundingClientRect();
+    dlg.style.setProperty('--ox', `${r.left + r.width / 2}px`);
+    dlg.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+    dlg.classList.remove('saliendo');
+    dlg.showModal();
+  };
+  const cerrarZoom = () => {
+    if (!dlg || saliendo || !dlg.open) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return dlg.close();
+    saliendo = true;
+    dlg.classList.add('saliendo');
+    dlg.addEventListener('animationend', () => { dlg.close(); dlg.classList.remove('saliendo'); saliendo = false; }, { once: true });
+  };
+  document.querySelectorAll<HTMLElement>('.hood .abrir, .fila2 .abrir').forEach((b) => b.addEventListener('click', () => abrirZoom(b)));
+  dlg?.querySelector('.cerrar')?.addEventListener('click', cerrarZoom);
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) cerrarZoom(); });
+  dlg?.addEventListener('cancel', (e) => { e.preventDefault(); cerrarZoom(); });
+</script>
 
 <script>
   import { calma } from '../../scripts/util';
@@ -159,15 +210,48 @@ const capo = p.resultados.slice(1, 3);
 .log :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log :global(.w){color:#f2b33d}.log :global(.a){color:var(--mark)}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
-.hood{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
-.hood figure{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
-.hood img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left}
-/* el UML, en blanco sobre azul de plano */
+.hood{max-width:1100px;margin-inline:auto}
+.fila2{display:grid;grid-template-columns:minmax(0,620px) minmax(0,620px);justify-content:center;gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(28px,3.5vw,48px)}
+.hood figure,.fila2 figure{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;margin:0}
+.abrir{position:relative;display:block;width:100%;cursor:zoom-in;overflow:hidden;padding:0}
+.abrir img{display:block;width:100%;transition:transform .8s var(--ease)}
+.abrir:hover img,.abrir:focus-visible img{transform:scale(1.02)}
+.zoom-hint{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#0a1434;color:#fff;font-size:12.5px;font-weight:600;opacity:0;translate:0 6px;transition:opacity .35s,translate .45s var(--ease)}
+.zoom-hint svg{width:15px;height:15px}
+.abrir:hover .zoom-hint,.abrir:focus-visible .zoom-hint{opacity:1;translate:0 0}
+@media(hover:none){.zoom-hint{opacity:1;translate:0 0}}
+/* UML: se ve entero, con su proporción original */
 .uml{background:#13304f!important}
-.uml img{filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen;opacity:.9}
+.uml img{height:auto;filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen;opacity:.9}
 .uml figcaption{color:#dbe8f7}
+/* GDB: entera, con su proporción original */
+.gdb .abrir img{height:auto}
 figcaption{padding:12px 16px;font-weight:600;font-size:15px}
 figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px}
-@media(max-width:900px){.lab,.hood{grid-template-columns:1fr}}
+/* arquitectura: centrada bajo las dos capturas */
+.arq{display:flex;justify-content:center}
+.arq :global(.en-linea){display:flex;flex-direction:column;align-items:center;text-align:center}
+.arq :global(.en-linea){width:100%}
+.arq :global(.en-linea .diagram){width:100%}
+.arq :global(.en-linea .diagram img){max-height:clamp(380px,36vw,540px);width:auto;height:auto}
+/* zoom (UML y GDB) */
+#zoomHood{margin:auto;width:96vw;height:94vh;border:0;border-radius:18px;overflow:auto;padding:20px;transform-origin:var(--ox,50%) var(--oy,50%);background:#fff}
+#zoomHood[open]{display:flex;align-items:center;justify-content:center;animation:ampliar .55s var(--ease) both}
+#zoomHood[open]::backdrop{animation:velo .45s ease both}
+#zoomHood.saliendo{animation:reducir .4s var(--ease) both}
+#zoomHood.saliendo::backdrop{animation:velo .4s ease reverse both}
+#zoomHood::backdrop{background:rgba(5,10,30,.85)}
+#zoomHood[data-cual="uml"]{background:#13304f}
+#zoomHood img{display:none;max-width:100%;max-height:calc(94vh - 40px);width:auto;height:auto;object-fit:contain;margin:auto}
+#zoomHood[data-cual="uml"] .z-uml{display:block;filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen}
+#zoomHood[data-cual="gdb"] .z-gdb{display:block}
+#zoomHood .cerrar{position:absolute;right:20px;top:20px;z-index:2;background:#0a1434;color:#fff;border-radius:99px;padding:9px 18px;font-weight:600}
+@keyframes ampliar{from{opacity:0;transform:scale(.12)}}
+@keyframes reducir{to{opacity:0;transform:scale(.12)}}
+@keyframes velo{from{opacity:0}}
+:where(.js) .hood figure.obs,:where(.js) .fila2 figure.obs{opacity:0;transform:translateY(24px)}
+.hood figure.obs,.fila2 figure.obs{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+:where(.js) .hood figure.obs.in,:where(.js) .fila2 figure.obs.in{opacity:1;transform:none}
+@media(max-width:900px){.lab,.fila2{grid-template-columns:1fr}}
 @media(max-width:560px){.acts{grid-template-columns:1fr}.gauges{gap:8px}.gg{padding:10px 10px 12px;border-radius:16px}.v{font-size:22px}.n{font-size:13px}.term{min-height:260px}}
 </style>

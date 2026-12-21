@@ -3,6 +3,7 @@ import { getImage, Image } from 'astro:assets';
 import type proyectos from '../../data/proyectos.json';
 import { imagen } from '../../lib/imagenes';
 import type { Idioma } from '../../lib/idioma';
+import Diagrama from '../Diagrama.astro';
 interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
 const { idioma, proyecto: p } = Astro.props;
 
@@ -20,6 +21,11 @@ const T = {
     propone: 'El LLM propone el modelo',
     ejemplo: 'Dataset de ejemplo',
     nuevo: 'nuevo proyecto',
+    kpis: [
+      ['', 'Nota del TFG', ''],
+      ['5 pasos', 'Del dato al despliegue', 'Análisis con LLM, esquema, código y despliegue'],
+      ['JSON · XML · CSV', 'Cualquier API pública', 'Los formatos que admite como entrada'],
+    ],
   },
   en: {
     titulo: 'From raw data to deployment, in five steps',
@@ -34,8 +40,17 @@ const T = {
     propone: 'The LLM proposes the model',
     ejemplo: 'Sample dataset',
     nuevo: 'new project',
+    kpis: [
+      ['', 'Thesis grade', ''],
+      ['5 steps', 'From raw data to deployment', 'LLM analysis, schema, code and deployment'],
+      ['JSON · XML · CSV', 'Any public API', 'The input formats it supports'],
+    ],
   },
 }[idioma];
+
+// La primera tarjeta sale de la nota del proyecto ("9,9 - Propuesto para…")
+const [notaNum, ...notaResto] = (p.nota?.[idioma] ?? '').split(' - ');
+const kpis = T.kpis.map((k, i) => (i === 0 ? [notaNum, k[1], notaResto.join(' - ')] : k));
 
 const urls = ['api.datos.ejemplo/bibliotecas.json', 'webbuilder · análisis', 'webbuilder · esquema', 'webbuilder · models.py', 'webbuilder · n8n + docker'];
 const campos = [['nombre', 'CharField'], ['direccion', 'CharField'], ['distrito', 'ForeignKey'], ['lat · lon', 'FloatField'], ['horario', 'TextField'], ['wifi', 'BooleanField']];
@@ -46,13 +61,18 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
 ---
 <div class="wb-hero">
   <div class="browser"><div class="bar"><i></i><i></i><i></i><span>webbuilder · landing</span></div>
-    <Image src={imagen(p.imagen)} alt={p.titulo} widths={[720, 1200, 1600]} sizes="(max-width:900px) 92vw, 85vw" loading="eager" />
+    <Image src={imagen(p.imagen)} alt={p.titulo} widths={[720, 1200, 1600]} sizes="(max-width:900px) 92vw, 60vw" loading="eager" />
+  </div>
+  <div class="kpis">
+    {kpis.map(([valor, titulo, detalle], i) => (
+      <div class="kpi" style={`--n:${i}`}><b>{valor}</b><strong>{titulo}</strong>{detalle && <span>{detalle}</span>}</div>
+    ))}
   </div>
 </div>
 
 <section class="block wb">
   <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
-  <div class="pipe">
+  <div class="pipe obs">
     <div class="steps" id="wbSteps">
       <span class="fill" id="wbFill"></span>
       {T.pasos.map(([n, d], i) => (
@@ -101,9 +121,13 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
     </div>
   </div>
 
-  <div class="real">
-    <div><h3>{local.titulo[idioma]}</h3><p>{local.descripcion[idioma]}</p></div>
-    <video src={local.video!} poster={posterLocal} controls playsinline preload="none"></video>
+  <div class="real obs">
+    <div class="vid">
+      <h3>{local.titulo[idioma]}</h3>
+      <div class="vwrap"><video src={local.video!} poster={posterLocal} controls playsinline preload="none"></video></div>
+    </div>
+    <div class="arqcol"><Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} enLinea /></div>
+    <p class="vdesc">{local.descripcion[idioma]}</p>
   </div>
 </section>
 
@@ -144,20 +168,35 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
 </script>
 
 <style>
-.wb-hero{padding:clamp(40px,5vw,70px) var(--pad) 0}
-.browser{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+/* Medidas de referencia para las demás fichas: portada ≤ 980px y 46svh, bloques ≤ 1040px, títulos de bloque ≤ 26px */
+/* Misma rejilla que la cabecera de la ficha: las tarjetas quedan bajo los datos de periodo y nota */
+.wb-hero{padding:clamp(32px,4vw,52px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:stretch}
+.wb-hero .browser{width:100%;animation:entra 1s .15s var(--ease) both}
+.kpis{display:flex;flex-direction:column;gap:12px}
+.kpi{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);animation:entra .9s calc(.35s + var(--n)*.12s) var(--ease) both;transition:border-color .4s,translate .6s var(--ease)}
+.kpi:hover{border-color:var(--mark);translate:-4px 0}
+.kpi b{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.05em;line-height:1.05;font-weight:600;color:var(--mark)}
+.kpi strong{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.kpi span{font-size:14px;color:var(--muted);line-height:1.35}
+.wb-hero .browser:hover img{scale:1.03}
+@keyframes entra{from{opacity:0;transform:translateY(28px)}}
+.browser{border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
 .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
 .bar i{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent)}
 .bar span{margin-left:10px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-hero img{width:100%;height:auto}
-.pipe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:clamp(20px,3vw,44px);align-items:start}
+.wb-hero img{width:100%;height:auto;max-height:46svh;object-fit:cover;object-position:top;transition:scale .9s var(--ease);transform-origin:top center}
+.wb-hero .browser{overflow:hidden}
+/* la sección de los pasos va centrada */
+.wb>.head{text-align:center}
+.wb>.head p{margin-inline:auto}
+.pipe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:clamp(20px,3vw,44px);align-items:start;max-width:1040px;margin-inline:auto}
 .steps{position:relative;display:grid}
 .steps::before,.fill{content:"";position:absolute;left:21px;top:22px;width:2px}
 .steps::before{bottom:22px;background:var(--line)}
 .fill{height:0;background:var(--mark);transition:height .7s var(--ease)}
 .st{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:12px 0;opacity:.5;transition:opacity .4s}
 .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-weight:700;transition:background .4s,border-color .4s,color .4s}
-.st b{display:block;font-size:19px;letter-spacing:-.02em}
+.st b{display:block;font-size:17px;letter-spacing:-.02em}
 .st small{display:block;font-size:14px;color:var(--muted);line-height:1.35;margin-top:2px}
 .st.on,.st:hover{opacity:1}.st.on .dot{background:var(--mark);border-color:var(--mark);color:var(--bg)}
 .st.done{opacity:.85}.st.done .dot{border-color:var(--mark);color:var(--mark)}
@@ -175,9 +214,19 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
 .pane.on .fields div{animation:pop .5s var(--d) var(--ease) both}
 .fields em{font:13px "JetBrains Mono",monospace;font-style:normal;color:var(--mark)}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
-.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(48px,6vw,90px)}
-.real h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:12px}
+/* vídeo de la terminal a la izquierda y la arquitectura a su lado */
+/* misma rejilla que la cabecera y el mockup: el vídeo queda bajo la captura y la arquitectura bajo las tarjetas */
+.real{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:clamp(24px,5vw,80px);row-gap:14px;align-items:stretch;margin-top:clamp(40px,5vw,72px)}
+.real h3{font-size:clamp(20px,1.8vw,26px);margin-bottom:12px}
+/* la altura la marca el diagrama; el vídeo se ajusta para acabar a su misma altura */
+.real .vid{display:flex;flex-direction:column;min-height:0}
+.vwrap{position:relative;flex:1;min-height:260px}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.real .vdesc{grid-column:1}
+/* los bloques aparecen al hacer scroll */
+:where(.js) :is(.pipe,.real).obs{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+:is(.pipe,.real).obs.in{opacity:1;translate:0 0}
 .real p{color:var(--muted)}
 .real video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000}
-@media(max-width:900px){.pipe,.real{grid-template-columns:1fr}}
+@media(max-width:900px){.pipe,.real,.wb-hero{grid-template-columns:1fr}.kpi{flex:none}.wb>.head{text-align:left}.vwrap{flex:none;min-height:0;aspect-ratio:16/10}.real .vid{order:1}.real .vdesc{order:2;grid-column:auto}.real .arqcol{order:3}}
 </style>

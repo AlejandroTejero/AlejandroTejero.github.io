@@ -2,26 +2,93 @@
 import { Image } from 'astro:assets';
 import { imagen } from '../lib/imagenes';
 import { t, type Idioma } from '../lib/idioma';
-interface Props { idioma: Idioma; diagrama: string; titulo: string }
-const { idioma, diagrama, titulo } = Astro.props;
+interface Props { idioma: Idioma; diagrama: string; titulo: string; enLinea?: boolean }
+// enLinea: sin sección propia, para colocarlo al lado de otro bloque (lo usa WebBuilder junto al vídeo)
+const { idioma, diagrama, titulo, enLinea = false } = Astro.props;
 const { ficha } = t(idioma);
 const src = imagen(diagrama);
 const alt = `${ficha.arquitectura} ${titulo}`;
 ---
-<section class="block">
-  <div class="head obs"><h2>{ficha.arquitectura}</h2></div>
-  <button class="diagram" id="diag" aria-label={ficha.ampliar}><Image src={src} alt={alt} width={Math.min(src.width, 1600)} /></button>
-</section>
-<dialog id="zoom" aria-label={alt}><button>{ficha.cerrar}</button><Image src={src} alt={alt} width={Math.min(src.width, 3000)} /></dialog>
+{enLinea
+  ? <div class="en-linea">
+      <h3>{ficha.arquitectura}</h3>
+      <button class="diagram obs" id="diag" aria-label={ficha.ampliar}>
+        <Image src={src} alt={alt} width={Math.min(src.width, 900)} />
+        <span class="zoom-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          {ficha.ampliar}
+        </span>
+      </button>
+    </div>
+  : <section class="block">
+      <div class="head obs"><h2>{ficha.arquitectura}</h2></div>
+      <button class="diagram obs" id="diag" aria-label={ficha.ampliar}>
+        <Image src={src} alt={alt} width={Math.min(src.width, 900)} />
+        <span class="zoom-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          {ficha.ampliar}
+        </span>
+      </button>
+    </section>}
+<dialog id="zoom" aria-label={alt}><button>{ficha.cerrar}</button><Image src={src} alt={alt} width={Math.min(src.width, 3000)} loading="lazy" /></dialog>
 <script>
+  const miniatura = document.querySelector<HTMLButtonElement>('#diag');
   const zoom = document.querySelector<HTMLDialogElement>('#zoom');
-  document.querySelector('#diag')?.addEventListener('click', () => zoom?.showModal());
-  zoom?.querySelector('button')?.addEventListener('click', () => zoom.close());
+  let cerrando = false;
+
+  // Se abre creciendo desde la miniatura y se cierra volviendo a ella
+  const abrir = () => {
+    if (!zoom || !miniatura) return;
+    const r = miniatura.getBoundingClientRect();
+    zoom.style.setProperty('--ox', `${r.left + r.width / 2}px`);
+    zoom.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+    zoom.classList.remove('saliendo');
+    zoom.showModal();
+  };
+  const cerrar = () => {
+    if (!zoom || cerrando || !zoom.open) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return zoom.close();
+    cerrando = true;
+    zoom.classList.add('saliendo');
+    zoom.addEventListener('animationend', () => { zoom.close(); zoom.classList.remove('saliendo'); cerrando = false; }, { once: true });
+  };
+
+  miniatura?.addEventListener('click', abrir);
+  zoom?.querySelector('button')?.addEventListener('click', cerrar);
+  // clic en el fondo y tecla Esc también cierran con animación
+  zoom?.addEventListener('click', (e) => { if (e.target === zoom) cerrar(); });
+  zoom?.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
 </script>
 <style>
-.diagram{display:block;width:100%;background:#fff;border-radius:22px;padding:20px;cursor:zoom-in}
-.diagram img{margin:auto;max-height:640px}
-dialog{margin:auto;width:96vw;height:94vh;border:0;border-radius:18px;background:#fff;overflow:auto;padding:20px}
-dialog img{min-width:900px;width:100%}dialog::backdrop{background:rgba(5,10,30,.85)}
-dialog button{position:sticky;left:100%;top:0;float:right;background:#0a1434;color:#fff;border-radius:99px;padding:9px 18px}
+/* Miniatura: pequeña y discreta; el fondo blanco del diagrama no domina la página */
+.diagram{position:relative;display:block;width:min(380px,100%);background:#fff;border-radius:14px;padding:10px;cursor:zoom-in;overflow:hidden;opacity:.88;box-shadow:0 14px 40px -22px rgba(0,0,0,.6);transition:opacity .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
+.diagram:hover,.diagram:focus-visible{opacity:1;transform:translateY(-4px);box-shadow:0 24px 50px -22px rgba(0,0,0,.7)}
+.diagram img{margin:auto;max-height:240px;width:auto;transition:transform .8s var(--ease)}
+.diagram:hover img{transform:scale(1.04)}
+.zoom-hint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#0a1434;color:#fff;font-size:12.5px;font-weight:600;opacity:0;translate:0 6px;transition:opacity .35s,translate .45s var(--ease)}
+.zoom-hint svg{width:15px;height:15px}
+.diagram:hover .zoom-hint,.diagram:focus-visible .zoom-hint{opacity:1;translate:0 0}
+@media(hover:none){.zoom-hint{opacity:1;translate:0 0}}
+/* entrada al hacer scroll */
+:where(.js) .diagram.obs{opacity:0;transform:translateY(24px) scale(.96)}
+:where(.js) .diagram.obs.in{opacity:.88;transform:none}
+:where(.js) .diagram.obs.in:hover{opacity:1;transform:translateY(-4px)}
+
+dialog{margin:auto;width:96vw;height:94vh;border:0;border-radius:18px;background:#fff;overflow:auto;padding:20px;transform-origin:var(--ox,50%) var(--oy,50%)}
+dialog[open]{animation:ampliar .55s var(--ease) both}
+dialog[open]::backdrop{animation:velo .45s ease both}
+dialog.saliendo{animation:reducir .4s var(--ease) both}
+dialog.saliendo::backdrop{animation:velo .4s ease reverse both}
+/* La imagen se ve ENTERA: se ajusta al alto y ancho de la ventana, sin recortes ni scroll */
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog img{display:block;max-width:100%;max-height:calc(94vh - 40px);width:auto;height:auto;object-fit:contain;margin:auto}
+dialog::backdrop{background:rgba(5,10,30,.85)}
+dialog button{position:absolute;right:20px;top:20px;z-index:2;background:#0a1434;color:#fff;border-radius:99px;padding:9px 18px}
+@keyframes ampliar{from{opacity:0;transform:scale(.12)}}
+@keyframes reducir{to{opacity:0;transform:scale(.12)}}
+@keyframes velo{from{opacity:0}}
+.en-linea h3{font-size:clamp(20px,1.8vw,26px);margin-bottom:12px}
+.en-linea .diagram{width:100%}
+.en-linea .diagram img{max-height:none;width:100%;height:auto}
+@media(max-width:900px){.diagram{width:min(320px,100%)}.en-linea .diagram{width:min(380px,100%)}}
 </style>

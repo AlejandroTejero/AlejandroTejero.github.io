@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type proyectos from '../../data/proyectos.json';
+import { imagen } from '../../lib/imagenes';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
+const { idioma, proyecto: p } = Astro.props;
+
+// Lado derecho de la cabecera de GameRank: la captura de portada con las funciones del proyecto
+const chips = {
+  es: ['Reviews', 'Likes y dislikes', 'Rankings dinámicos', 'Comentarios con HTMX'],
+  en: ['Reviews', 'Likes & dislikes', 'Live rankings', 'HTMX comments'],
+}[idioma];
+---
+<div class="lado">
+  <Image src={imagen(p.imagen)} alt={p.titulo} widths={[640, 960, 1280]} sizes="(max-width:900px) 92vw, 48vw" loading="eager" />
+  <div class="chips">{chips.map((c) => <span>{c}</span>)}</div>
+</div>
+<style>
+.lado{position:relative;width:min(100%,810px);margin-left:auto;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(0,0,0,.8);animation:entra 1s .2s var(--ease) both}
+.lado img{width:100%;aspect-ratio:16/9.6;object-fit:cover;object-position:top;transition:scale .9s var(--ease)}
+.lado:hover img{scale:1.03}
+.chips{position:absolute;inset:auto 0 0;padding:clamp(12px,2vw,22px);display:flex;flex-wrap:wrap;gap:6px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 92%,transparent))}
+.chips span{padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line);font-weight:600;font-size:13px}
+@keyframes entra{from{opacity:0;transform:translateY(28px)}}
+@media(max-width:600px){.chips{display:none}}
+</style>

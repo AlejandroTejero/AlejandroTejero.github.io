@@ -11,7 +11,7 @@ const laminas = await Promise.all(resultados.map(async (r) => ({
 ---
 <section class="block">
   <div class="head obs"><h2>{t(idioma).ficha.resultados}</h2></div>
-  <div class="viewer">
+  <div class="viewer obs">
     <div class="tabs" role="tablist" aria-orientation="vertical">
       {laminas.map((r, i) => (
         <button role="tab" id={`tab-${i}`} aria-controls={`lamina-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>
@@ -39,9 +39,12 @@ const laminas = await Promise.all(resultados.map(async (r) => ({
   }));
 </script>
 <style>
-.viewer{display:grid;grid-template-columns:1fr 2.3fr;gap:clamp(20px,3vw,50px)}
+.viewer{display:grid;grid-template-columns:1fr 2fr;gap:clamp(20px,3vw,44px);max-width:1040px}
+/* el visor entra al hacer scroll */
+:where(.js) .viewer{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+:where(.js) .viewer.in{opacity:1;translate:0 0}
 .tabs button{display:block;width:100%;text-align:left;padding:18px 0;border-top:2px solid var(--line);opacity:.55;transition:opacity .3s,border-color .3s}
-.tabs button b{display:block;font-size:clamp(18px,1.72vw,24px);letter-spacing:-.03em;line-height:1.1}
+.tabs button b{display:block;font-size:clamp(17px,1.4vw,21px);letter-spacing:-.03em;line-height:1.1}
 .tabs button span{display:block;font-size:15px;color:var(--muted);margin-top:8px}
 .tabs button[aria-selected=true]{opacity:1;border-color:var(--green)}
 .screen{border-radius:22px;background:var(--panel);aspect-ratio:16/10;overflow:hidden;position:relative}

@@ -164,7 +164,7 @@
       "Doxygen"
     ],
     "periodo": "2023",
-    "nota": null,
+    "nota": { "es": "9,5", "en": "9.5/10" },
     "enlaces": {
       "github": "https://github.com/AlejandroTejero/Invernadero"
     },

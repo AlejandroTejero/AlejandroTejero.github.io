@@ -2,8 +2,9 @@
 import { ruta, t, type Idioma } from '../lib/idioma';
 import perfil from '../data/perfil.json';
 import { iconos } from '../lib/iconos';
-interface Props { idioma: Idioma; camino: string; seccion: 'inicio' | 'proyectos' | null }
-const { idioma, camino, seccion } = Astro.props;
+interface Props { idioma: Idioma; camino: string; seccion: 'inicio' | 'proyectos' | null; sinContacto?: boolean }
+// sinContacto: la página no tiene sección de contacto, así que el enlace lleva a la de la portada
+const { idioma, camino, seccion, sinContacto = false } = Astro.props;
 const { nav, contacto } = t(idioma);
 // Accesos directos que aparecen en la barra al bajar de la portada (solo escritorio)
 const accesos = [
@@ -18,7 +19,7 @@ const enlaces = [
   { id: 'sobre-mi', texto: nav.sobreMi, href: `${inicio}#sobre-mi` },
   { id: 'trayectoria', texto: nav.trayectoria, href: `${inicio}#trayectoria` },
   { id: 'proyectos', texto: nav.proyectos, href: ruta(idioma, '/proyectos/') },
-  { id: 'contacto', texto: nav.contacto, href: '#contacto' },
+  { id: 'contacto', texto: nav.contacto, href: sinContacto ? `${inicio}#contacto` : '#contacto' },
 ];
 const otro: Idioma = idioma === 'es' ? 'en' : 'es';
 ---
