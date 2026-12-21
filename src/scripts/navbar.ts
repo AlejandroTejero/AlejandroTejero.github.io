@@ -52,6 +52,17 @@ const alDesplazar = () => {
   if (innerHeight + scrollY >= raiz.scrollHeight - 4) actual = 'contacto';
   enlaces.forEach((a) => a.classList.toggle('on', a.dataset.n === (actual === 'destacados' ? 'proyectos' : actual)));
 };
+/* Accesos directos: aparecen en la barra cuando los botones de la portada ya no se ven */
+const botones = document.getElementById('hero-links');
+if (botones && 'IntersectionObserver' in window) {
+  const iconos = barra.querySelectorAll<HTMLElement>('#soc a');
+  new IntersectionObserver(([e]) => {
+    const ver = !e.isIntersecting;
+    barra.classList.toggle('links', ver);
+    iconos.forEach((a) => (ver ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+  }, { rootMargin: '-72px 0px 0px 0px' }).observe(botones);
+}
+
 addEventListener('scroll', alDesplazar, { passive: true });
 addEventListener('resize', alDesplazar);
 alDesplazar();

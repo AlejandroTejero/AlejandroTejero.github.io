@@ -43,6 +43,8 @@
   "charla": {
     "titulo": "Talk at seLIA 2026",
     "resumen": "1st Conference on Free Software and Open AI. URJC Fuenlabrada campus, 6 July 2026.",
+    "ver": "Watch the talk",
+    "diapositivas": "Slides (PDF)",
     "leer": "Read how it went",
     "texto": "When I defended my thesis, WebBuilder, my professors invited me to take part in the 1st Conference on Free Software and Open AI (seLIA), on the URJC Fuenlabrada campus. I submitted my proposal to the organizers and it was received better than I expected, with a lot of interest in the project.\n\nThe conference brought together 38 talks and workshops spread across several rooms throughout the day, so I got to attend sessions on very different topics: from deploying local AI models without relying on external providers, to debates on how to regulate free software, to the risks of the unchecked productivity of vibe coding.\n\nI had given presentations before, but this one felt different. It felt like the audience recognizing an effort that usually goes unseen, and it put a fitting close to a stage of my life that was hard but also beautiful, one I look back on with very good memories."
   },
@@ -109,10 +111,6 @@
       {
         "titulo": "DATA",
         "sub": "Databases that stay clean, quick and up to date."
-      },
-      {
-        "titulo": "BRANDING",
-        "sub": "An identity that holds together."
       }
     ],
     "cierre": [

@@ -1,8 +1,17 @@
 ---
 import { ruta, t, type Idioma } from '../lib/idioma';
+import perfil from '../data/perfil.json';
+import { iconos } from '../lib/iconos';
 interface Props { idioma: Idioma; camino: string; seccion: 'inicio' | 'proyectos' | null }
 const { idioma, camino, seccion } = Astro.props;
-const { nav } = t(idioma);
+const { nav, contacto } = t(idioma);
+// Accesos directos que aparecen en la barra al bajar de la portada (solo escritorio)
+const accesos = [
+  { id: 'linkedin', texto: 'LinkedIn', href: perfil.linkedin, externo: true },
+  { id: 'github', texto: 'GitHub', href: perfil.github, externo: true },
+  { id: 'cv', texto: contacto.cv, href: perfil.cv[idioma], externo: true },
+  { id: 'email', texto: contacto.escribeme, href: `mailto:${perfil.email}`, externo: false },
+] as const;
 const inicio = ruta(idioma);
 const enlaces = [
   { id: 'inicio', texto: nav.inicio, href: inicio },
@@ -19,6 +28,9 @@ const otro: Idioma = idioma === 'es' ? 'en' : 'es';
     {enlaces.map((e) => <a href={e.href} data-n={e.id} class:list={{ on: e.id === seccion }}>{e.texto}</a>)}
   </nav>
   <div class="tools">
+    <div class="soc" id="soc">
+      {accesos.map((a) => <a class="pill" href={a.href} target={a.externo ? '_blank' : undefined} rel={a.externo ? 'noopener' : undefined} aria-label={a.texto} title={a.texto} tabindex="-1"><Fragment set:html={iconos[a.id]} /></a>)}
+    </div>
     <a class="pill" id="lang" href={ruta(otro, camino)} hreflang={otro} aria-label={idioma === 'es' ? 'Switch to English' : 'Cambiar a español'}>
       {idioma === 'es' ? <Fragment><b>ES</b> / EN</Fragment> : <Fragment>ES / <b>EN</b></Fragment>}
     </a>
@@ -42,11 +54,17 @@ const otro: Idioma = idioma === 'es' ? 'en' : 'es';
 .tools{display:flex;gap:8px;align-items:center}
 .tools .pill{height:43px;min-width:43px;padding:0 16px;font-size:15px;white-space:nowrap}.tools .pill svg{width:19px;height:19px}
 #lang{color:var(--muted)}#lang b{color:var(--text)}
+/* iconos de LinkedIn, GitHub, CV y correo: aparecen al salir de la portada */
+.soc{display:flex;gap:8px;margin-right:6px;padding-right:14px;border-right:1px solid var(--line);opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .4s,translate .45s var(--ease),visibility 0s .4s}
+.soc .pill{padding:0;width:43px}
+.soc .pill :global(svg){width:19px;height:19px}
+.bar.links .soc{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
 #burger{display:none}
 :global([data-theme=dark]) .luna,:global([data-theme=light]) .sol{display:none}
 @media(max-width:900px){
  .bar{gap:10px}.tools{gap:6px}.nav{font-size:16px}.tools .pill{height:40px;min-width:40px;padding:0 11px;font-size:14px}
  #burger{display:inline-flex}
+ .soc{display:none}
  .nav a:not(.brand){display:none}.nav a.brand{display:block}
  /* menú abierto: nombre y botones arriba, enlaces debajo a todo el ancho */
  .bar.open{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--bg);padding-bottom:22px}

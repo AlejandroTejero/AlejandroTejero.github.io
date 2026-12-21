@@ -2,7 +2,7 @@ import torreUrl from '../assets/trama/torre.bin?url';
 import { cargarPuntos } from './trama';
 
 /*
- * Intro de la portada: 10 s dibujados en un canvas.
+ * Intro de la portada: unos 10 s dibujados en un canvas.
  * Todo es función del tiempo (t en ms), así que cada fotograma se puede repetir
  * y el tamaño de la ventana puede cambiar en cualquier momento.
  */
@@ -11,10 +11,16 @@ const raiz = document.documentElement;
 const intro = document.querySelector<HTMLElement>('#intro');
 
 /* ---------- guion (ms) ---------- */
-const DUR = 10300;
+const ESC = 1900;     // duración de cada escena (antes 1400)
+const K = 1.1;        // lo que se dibuja dentro de cada escena va 1,1 veces más lento
+const EX = 1500;      // momento (en tiempo de escena) en que empieza a salir, para dejar unos instantes de calma
 const T_WIPE = 1250;  // el punto crece y lo tiñe todo
-const T_WEB = 1650, T_AUTO = 3050, T_DATA = 4450, T_BRAND = 5850;
-const T_FIN = 7200;   // nube de puntos → torre de la portada
+const T_WEB = 1650, T_AUTO = T_WEB + ESC, T_DATA = T_AUTO + ESC;
+const T_FIN = T_DATA + ESC;   // nube de puntos → torre de la portada
+const CIERRE = 3000;          // duración total del cierre
+const AGUANTE = 1260;         // la esfera de puntos sobre el azul se queda este tiempo antes de formar la torre
+const SH = AGUANTE - 760;     // retraso de todo lo que ocurre después (la torre empezaba a los 760 ms)
+const DUR = T_FIN + CIERRE;
 
 /* ---------- la torre de la portada ---------- */
 const RADIO = 7.6, TOR_W = 652, TOR_H = 790, TOR_X = 124, TOR_Y = 54;
@@ -51,7 +57,6 @@ const TEMAS: Tema[] = [
   { bg: ['#86f7e4', '#5eead4', '#2fc4ae'], fg: INK, sub: 'rgba(11,16,32,.78)', acc: INK, tira: INK, tono: 'claro' },             // web: menta
   { bg: ['#1b1b22', '#121217', '#0a0a0e'], fg: WHITE, sub: 'rgba(255,255,255,.68)', acc: ORANGE, tira: ORANGE, tono: 'oscuro' },  // automatización: n8n
   { bg: ['#1f8cee', '#0f6ccc', '#0a4f9c'], fg: WHITE, sub: 'rgba(235,244,255,.92)', acc: WHITE, tira: WHITE, tono: 'oscuro' },    // datos: azul SQL
-  { bg: ['#d9ff6a', '#c4ff3a', '#a8e51c'], fg: INK, sub: 'rgba(11,16,32,.78)', acc: INK, tira: INK, tono: 'claro' },              // marca: lima
 ];
 let TH: Tema = INICIO;
 interface Textos {
@@ -69,20 +74,6 @@ function rr(g: Ctx, x: number, y: number, w: number, h: number, r: number) {
 function disco(g: Ctx, x: number, y: number, r: number) {
   g.beginPath();
   if (r > 0) g.arc(x, y, r, 0, TAU);
-}
-
-/* ---------- formas que se transforman unas en otras (radio según el ángulo) ---------- */
-type Radial = (a: number) => number;
-const CIRCULO: Radial = () => 1;
-const FLOR: Radial = (a) => 0.86 + 0.16 * Math.cos(6 * a);
-function morfo(g: Ctx, f1: Radial, f2: Radial, m: number, R: number, giro: number) {
-  g.beginPath();
-  for (let i = 0; i <= 96; i++) {
-    const a = (i / 96) * TAU, r = lerp(f1(a), f2(a), m) * R;
-    const x = Math.cos(a + giro) * r, y = Math.sin(a + giro) * r;
-    i ? g.lineTo(x, y) : g.moveTo(x, y);
-  }
-  g.closePath();
 }
 
 async function arrancar(el: HTMLElement) {
@@ -287,7 +278,7 @@ async function arrancar(el: HTMLElement) {
   function bloque(τ: number, n: number, conSalida = true) {
     const e = textos.escenas[n];
     const fs = ajustar(e.titulo, txFs, txMax);
-    const sale = conSalida ? τ - 1200 : -1;
+    const sale = conSalida ? τ - EX : -1;
     teclea(`0${n + 1} / 0${textos.escenas.length}`, txX, txBase - fs * 0.9 - 14, 12, τ - 60, 260, TH.acc, 1 - tramo(sale, 0, 150));
     rotulo(e.titulo, txX, txBase, fs, τ - 40, sale, TH.fg);
     subtitulo(e.sub, txX, txBase + Math.max(28, fs * 0.42), τ - 300, sale, TH.sub);
@@ -304,7 +295,7 @@ async function arrancar(el: HTMLElement) {
 
   /* ================= 0 · Bienvenida: un lienzo de diseño; la bola cae en el centro y nace el rótulo ================= */
   const CAE = 100, TOCA = 380;   // la bola cae y toca el centro
-  const COLORES = [MINT, ORANGE, SQL, LIME];   // uno por escena: se adelantan en la sombra y las pegatinas
+  const COLORES = [MINT, ORANGE, SQL];   // uno por escena: se adelantan en la sombra y las pegatinas
   /** pegatina con el icono de cada servicio */
   function pegatina(tipo: number, x: number, y: number, S: number, giro: number, esc: number) {
     if (esc <= 0.01) return;
@@ -324,8 +315,6 @@ async function arrancar(el: HTMLElement) {
       g.strokeStyle = WHITE; g.lineWidth = 2.6 * k; g.beginPath();
       g.ellipse(0, -9 * k, 12 * k, 4.5 * k, 0, 0, TAU); g.moveTo(-12 * k, -9 * k); g.lineTo(-12 * k, 9 * k); g.ellipse(0, 9 * k, 12 * k, 4.5 * k, 0, Math.PI, 0, true);
       g.lineTo(12 * k, -9 * k); g.moveTo(-12 * k, 0); g.ellipse(0, 0, 12 * k, 4.5 * k, 0, Math.PI, 0, true); g.stroke();
-    } else {                 // asterisco de marca
-      g.fillStyle = INK; for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 4); rr(g, -2.6 * k, -14 * k, 5.2 * k, 28 * k, 2.6 * k); g.fill(); }
     }
     g.restore();
   }
@@ -354,8 +343,8 @@ async function arrancar(el: HTMLElement) {
     // pegatinas de los servicios: salen despedidas con el impacto y flotan alrededor
     const S = movil ? Math.min(52, W * 0.13) : Math.max(34, Math.min(fs * 0.6, 78));
     const sitios: [number, number, number][] = movil
-      ? [[-0.3, -2.7, -0.2], [0.34, -2.15, 0.16], [-0.26, 2.05, 0.12], [0.3, 2.75, -0.14]]
-      : [[-0.4, -1.2, -0.2], [0.42, -1.05, 0.16], [-0.3, 0.95, 0.12], [0.36, 1.1, -0.14]];
+      ? [[-0.3, -2.7, -0.2], [0.34, -2.15, 0.16], [0, 2.3, 0.12]]
+      : [[-0.4, -1.2, -0.2], [0.42, -1.05, 0.16], [0.02, 1.05, 0.12]];
     sitios.forEach(([fx, fy, giro], i) => {
       const a = TOCA + 40 + i * 45, e = back(tramo(t, a, 560), 1.7), m = outExpo(tramo(t, a, 520));
       if (e <= 0) return;
@@ -375,7 +364,7 @@ async function arrancar(el: HTMLElement) {
       g.globalAlpha = 1 - pi;
       for (let j = 0; j < 16; j++) {
         const a = -Math.PI * ((j + 0.5) / 16), d = rb + fs * (0.8 + (j % 3) * 0.4) * e;
-        g.fillStyle = COLORES[j % 4]; disco(g, cw + Math.cos(a) * d * 1.3, yc + Math.sin(a) * d * 0.75 + fs * 0.6 * pi * pi, fs * 0.04 * (1 - pi)); g.fill();
+        g.fillStyle = COLORES[j % 3]; disco(g, cw + Math.cos(a) * d * 1.3, yc + Math.sin(a) * d * 0.75 + fs * 0.6 * pi * pi, fs * 0.04 * (1 - pi)); g.fill();
       }
       g.globalAlpha = 1;
     }
@@ -393,7 +382,7 @@ async function arrancar(el: HTMLElement) {
       g.save();
       g.translate(x0 + xs[i] + adv / 2, y0 - fs * 0.36 + (1 - e) * fs * 1.2); g.rotate(tilt * e); g.transform(1, 0, -0.14, 1, 0, 0);
       const o = Math.max(fs * 0.0095, 0.8) * capa;
-      for (let k = 12; k >= 1; k--) { g.fillStyle = COLORES[Math.floor((k - 1) / 3)]; g.fillText(c, k * o, fs * 0.36 + k * o); }
+      for (let k = 12; k >= 1; k--) { g.fillStyle = COLORES[Math.floor((k - 1) / 4)]; g.fillText(c, k * o, fs * 0.36 + k * o); }
       g.strokeStyle = INK; g.lineWidth = fs * 0.02; g.strokeText(c, 0, fs * 0.36);
       g.fillStyle = INK; g.fillText(c, 0, fs * 0.36);
       g.restore();
@@ -453,7 +442,7 @@ async function arrancar(el: HTMLElement) {
     const ec = tramo(t, 150, 200) * (1 - tramo(t, T_WIPE, 120));
     if (ec > 0) {
       g.globalAlpha = ec; g.font = `400 10px ${MONO}`; g.fillStyle = INK;
-      const listo = t > TOCA + 40 + 3 * 45 + 420;
+      const listo = t > TOCA + 40 + 2 * 45 + 420;
       const etq = listo ? 'READY' : 'LOADING';
       g.globalAlpha = ec * 0.7; g.fillText(etq, pad, H - 18); g.globalAlpha = ec;
       const x1 = pad + g.measureText(etq).width + 10;
@@ -469,7 +458,7 @@ async function arrancar(el: HTMLElement) {
 
   /* ================= 1 · Diseño web: una ventana que se monta sola ================= */
   function web(τ: number) {
-    const sale = in3(tramo(τ, 1200, 200));
+    const sale = in3(tramo(τ, EX, 200));
     enCaja(() => {
       marco(τ, 'fig.01 — interface', sale);
       g.save();
@@ -557,9 +546,9 @@ async function arrancar(el: HTMLElement) {
     }
   }
   function auto(τ: number) {
-    const fuera = (i: number) => 1 - in3(tramo(τ, 1200 + i * 30, 180));
+    const fuera = (i: number) => 1 - in3(tramo(τ, EX + i * 30, 180));
     enCaja(() => {
-      marco(τ, 'fig.02 — workflow', tramo(τ, 1200, 200));
+      marco(τ, 'fig.02 — workflow', tramo(τ, EX, 200));
       // lienzo punteado
       const ep = out3(tramo(τ, 0, 500)) * fuera(5);
       if (ep > 0) {
@@ -641,9 +630,9 @@ async function arrancar(el: HTMLElement) {
     g.restore();
   }
   function datos(τ: number) {
-    const cae = (i: number) => in3(tramo(τ, 1200 + i * 28, 190)) * 700;
+    const cae = (i: number) => in3(tramo(τ, EX + i * 28, 190)) * 700;
     enCaja(() => {
-      marco(τ, 'fig.03 — storage', tramo(τ, 1200, 200));
+      marco(τ, 'fig.03 — storage', tramo(τ, EX, 200));
       // engranaje: mantenimiento
       const eg = pop(τ, 700, 460);
       if (eg > 0) {
@@ -685,67 +674,11 @@ async function arrancar(el: HTMLElement) {
     bloque(τ, 2);
   }
 
-  /* ================= 4 · Branding: tipografía, forma y paleta que acaba llenando la pantalla ================= */
-  const MUESTRAS = [MINT, ORANGE, SQL, INK];
-  function marca(τ: number) {
-    if (τ < 1330) {
-      enCaja(() => {
-        marco(τ, 'fig.04 — identity', 0);
-        // "Aa" que cambia de grosor
-        const peso = Math.round(lerp(250, 800, 0.5 - 0.5 * Math.cos(Math.max(0, τ - 300) / 230)));
-        g.save(); g.beginPath(); g.rect(-200, -160, 260, 230); g.clip();
-        g.font = `${peso} 168px ${SANS}`; g.fillStyle = INK;
-        const wA = g.measureText('A').width;
-        ['A', 'a'].forEach((c, i) => { const e = outExpo(tramo(τ, 60 + i * 60, 620)); g.fillText(c, -176 + (i ? wA - 6 : 0), 44 + (1 - e) * 200); });
-        g.restore();
-        g.font = `400 ${10 / u}px ${MONO}`; g.fillStyle = `rgba(11,16,32,${0.7 * out3(tramo(τ, 400, 300))})`;
-        g.fillText(`INTER TIGHT · ${peso}`, -176, 72);
-        // asterisco que gira
-        const ea = pop(τ, 220, 460, 2.4);
-        if (ea > 0) {
-          g.save(); g.translate(128, -112); g.rotate(τ * 0.003); g.scale(ea, ea); g.fillStyle = INK;
-          for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 4); rr(g, -5, -30, 10, 60, 5); g.fill(); }
-          g.restore();
-        }
-        // forma que respira: círculo ↔ flor
-        const eb = pop(τ, 300, 520);
-        if (eb > 0) {
-          g.save(); g.translate(112, 8);
-          morfo(g, CIRCULO, FLOR, 0.5 - 0.5 * Math.cos(τ / 260), 50 * eb, τ * 0.001);
-          g.fillStyle = VIOLET; g.fill(); g.restore();
-        }
-        // paleta
-        MUESTRAS.forEach((c, i) => {
-          const s = pop(τ, 380 + i * 60, 440, 2.2);
-          if (s <= 0) return;
-          const x = -157 + i * 86 + 28, y = 124;
-          g.save(); g.translate(x, y); g.scale(s, s); rr(g, -28, -28, 56, 56, 14); g.fillStyle = c; g.fill(); g.restore();
-          g.font = `400 ${9 / u}px ${MONO}`; g.fillStyle = `rgba(11,16,32,${0.75 * tramo(τ, 560 + i * 60, 200)})`;
-          g.fillText(c.toUpperCase(), x - 28, y + 46);
-        });
-      });
-      bloque(τ, 3, false);
-    }
-  }
-  /** las muestras crecen hasta ser columnas que llenan la pantalla y luego se van hacia arriba */
-  function columnas(τ: number) {
-    // las muestras crecen hasta ser columnas que llenan la pantalla y luego se van hacia arriba
-    MUESTRAS.forEach((c, i) => {
-      const e = inOut(tramo(τ, 900 + i * 40, 300));
-      if (e <= 0) return;
-      const sx0 = vx + (-157 + i * 86) * u, sy0 = vy + 96 * u, s0 = 56 * u;
-      const cw = W / 4;
-      const x = lerp(sx0, i * cw - 1, e), y = lerp(sy0, 0, e), w = lerp(s0, cw + 2, e), h = lerp(s0, H, e);
-      const arriba = inOut(tramo(τ, 1360 + i * 55, 380)) * H * 1.02;
-      rr(g, x, y - arriba, w, h, lerp(14 * u, 0, e)); g.fillStyle = c; g.fill();
-    });
-  }
-
-  /* ================= 5 · Final: nube de puntos 3D que se convierte en la torre ================= */
+  /* ================= 4 · Final: nube de puntos 3D que se convierte en la torre ================= */
   const capas: number[][] = Array.from({ length: 8 }, () => []);
   function final(τ: number, salida: number) {
     // fondo: azul y una trama de puntos que lo cambia al azul noche de la portada
-    const ps = tramo(τ, 760, 700);
+    const ps = tramo(τ - SH, 760, 700);
     if (ps < 1) {
       fondoAzul(salida);
       rejilla(WHITE, 0.08 * salida, 1);
@@ -767,10 +700,10 @@ async function arrancar(el: HTMLElement) {
     if (salida > 0) {
       const c = textos.cierre, fs = ajustar(c.reduce((a, b) => (a.length > b.length ? a : b)), movil ? Math.min(W * 0.088, 36) : Math.min(W * 0.042, 64), movil ? W - 2 * pad : W * 0.4);
       const y0 = movil ? 104 + fs : H * 0.42;
-      teclea('~/alejandro/portfolio', txX, y0 - fs - 12, 11, τ - 120, 520, MINT, salida * (1 - tramo(τ, 1640, 200)));
+      teclea('~/alejandro/portfolio', txX, y0 - fs - 12, 11, τ - 120, 520, MINT, salida * (1 - tramo(τ - SH, 1640, 200)));
       g.globalAlpha = salida;
       // el texto se va hacia arriba justo antes de que entre el saludo de la portada
-      c.forEach((l, i) => rotulo(l, txX, y0 + i * fs * 1.05, fs, τ - 220 - i * 90, τ - 1640 - i * 60, WHITE, 600, 22));
+      c.forEach((l, i) => rotulo(l, txX, y0 + i * fs * 1.05, fs, τ - 220 - i * 90, τ - SH - 1640 - i * 60, WHITE, 600, 22));
       g.globalAlpha = 1;
     }
 
@@ -780,7 +713,7 @@ async function arrancar(el: HTMLElement) {
     const torre: number[] = [];
     for (let i = 0; i < N; i++) {
       const b = back(tramo(τ - ret[i] * 140, 0, 620), 1.4);
-      const m = inOut(tramo(τ - dly[i], 700, 560));
+      const m = inOut(tramo(τ - SH - dly[i], 700, 560));
       if (b <= 0) continue;
       const x = ex[i] * sR * b, y = ey[i] * sR * b, z = ez[i] * sR * b;
       const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;
@@ -820,13 +753,13 @@ async function arrancar(el: HTMLElement) {
   }
 
   /* ---------- un fotograma ---------- */
-  const ESCENAS = [web, auto, datos, marca];
-  const COMIENZO = [T_WEB, T_AUTO, T_DATA, T_BRAND];
+  const ESCENAS = [web, auto, datos];
+  const COMIENZO = [T_WEB, T_AUTO, T_DATA];
   // n8n empieza a montarse mientras la ventana se abre
-  const ADELANTO = [0, 250, 0, 0];
+  const ADELANTO = [0, 250, 0];
   function escena(i: number, t: number) {
     TH = TEMAS[i]; fondo(TH); rejilla(TH.fg, 0.08, 1);
-    ESCENAS[i](t - COMIENZO[i] + ADELANTO[i]);
+    ESCENAS[i]((t - COMIENZO[i] + ADELANTO[i]) / K);
   }
   let tonoAct = '';
   /** el botón y la marca del DOM se oscurecen sobre fondos claros */
@@ -868,7 +801,7 @@ async function arrancar(el: HTMLElement) {
       g.stroke();
     }
   }
-  /** datos → marca: la pantalla se parte en baldosas que giran de azul a lima */
+  /** datos → final: la pantalla se parte en baldosas que giran hasta el azul del cierre */
   function mosaico(t: number, t0: number) {
     escena(2, t);
     const cols = movil ? 5 : 10, ts = W / cols, rows = Math.ceil(H / ts);
@@ -876,7 +809,7 @@ async function arrancar(el: HTMLElement) {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const f = tramo(t, t0 + (c + r) * 30, 260);
       if (f <= 0) continue;
-      if (f < 1) { g.fillStyle = f < 0.5 ? '#06325f' : '#4d6b00'; g.fillRect(c * ts, r * ts, ts + 1, ts + 1); }
+      if (f < 1) { g.fillStyle = f < 0.5 ? '#06325f' : '#141f78'; g.fillRect(c * ts, r * ts, ts + 1, ts + 1); }
       if (f < 0.5) viejas.push(c, r, 1 - 2 * f); else nuevas.push(c, r, f < 1 ? 2 * f - 1 : 1);
     }
     for (let k = 0; k < viejas.length; k += 3) {
@@ -886,7 +819,7 @@ async function arrancar(el: HTMLElement) {
     }
     g.save(); g.beginPath();
     for (let k = 0; k < nuevas.length; k += 3) { const [c, r, s2] = [nuevas[k], nuevas[k + 1], nuevas[k + 2]], cx = (c + 0.5) * ts; g.rect(cx - (ts * s2) / 2 - 0.5, r * ts, ts * s2 + 1, ts + 1); }
-    g.clip(); escena(3, t); g.restore();
+    g.clip(); final(t - T_FIN, 1); g.restore();
     for (let k = 0; k < nuevas.length; k += 3) {
       const [c, r, s2] = [nuevas[k], nuevas[k + 1], nuevas[k + 2]];
       if (s2 >= 1) continue;
@@ -901,22 +834,19 @@ async function arrancar(el: HTMLElement) {
 
   function mundo(t: number) {
     const salida = 1 - out3(tramo(t, DUR, 600));
-    const T0 = [0, T_AUTO - 250, T_DATA - 300, T_BRAND - 330];
+    const T0 = [0, T_AUTO - 250, T_DATA - 300, T_FIN - 330];
     const D = [0, 520, (movil ? 10 : 7) * 35 + 340, ((movil ? 5 : 10) + Math.ceil(H / (W / (movil ? 5 : 10)))) * 30 + 260];
     let cur = 0;
     T0.forEach((s0, k) => { if (k && t >= s0) cur = k; });
     const p = cur ? tramo(t, T0[cur], D[cur]) : 1;
-    ponTono(t >= T_FIN ? 'oscuro' : TEMAS[p > 0.5 ? cur : cur - 1].tono);
-    if (t < T_FIN) {
-      if (p >= 1) escena(cur, t);
-      else if (cur === 1) abreVentana(t, p);
-      else if (cur === 2) filas(t, T0[2]);
-      else mosaico(t, T0[3]);
-    }
-    if (t >= T_FIN) final(t - T_FIN, salida);
-    if (t >= T_BRAND && t < T_BRAND + 1900) columnas(t - T_BRAND);
-    TH = t >= T_FIN ? INICIO : TEMAS[cur];
-    reloj(t, t >= T_FIN ? WHITE : TH.fg, salida * tramo(t, 300, 300));
+    const vista = p > 0.5 ? cur : cur - 1;   // escena que domina en pantalla (3 = el cierre)
+    ponTono(vista === 3 ? 'oscuro' : TEMAS[vista].tono);
+    if (cur === 3 && p >= 1) final(t - T_FIN, salida);
+    else if (p >= 1) escena(cur, t);
+    else if (cur === 1) abreVentana(t, p);
+    else if (cur === 2) filas(t, T0[2]);
+    else mosaico(t, T0[3]);
+    reloj(t, cur >= 2 ? WHITE : TEMAS[cur].fg, salida * tramo(t, 300, 300));
   }
   function dibujar(t: number) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);

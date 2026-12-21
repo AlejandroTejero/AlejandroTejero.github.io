@@ -5,12 +5,22 @@ import { t, type Idioma } from '../lib/idioma';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const { charla } = t(idioma);
+const VIDEO = 'https://tv.urjc.es/video/6a58a7057b978500ff099c32';
+const DIAPOSITIVAS = 'https://codeberg.org/seLIA/Contrib/src/branch/main/presentaciones/20_Alejandro_Tejero-WebBuilder_generacion_automatica_pres.pdf';
 ---
 <div class="talk">
   <div>
     <h3>{charla.titulo}</h3>
     <div>
       <p>{charla.resumen}</p>
+      <div class="acts">
+        <a class="act main" href={VIDEO} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.55.83l10-6.5a1 1 0 0 0 0-1.66l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>{charla.ver}
+        </a>
+        <a class="act" href={DIAPOSITIVAS} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>{charla.diapositivas}
+        </a>
+      </div>
       <details><summary>{charla.leer}</summary><p>{charla.texto}</p></details>
     </div>
   </div>
@@ -26,6 +36,12 @@ const { charla } = t(idioma);
 .talk details p{margin-top:14px;font-size:14px;white-space:pre-line}
 .talk summary{cursor:pointer;font-weight:600}
 .talk details{margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.act{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 14px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:transform .45s var(--ease),background .3s}
+.act svg{width:19px;height:19px;flex:none}
+.act.main{background:#fff;color:#0a1434;border-color:#fff}
+.act:hover{transform:translateY(-2px)}
+.act:not(.main):hover{background:rgba(255,255,255,.2)}
 @media(max-width:900px){.talk{grid-template-columns:minmax(0,1fr) minmax(0,280px)}}
-@media(max-width:600px){.talk{grid-template-columns:1fr}.talk img{width:auto;max-width:calc(100% - 32px);margin:0 16px 16px}}
+@media(max-width:600px){.acts{flex-direction:column}.act{justify-content:center}.talk{grid-template-columns:1fr}.talk img{width:auto;max-width:calc(100% - 32px);margin:0 16px 16px}}
 </style>
