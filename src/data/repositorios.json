@@ -5,31 +5,22 @@
       "en": "Operating Systems"
     },
     "url": "https://github.com/AlejandroTejero/SistemasOperativos",
-    "detalle": {
-      "es": "C · Shell",
-      "en": "C · Shell"
-    }
-  },
-  {
-    "nombre": {
-      "es": "Python",
-      "en": "Python"
-    },
-    "url": "https://github.com/AlejandroTejero/Python",
-    "detalle": {
-      "es": "Programación de sockets y concurrencia",
-      "en": "Socket programming and concurrency"
-    }
-  },
-  {
-    "nombre": {
-      "es": "Bases de Datos",
-      "en": "Databases"
-    },
-    "url": "https://github.com/AlejandroTejero/BasesDatos",
-    "detalle": {
-      "es": "SQL · Python",
-      "en": "SQL · Python"
+    "area": "sistemas",
+    "lenguajes": [
+      "C",
+      "Shell"
+    ],
+    "temas": {
+      "es": [
+        "Procesos con fork y pipes",
+        "Memoria dinámica y ficheros en C",
+        "Shell scripting"
+      ],
+      "en": [
+        "Processes with fork and pipes",
+        "Dynamic memory and files in C",
+        "Shell scripting"
+      ]
     }
   },
   {
@@ -38,20 +29,42 @@
       "en": "Distributed Systems"
     },
     "url": "https://github.com/AlejandroTejero/SistemasDistribuidos",
-    "detalle": {
-      "es": "Go",
-      "en": "Go"
+    "area": "sistemas",
+    "lenguajes": [
+      "Go"
+    ],
+    "temas": {
+      "es": [
+        "Goroutines y channels",
+        "Sincronización con mutex",
+        "Diseño del sistema en UML"
+      ],
+      "en": [
+        "Goroutines and channels",
+        "Synchronization with mutexes",
+        "System design in UML"
+      ]
     }
   },
   {
     "nombre": {
-      "es": "Aplicaciones Telemáticas",
-      "en": "Telematics Applications"
+      "es": "Ensamblador",
+      "en": "Assembly"
     },
-    "url": "https://github.com/AlejandroTejero/AplicacionesTelematicas",
-    "detalle": {
-      "es": "HTML · JavaScript",
-      "en": "HTML · JavaScript"
+    "url": "https://github.com/AlejandroTejero/Ensamblador",
+    "area": "sistemas",
+    "lenguajes": [
+      "ASM"
+    ],
+    "temas": {
+      "es": [
+        "Expresiones y variables en memoria",
+        "Bucles y Fibonacci"
+      ],
+      "en": [
+        "Expressions and variables in memory",
+        "Loops and Fibonacci"
+      ]
     }
   },
   {
@@ -63,17 +76,18 @@
     "detalle": {
       "es": "Capturas y análisis de tráfico",
       "en": "Traffic captures and analysis"
-    }
-  },
-  {
-    "nombre": {
-      "es": "Ensamblador",
-      "en": "Assembly"
     },
-    "url": "https://github.com/AlejandroTejero/Ensamblador",
-    "detalle": {
-      "es": "ASM",
-      "en": "ASM"
+    "area": "redes",
+    "lenguajes": [],
+    "temas": {
+      "es": [
+        "Prácticas de dos asignaturas",
+        "Memorias con el análisis de cada captura"
+      ],
+      "en": [
+        "Assignments from two courses",
+        "Reports analyzing each capture"
+      ]
     }
   },
   {
@@ -82,9 +96,72 @@
       "en": "Network and Systems Management"
     },
     "url": "https://github.com/AlejandroTejero/GestionRedesSistemas",
-    "detalle": {
+    "area": "redes",
+    "lenguajes": [
+      "Python"
+    ],
+    "temas": {
+      "es": [
+        "Monitor de procesos tipo top",
+        "Bot de Telegram",
+        "Servicios de red con Vagrant"
+      ],
+      "en": [
+        "A top-style process monitor",
+        "Telegram bot",
+        "Network services with Vagrant"
+      ]
+    }
+  },
+  {
+    "nombre": {
+      "es": "Aplicaciones Telemáticas",
+      "en": "Telematics Applications"
+    },
+    "url": "https://github.com/AlejandroTejero/AplicacionesTelematicas",
+    "area": "redes",
+    "lenguajes": [
+      "HTML",
+      "JavaScript"
+    ],
+    "temas": {
+      "es": [
+        "Maquetación y landing con Bootstrap",
+        "Formularios y validación con JavaScript",
+        "Mapas y geolocalización"
+      ],
+      "en": [
+        "Layout and Bootstrap landing page",
+        "Forms and validation in JavaScript",
+        "Maps and geolocation"
+      ]
+    }
+  },
+  {
+    "nombre": {
       "es": "Python",
       "en": "Python"
+    },
+    "url": "https://github.com/AlejandroTejero/Python",
+    "detalle": {
+      "es": "Programación de sockets y concurrencia",
+      "en": "Socket programming and concurrency"
+    },
+    "area": "programacion",
+    "lenguajes": [
+      "Python"
+    ],
+    "temas": {
+      "es": [
+        "Pilas, colas, listas y árboles",
+        "Sockets",
+        "Concurrencia"
+      ],
+      "en": [
+        "Stacks, queues, lists and trees",
+        "Sockets",
+        "Concurrency"
+      ]
     }
   },
   {
@@ -96,6 +173,44 @@
     "detalle": {
       "es": "Fundamentos de programación",
       "en": "Programming fundamentals"
+    },
+    "area": "programacion",
+    "lenguajes": [
+      "Pascal"
+    ],
+    "temas": {
+      "es": [
+        "Ejercicios del curso",
+        "Juego de bingo como práctica final"
+      ],
+      "en": [
+        "Course exercises",
+        "Bingo game as final assignment"
+      ]
+    }
+  },
+  {
+    "nombre": {
+      "es": "Bases de Datos",
+      "en": "Databases"
+    },
+    "url": "https://github.com/AlejandroTejero/BasesDatos",
+    "area": "datos",
+    "lenguajes": [
+      "SQL",
+      "Python"
+    ],
+    "temas": {
+      "es": [
+        "Consultas y triggers en SQL",
+        "Modelado de tablas",
+        "Acceso a la base de datos desde Python"
+      ],
+      "en": [
+        "SQL queries and triggers",
+        "Table modeling",
+        "Database access from Python"
+      ]
     }
   }
 ]

@@ -38,7 +38,14 @@
       "experiencia": "Experience",
       "proyecto": "Project",
       "logro": "Milestone"
-    }
+    },
+    "ramas": {
+      "main": "main",
+      "proyectos": "projects",
+      "trabajo": "work"
+    },
+    "titulado": "engineer",
+    "resaltar": "Highlight a branch"
   },
   "charla": {
     "titulo": "Talk at seLIA 2026",
@@ -57,7 +64,7 @@
     "intro": "Five things I have built, from a C++ simulator to a platform that generates websites with AI.",
     "abrir": "View project",
     "repos": "Other projects",
-    "reposIntro": "Course assignments from my degree.",
+    "reposIntro": "Course assignments from my degree. Open a folder and pick a repository.",
     "t1": "What I've",
     "t2": "built",
     "unidad": "projects",
@@ -70,7 +77,15 @@
       "carrusel": "Carousel",
       "lista": "List"
     },
-    "ayuda": "Drag or use the arrow keys"
+    "ayuda": "Drag or use the arrow keys",
+    "carpeta": "degree",
+    "areas": {
+      "sistemas": "systems",
+      "redes": "networks",
+      "programacion": "programming",
+      "datos": "data"
+    },
+    "verGithub": "View on GitHub"
   },
   "ficha": {
     "volver": "Back to projects",

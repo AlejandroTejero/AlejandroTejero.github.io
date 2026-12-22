@@ -1,39 +1,105 @@
 ---
+import { createHash } from 'node:crypto';
 import timeline from '../data/timeline.json';
 import Charla from './Charla.astro';
-import { t, type Idioma } from '../lib/idioma';
+import { ruta, t, type Idioma } from '../lib/idioma';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
-const { trayectoria } = t(idioma);
-const tipos: Record<string, string> = trayectoria.tipos;
+const { trayectoria, proyectos } = t(idioma);
+type Rama = keyof typeof trayectoria.ramas;
+const ramas = Object.keys(trayectoria.ramas) as Rama[];
+// Como en git: el hash sale del contenido del hito
+const hitos = timeline.map((h) => ({ ...h, rama: h.rama as Rama, hash: createHash('sha1').update(JSON.stringify(h)).digest('hex') }));
+const refs = (h: (typeof hitos)[number]) => (h.refs ?? []).map((r) =>
+  r === 'HEAD' ? `HEAD → ${trayectoria.ramas[h.rama]}` : r === 'tag' ? `tag: ${trayectoria.titulado}` : r);
 ---
 <section class="block" id="trayectoria">
   <div class="head obs"><h2>{trayectoria.titulo}</h2></div>
-  <div class="journey">
-    {timeline.map((h) => (
-      <article class:list={['step', h.tipo]}>
-        <div class="when"><time>{h.anio}</time><span>{tipos[h.tipo]}</span></div>
-        <div>
-          <h3>{h.titulo[idioma]}</h3>
-          {h.institucion && <p class="org">{h.institucion}</p>}
-          {h.descripcion && <p>{h.descripcion[idioma]}</p>}
+  <div class="git">
+    <div class="orden">
+      <p><b>$</b> git log --graph --all</p>
+      <div class="ramas" role="group" aria-label={trayectoria.resaltar}>
+        {ramas.map((r) => <button type="button" class="rama" data-solo={r} data-r={r} aria-pressed="false"><i></i>{trayectoria.ramas[r]}</button>)}
+      </div>
+    </div>
+    <div class="log" id="git-log">
+      <svg aria-hidden="true"></svg>
+      {hitos.map((h, i) => h.tipo === 'merge' ? (
+        <div class="commit merge" data-r={h.rama} data-une={h.une}>
+          <p class="meta"><span class="hash">{h.hash.slice(0, 7)}</span></p>
+          <p class="msg">Merge branch '{trayectoria.ramas[h.une as Rama]}'</p>
         </div>
-      </article>
-    ))}
+      ) : (
+        <article class:list={['commit', { abierto: i === 0 }]} data-r={h.rama}>
+          <p class="meta">
+            <span class="hash">{h.hash.slice(0, 7)}</span>
+            <time>{h.anio}</time>
+            {refs(h).map((r) => <span class:list={['ref', { tag: r.startsWith('tag') }]}>{r}</span>)}
+          </p>
+          <h3><button type="button" aria-expanded={String(i === 0)} aria-controls={`commit-${i}`}><span class="tipo">{h.commit}:</span> {h.titulo![idioma]}<span class="mas" aria-hidden="true"></span></button></h3>
+          {h.institucion && <p class="org">{h.institucion}</p>}
+          <div class="show" id={`commit-${i}`}><div>
+            <p class="cab">commit {h.hash}<br />Author: Alejandro Tejero<br />Date: {h.anio}</p>
+            <ul>{h.detalle![idioma].map((d) => <li>{d}</li>)}</ul>
+            {h.proyecto && <a href={ruta(idioma, `/proyectos/${h.proyecto}/`)}>{proyectos.abrir} →</a>}
+          </div></div>
+        </article>
+      ))}
+    </div>
   </div>
   <Charla idioma={idioma} />
 </section>
+<script>
+  import '../scripts/git';
+</script>
 <style>
-.journey{position:relative}
-.journey::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.step{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0 26px 38px}
-.step:not(:last-child)::after{content:"";position:absolute;left:38px;right:0;bottom:0;height:1px;background:var(--line)}
-.step::before{content:"";position:absolute;left:0;top:33px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
-.step.experiencia::before,.step.logro::before{background:var(--green);border-color:var(--green)}
-.when{display:flex;flex-direction:column;gap:4px;font-family:"JetBrains Mono",monospace}
-.when time{font-size:17px}
-.when span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.step h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin-bottom:5px}
-.step p{color:var(--muted);max-width:68ch}.step .org{color:var(--mark)}
-@media(max-width:900px){.step{grid-template-columns:1fr;gap:8px}.when{flex-direction:row;align-items:baseline;gap:12px}}
+.git{--carril:34px;--main:#8ea6ff;--proy:#ffac5f;max-width:1040px;margin-inline:auto}
+:global([data-theme=light]) .git{--main:#3551c9;--proy:#b9520a}
+[data-r=main]{--c:var(--main)}[data-r=proyectos]{--c:var(--proy)}[data-r=trabajo]{--c:var(--mark)}
+.orden{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-bottom:26px;font:14px "JetBrains Mono",monospace;color:var(--muted)}
+.orden b{color:var(--mark);font-weight:400}
+.ramas{display:flex;flex-wrap:wrap;gap:8px}
+.rama{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);color:var(--text);transition:background .3s,border-color .3s}
+.rama i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.rama:hover{background:var(--soft)}
+.rama[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+
+.log{position:relative}
+.log svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.log :global(path){fill:none;stroke-width:2.5;stroke-linecap:round;transition:opacity .35s}
+.log :global(circle){stroke-width:2.5;transition:r .35s var(--ease),fill .35s,opacity .35s}
+.commit{position:relative;margin-left:calc(var(--carril)*2 + 30px);padding:16px 20px;border-radius:18px;border:1px solid transparent;transition:opacity .5s,translate .7s var(--ease),background .35s,border-color .35s}
+:global(.js) .commit{opacity:.1;translate:22px 0}
+:global(.js) .commit.visto{opacity:1;translate:0 0}
+:global(.js) .commit.visto.fuera{opacity:.28}
+.commit:not(.merge):hover,.commit.abierto{background:var(--soft);border-color:var(--line)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:13px/1.5 "JetBrains Mono",monospace;color:var(--muted)}
+.hash{color:var(--c)}
+.ref{border:1px solid var(--c);color:var(--c);border-radius:7px;padding:0 8px;font-size:12px}
+.ref.tag{border-style:dashed}
+h3{font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.03em;margin-top:3px}
+h3 button{display:block;width:100%;text-align:left;font-weight:inherit;letter-spacing:inherit;line-height:inherit;font-size:inherit;padding-right:34px}
+/* toda la ficha es pulsable */
+h3 button::after{content:"";position:absolute;inset:0;border-radius:18px}
+h3 button:focus-visible{outline:none}h3 button:focus-visible::after{outline:2px solid var(--green);outline-offset:2px}
+.tipo{color:var(--c);font:400 .78em "JetBrains Mono",monospace;letter-spacing:-.02em}
+.mas{position:absolute;right:22px;top:28px;width:14px;height:14px;background:linear-gradient(var(--muted),var(--muted)) 50%/100% 1.5px no-repeat,linear-gradient(var(--muted),var(--muted)) 50%/1.5px 100% no-repeat;transition:rotate .45s var(--ease)}
+.abierto .mas{rotate:135deg}
+.org{color:var(--muted)}
+.merge .msg{font:15px "JetBrains Mono",monospace;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.merge{padding-block:12px}
+.show{display:grid;grid-template-rows:1fr}
+:global(.js) .show{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--ease),visibility .55s}
+:global(.js) .abierto .show{grid-template-rows:1fr;visibility:visible}
+.show>div{overflow:hidden;min-height:0}
+.cab{padding-top:14px;font:12.5px/1.7 "JetBrains Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+.show ul{margin-top:12px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--mark) 11%,transparent)}
+.show li{position:relative;padding:7px 14px 7px 36px;font-size:15px}
+.show li::before{content:"+";position:absolute;left:14px;color:var(--mark);font-family:"JetBrains Mono",monospace}
+.show a{position:relative;z-index:1;display:inline-block;margin-top:14px;font-weight:600;font-size:15px;border-bottom:1px solid currentColor}
+@media(max-width:700px){
+ .git{--carril:15px}
+ .commit{margin-left:calc(var(--carril)*2 + 16px);padding:12px}
+ .mas{right:14px;top:22px}
+}
 </style>

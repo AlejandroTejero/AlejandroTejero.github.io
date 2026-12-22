@@ -38,7 +38,14 @@
       "experiencia": "Experiencia",
       "proyecto": "Proyecto",
       "logro": "Logro"
-    }
+    },
+    "ramas": {
+      "main": "main",
+      "proyectos": "proyectos",
+      "trabajo": "trabajo"
+    },
+    "titulado": "ingeniero",
+    "resaltar": "Resaltar una rama"
   },
   "charla": {
     "titulo": "Ponencia en seLIA 2026",
@@ -57,7 +64,7 @@
     "intro": "Cinco cosas que he construido, de un simulador en C++ a una plataforma que genera webs con IA.",
     "abrir": "Ver proyecto",
     "repos": "Otros proyectos",
-    "reposIntro": "Prácticas de asignaturas de la carrera.",
+    "reposIntro": "Prácticas de asignaturas de la carrera. Abre una carpeta y elige un repositorio.",
     "t1": "Mis",
     "t2": "proyectos",
     "unidad": "proyectos",
@@ -70,7 +77,15 @@
       "carrusel": "Carrusel",
       "lista": "Lista"
     },
-    "ayuda": "Arrastra o usa las flechas"
+    "ayuda": "Arrastra o usa las flechas",
+    "carpeta": "carrera",
+    "areas": {
+      "sistemas": "sistemas",
+      "redes": "redes",
+      "programacion": "programación",
+      "datos": "datos"
+    },
+    "verGithub": "Ver en GitHub"
   },
   "ficha": {
     "volver": "Volver a proyectos",
