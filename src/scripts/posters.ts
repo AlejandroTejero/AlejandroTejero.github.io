@@ -17,7 +17,11 @@ const dispersoMovil = [[0.27, 0.13, -9], [0.73, 0.2, 8], [0.36, 0.45, -5], [0.7,
 interface Caja { x: number; y: number; w: number; h: number }
 let destino: Caja[] = [];
 let W = 0, H = 0;
-let p = 0, meta = 0, volando = false, marco = 0;
+let p = 0, meta = 0, volando = false, marco = 0, antes = 0;
+// Imán: con el scroll casi hecho, las columnas terminan de juntarse solas y ya responden al ratón
+const JUNTA = 0.8, SEPARA = 0.68;
+let juntas = false;
+let raton: [number, number] | null = null;
 
 const limitar = (v: number) => Math.max(0, Math.min(1, v));
 const curva = (v: number) => v * v * (3 - 2 * v);
@@ -27,9 +31,22 @@ const abrir = (col: HTMLElement) => columnas.forEach((c) => c.classList.toggle('
 
 function soltar() {
   volando = false;
+  // Sin transiciones: si no, las columnas se encogerían y volverían a crecer al soltarlas
+  cols.classList.add('mide');
   cols.classList.remove('vuelo');
   cols.style.height = '';
   columnas.forEach((c) => ['width', 'height', 'transform', '--q'].forEach((s) => c.style.removeProperty(s)));
+  void cols.offsetWidth;
+  cols.classList.remove('mide');
+}
+
+/** Fin del viaje: las columnas quedan activas al momento, sin tener que mover el ratón. */
+function llegar() {
+  soltar();
+  cols.classList.add('recien');
+  setTimeout(() => cols.classList.remove('recien'), 700);
+  const encima = raton && document.elementFromPoint(...raton)?.closest<HTMLElement>('.col');
+  if (encima) abrir(encima);
 }
 
 /** Mide las columnas en su sitio, sin transiciones a medias. */
@@ -42,17 +59,21 @@ function medir() {
 }
 
 function calcularMeta() {
+  let v: number;
   if (fija.matches) {
-    // La escena se queda fija: se forman en el primer 72 % del recorrido
-    meta = limitar(-pista.getBoundingClientRect().top / ((pista.offsetHeight - innerHeight) * 0.72));
+    // La escena se queda fija: se forman en el primer 80 % del recorrido
+    v = limitar(-pista.getBoundingClientRect().top / ((pista.offsetHeight - innerHeight) * 0.8));
   } else {
     // En móvil no se fija nada: se ordenan mientras la lista sube por la pantalla
-    meta = limitar((innerHeight * 0.6 - cols.getBoundingClientRect().top) / (innerHeight * 0.4));
+    v = limitar((innerHeight * 0.6 - cols.getBoundingClientRect().top) / (innerHeight * 0.4));
   }
+  // Dos umbrales distintos para que no dude si te paras justo en el límite
+  juntas = v >= (juntas ? SEPARA : JUNTA);
+  meta = juntas ? 1 : v;
 }
 
 function pintar() {
-  if (p >= 1) { if (volando) soltar(); return; }
+  if (p >= 1) { if (volando) llegar(); return; }
   if (!volando) {
     medir();
     volando = true;
@@ -73,22 +94,25 @@ function pintar() {
   });
 }
 
-function bucle() {
-  const dif = meta - p;
-  p = Math.abs(dif) < 0.002 ? meta : p + dif * 0.16;
+function bucle(ahora: number) {
+  const ms = antes ? Math.min(50, ahora - antes) : 16.7;
+  antes = ahora;
+  // Sigue al scroll con suavidad, pero con una velocidad mínima: así no se eterniza el último tramo
+  const dif = meta - p, paso = Math.max(Math.abs(dif) * (1 - Math.exp(-ms * 0.0105)), ms * 0.0007);
+  p = Math.abs(dif) <= paso ? meta : p + Math.sign(dif) * paso;
   pintar();
-  marco = p === meta ? 0 : requestAnimationFrame(bucle);
+  if (p === meta) { marco = 0; antes = 0; } else marco = requestAnimationFrame(bucle);
 }
 const mover = () => { if (!animar()) return; calcularMeta(); if (!marco && p !== meta) marco = requestAnimationFrame(bucle); };
 function colocar() {
-  cancelAnimationFrame(marco); marco = 0;
+  cancelAnimationFrame(marco); marco = 0; antes = 0;
   soltar();
   if (!animar()) { p = 1; return; }
   calcularMeta(); p = meta; pintar();
 }
 
 columnas.forEach((c) => {
-  ['mouseenter', 'focusin', 'click'].forEach((ev) => c.addEventListener(ev, () => { if (!volando) abrir(c); }));
+  ['mouseenter', 'pointermove', 'focusin', 'click'].forEach((ev) => c.addEventListener(ev, () => { if (!volando && !c.classList.contains('on')) abrir(c); }));
   // Con el teclado se va directo a las columnas ya formadas
   c.addEventListener('focusin', () => {
     if (!volando || !c.matches(':focus-visible')) return;
@@ -104,6 +128,7 @@ columnas.forEach((c) => {
   });
 });
 
+addEventListener('pointermove', (e) => { raton = e.pointerType === 'mouse' ? [e.clientX, e.clientY] : null; }, { passive: true });
 addEventListener('scroll', mover, { passive: true });
 let ancho = innerWidth, altura = innerHeight;
 addEventListener('resize', () => {

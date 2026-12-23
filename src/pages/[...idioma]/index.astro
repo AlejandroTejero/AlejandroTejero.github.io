@@ -4,7 +4,7 @@ import Portada from '../../components/Portada.astro';
 import SobreMi from '../../components/SobreMi.astro';
 import Destacados from '../../components/Destacados.astro';
 import Trayectoria from '../../components/Trayectoria.astro';
-import TrabajoIA from '../../components/TrabajoIA.astro';
+import Curriculum from '../../components/Curriculum.astro';
 import { idiomas, type Idioma } from '../../lib/idioma';
 export const getStaticPaths = () => idiomas;
 const { idioma } = Astro.props as { idioma: Idioma };
@@ -14,5 +14,5 @@ const { idioma } = Astro.props as { idioma: Idioma };
   <SobreMi idioma={idioma} />
   <Destacados idioma={idioma} />
   <Trayectoria idioma={idioma} />
-  <TrabajoIA idioma={idioma} />
+  <Curriculum idioma={idioma} />
 </Base>

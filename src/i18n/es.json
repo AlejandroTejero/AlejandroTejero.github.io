@@ -26,7 +26,9 @@
       "Docker",
       "SQL",
       "GitHub"
-    ]
+    ],
+    "cvVer": "Ver CV interactivo",
+    "cvPdf": "Descargar PDF"
   },
   "sobreMi": {
     "titulo": "Quién soy"
@@ -54,6 +56,25 @@
     "diapositivas": "Presentación (PDF)",
     "leer": "Leer cómo fue",
     "texto": "Al defender mi TFG, WebBuilder, los profesores me invitaron a participar en la I Jornada de Software Libre e IA Abierta (seLIA), en el campus de Fuenlabrada de la URJC. Presenté mi propuesta a la organización y la acogida fue mejor de lo que esperaba, con bastante interés en el proyecto.\n\nLa jornada reunió 38 actividades entre charlas y talleres, repartidas en varias salas a lo largo de todo el día, así que pude asistir a ponencias muy distintas entre sí: desde el despliegue de modelos de IA locales sin depender de proveedores externos, hasta debates sobre cómo regular el software libre o los riesgos de la productividad descontrolada del vibe coding.\n\nAunque ya había hecho presentaciones antes, esta fue distinta. La sentí como un reconocimiento del público a un esfuerzo que normalmente no se ve, y puso un broche perfecto a una etapa de mi vida que fue dura pero también muy bonita, de la que me quedo con muy buenos recuerdos."
+  },
+  "curriculum": {
+    "titulo": "Currículum",
+    "intro": "Ingeniero de Software, C# y .NET. Ábrelo entero o pulsa una tecnología para ver dónde la he usado.",
+    "abrir": "Abrir CV",
+    "pdf": "Descargar PDF",
+    "cerrar": "Cerrar",
+    "tecnologias": "Ver dónde he usado cada tecnología",
+    "verProyecto": "Ver proyecto",
+    "habilidades": "Habilidades",
+    "puesto": [
+      "puesto",
+      "puestos"
+    ],
+    "proyecto": [
+      "proyecto",
+      "proyectos"
+    ],
+    "carrera": "la carrera"
   },
   "ia": {
     "titulo": "Competencias"

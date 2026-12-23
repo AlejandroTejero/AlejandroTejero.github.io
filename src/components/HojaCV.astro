@@ -1,0 +1,97 @@
+---
+import { getImage } from 'astro:assets';
+import cv from '../data/cv.json';
+import perfil from '../data/perfil.json';
+import proyectos from '../data/proyectos.json';
+import { imagen } from '../lib/imagenes';
+import { ruta, t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const { curriculum } = t(idioma);
+const traducciones: Record<string, string> = cv.traducciones;
+const nombre = (x: string) => (idioma === 'en' && traducciones[x]) || x;
+// Captura de cada proyecto para la vista previa: se descarga solo al pasar el ratón
+const capturas: Record<string, string> = {};
+for (const p of proyectos) capturas[p.id] = (await getImage({ src: imagen(p.tarjeta), width: 640, format: 'webp' })).src;
+---
+<article class="papel" data-hoja>
+  <header class="cab">
+    <div><h3>Alejandro Tejero<br />de la Morena</h3><p class="cargo">{cv.cargo[idioma]}</p></div>
+    <div class="datos">
+      <span>{perfil.lugar[idioma]}</span>
+      <a href={`mailto:${perfil.email}`}>{perfil.email}</a>
+      <a href={perfil.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={perfil.github} target="_blank" rel="noopener">{perfil.github.replace('https://', '')}</a>
+    </div>
+  </header>
+  <div class="cuerpo">
+    <div class="principal">
+      {cv.secciones.map((s) => (
+        <section class="bloque">
+          <h4>{s.titulo[idioma]}</h4>
+          {s.items.map((x) => {
+            const id = 'proyecto' in x ? (x.proyecto as string) : undefined;
+            return (
+              <div class="it" data-s={s.id} data-k={x.tecnologias.join('|')}>
+                <div class="fila" data-captura={id && capturas[id]}><h5>{x.titulo[idioma]}</h5>{x.fecha && <time>{x.fecha[idioma]}</time>}</div>
+                {x.sub && <p class="sub">{x.sub[idioma]}</p>}
+                <ul>{x.puntos[idioma].map((p) => <li>{p}</li>)}</ul>
+                {x.tecnologias.length > 0 && (
+                  <div class="tecs">{x.tecnologias.map((k) => cv.filtros.includes(k)
+                    ? <button type="button" class="tec" data-k={k}>{nombre(k)}</button>
+                    : <span class="tec">{nombre(k)}</span>)}</div>
+                )}
+                {id && <a class="ver" href={ruta(idioma, `/proyectos/${id}/`)} data-captura={capturas[id]}>{curriculum.verProyecto} →</a>}
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+    <aside class="lado">
+      <h4>{curriculum.habilidades}</h4>
+      {cv.habilidades.map((h) => (
+        <div class="hab"><h5>{h.titulo[idioma]}</h5><div class="tecs">{h.items.map((x) => {
+          const k = h.filtro ?? (cv.filtros.includes(x) ? x : undefined);
+          return k ? <button type="button" class="tec" data-k={k}>{nombre(x)}</button> : <span class="tec">{x}</span>;
+        })}</div></div>
+      ))}
+      <div class="hab"><h5>{cv.idiomas.titulo[idioma]}</h5><div class="tecs">{cv.idiomas.items[idioma].map((x) => <span class="tec">{x}</span>)}</div></div>
+    </aside>
+  </div>
+</article>
+<style>
+/* La hoja es siempre clara, como un papel, en los dos temas. Se adapta a su propio ancho, no al de la pantalla */
+.papel{--tinta:#0c1638;--gris:#56608a;--raya:rgba(12,22,56,.13);--azul:#2a43f0;container-type:inline-size;background:#fbfcff;color:var(--tinta);line-height:1.45;border-radius:20px;overflow:hidden}
+.cab,.principal,.lado{padding:clamp(20px,4.4cqw,44px)}
+.cab{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--raya)}
+.cab h3{font-size:clamp(28px,4.8cqw,46px);line-height:1.05}
+.cargo{color:var(--azul);font-weight:700;margin-top:8px}
+.datos{display:grid;gap:3px;align-content:start;font-size:14px;color:var(--gris);overflow-wrap:anywhere}
+.datos a:hover{color:var(--azul)}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 270px}
+.lado{border-left:1px solid var(--raya);background:#eef1fb}
+h4{font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--gris);margin-bottom:14px}
+.bloque+.bloque{margin-top:30px}
+.it{padding:12px 14px;margin:0 -14px 6px;border-radius:14px;border:1px solid transparent;transition:opacity .35s,background .35s,border-color .35s}
+.fila{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.it h5{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+time{font:12px "JetBrains Mono",monospace;color:var(--gris);white-space:nowrap}
+.sub{color:var(--gris);font-size:14px}
+.it ul{list-style:disc;padding:8px 0 0 18px;font-size:14.5px;display:grid;gap:4px}
+.tecs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tec{font-size:12.5px;font-weight:600;line-height:1.4;border:1px solid var(--raya);border-radius:99px;padding:3px 10px;transition:background .3s,color .3s,border-color .3s}
+button.tec:hover{border-color:var(--azul);color:var(--azul)}
+.tec.on,button.tec.on:hover{background:var(--azul);border-color:var(--azul);color:#fff}
+.ver{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--azul)}
+.ver:hover{text-decoration:underline}
+.hab+.hab{margin-top:18px}.hab h5{font-size:13px;font-weight:700}.hab .tecs{margin-top:7px}
+.filtrando .it{opacity:.24}
+.filtrando .it.hit{opacity:1;background:#fff;border-color:var(--azul)}
+:focus-visible{outline-color:var(--azul)}
+@container (max-width:700px){
+ .cuerpo{grid-template-columns:minmax(0,1fr)}
+ .lado{border-left:0;border-top:1px solid var(--raya)}
+ .tec{padding:5px 11px}
+}
+</style>

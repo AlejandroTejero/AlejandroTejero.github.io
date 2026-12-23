@@ -17,8 +17,8 @@ const EX = 1500;      // momento (en tiempo de escena) en que empieza a salir, p
 const T_WIPE = 1250;  // el punto crece y lo tiñe todo
 const T_WEB = 1650, T_AUTO = T_WEB + ESC, T_DATA = T_AUTO + ESC;
 const T_FIN = T_DATA + ESC;   // nube de puntos → torre de la portada
-const CIERRE = 3000;          // duración total del cierre
-const AGUANTE = 1260;         // la esfera de puntos sobre el azul se queda este tiempo antes de formar la torre
+const AGUANTE = 1750; // la gran esfera se queda este tiempo en el centro antes de formar la torre
+const CIERRE = 3000;  // duración total del cierre
 const SH = AGUANTE - 760;     // retraso de todo lo que ocurre después (la torre empezaba a los 760 ms)
 const DUR = T_FIN + CIERRE;
 
@@ -168,8 +168,9 @@ async function arrancar(el: HTMLElement) {
       // la torre se construye de abajo arriba, como en la portada
       dly[i] = (1 - (puntos[i * 3 + 1] - TOR_Y) / TOR_H) * 360 + ret[i] * 110;
     }
-    sx = oX + (TOR_W * k) / 2; sy = oY + (TOR_H * k) / 2;
-    sR = movil ? Math.min(W * 0.3, H * 0.17) : Math.min(W * 0.14, H * 0.24);
+    sx = W / 2; sy = H / 2;
+    // la esfera ocupa el 80 % de la pantalla (del alto en ordenador, del ancho en móvil)
+    sR = Math.min(W, H) * 0.4;
     medidas.clear();
   }
 
@@ -696,33 +697,26 @@ async function arrancar(el: HTMLElement) {
       }
     } else { g.globalAlpha = salida; g.fillStyle = NAVY; g.fillRect(0, 0, W, H); rejilla(ICE, 0.08 * salida, 1); g.globalAlpha = 1; }
 
-    // texto de cierre
-    if (salida > 0) {
-      const c = textos.cierre, fs = ajustar(c.reduce((a, b) => (a.length > b.length ? a : b)), movil ? Math.min(W * 0.088, 36) : Math.min(W * 0.042, 64), movil ? W - 2 * pad : W * 0.4);
-      const y0 = movil ? 104 + fs : H * 0.42;
-      teclea('~/alejandro/portfolio', txX, y0 - fs - 12, 11, τ - 120, 520, MINT, salida * (1 - tramo(τ - SH, 1640, 200)));
-      g.globalAlpha = salida;
-      // el texto se va hacia arriba justo antes de que entre el saludo de la portada
-      c.forEach((l, i) => rotulo(l, txX, y0 + i * fs * 1.05, fs, τ - 220 - i * 90, τ - SH - 1640 - i * 60, WHITE, 600, 22));
-      g.globalAlpha = 1;
-    }
-
     // partículas: estallan desde el centro, forman una esfera que gira y se colocan como la torre
-    const ay = τ * 0.0011 + 0.6, ax = 0.38, ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
+    const ay = τ * 0.0007 + 0.6, ax = 0.38, ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
     for (const c of capas) c.length = 0;
     const torre: number[] = [];
+    const lejos = sR * 4, grano = Math.max(1, sR / 190);
     for (let i = 0; i < N; i++) {
-      const b = back(tramo(τ - ret[i] * 140, 0, 620), 1.4);
-      const m = inOut(tramo(τ - SH - dly[i], 700, 560));
+      const b = back(tramo(τ - ret[i] * 160, 0, 620), 1.15);
       if (b <= 0) continue;
       const x = ex[i] * sR * b, y = ey[i] * sR * b, z = ez[i] * sR * b;
       const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb;
-      const p = 900 / (900 + z2), prof = clamp((z2 / sR + 1) / 2);
-      const arco = Math.sin(m * Math.PI) * sR * 0.35;
-      const X = lerp(sx + x1 * p, tx[i], m) + arco * (ret[i] - 0.5), Y = lerp(sy + y1 * p, ty[i], m) - arco * 0.6;
-      if (m > 0.02) { torre.push(X, Y, i, m); continue; }
-      const a = 0.25 + 0.75 * (1 - prof), menta = i % 17 === 0;
-      capas[(menta ? 4 : 0) + Math.min(3, Math.floor(((a - 0.25) / 0.75) * 4))].push(X, Y, (0.9 + 1.1 * (1 - prof)) * p);
+      const p = lejos / (lejos + z2), prof = clamp((z2 / sR + 1) / 2);
+      // salen en oleada: primero los de la derecha de la bola, después el resto
+      const ola = (1 - clamp((x1 / sR + 1) / 2)) * 390 + dly[i] * 0.33;
+      const m = inOut(tramo(τ - AGUANTE - ola, 0, 650));
+      const arco = Math.sin(m * Math.PI) * sR * 0.5;
+      const X = lerp(sx + x1 * p, tx[i], m) + arco * (0.55 + ret[i] * 0.45), Y = lerp(sy + y1 * p, ty[i], m) - arco * (ret[i] - 0.5) * 0.5;
+      const r0 = (0.9 + 1.1 * (1 - prof)) * p * grano, v = m * m;
+      if (m >= 0.6) { torre.push(X, Y, i, m, r0); continue; }
+      const a = lerp(0.25 + 0.75 * (1 - prof), 1, m / 0.6), menta = i % 17 === 0 && m < 0.3;
+      capas[(menta ? 4 : 0) + Math.min(3, Math.floor(((a - 0.25) / 0.75) * 4))].push(X, Y, lerp(r0, RADIO * k, v));
     }
     capas.forEach((L, j) => {
       if (!L.length) return;
@@ -734,13 +728,31 @@ async function arrancar(el: HTMLElement) {
     // la torre: círculo blanco y encima la sombra de cada punto, igual que en la portada
     for (const sombra of [false, true]) {
       g.fillStyle = sombra ? SOMBRA : WHITE; g.beginPath();
-      for (let n = 0; n < torre.length; n += 4) {
+      for (let n = 0; n < torre.length; n += 5) {
         const i = torre[n + 2], m = torre[n + 3], v = m * m;
-        const r = sombra ? puntos[i * 3 + 2] * k * v : lerp(1.6, RADIO * k, v);
+        const r = sombra ? puntos[i * 3 + 2] * k * v : lerp(torre[n + 4], RADIO * k, v);
         if (r <= 0.05) continue;
         g.moveTo(torre[n] + r, torre[n + 1]); g.arc(torre[n], torre[n + 1], r, 0, TAU);
       }
       g.fill();
+    }
+
+    // texto de cierre, en el centro de la bola; se va justo antes de que la bola se deshaga
+    const ve = tramo(τ, 200, 300) * (1 - tramo(τ - AGUANTE + 180, 0, 400));
+    if (salida > 0 && ve > 0) {
+      const c = textos.cierre, fs = ajustar(c.reduce((a, b) => (a.length > b.length ? a : b)), Math.min(sR * 0.2, 80), sR * 1.55);
+      // velo suave para que el texto se lea por encima de los puntos
+      g.save(); g.translate(sx, sy); g.scale(1, 0.52);
+      const velo = g.createRadialGradient(0, 0, 0, 0, 0, sR * 1.05);
+      velo.addColorStop(0, 'rgba(34,56,214,.96)'); velo.addColorStop(0.55, 'rgba(34,56,214,.88)'); velo.addColorStop(1, 'rgba(34,56,214,0)');
+      g.globalAlpha = ve * salida; g.fillStyle = velo; disco(g, 0, 0, sR * 1.05); g.fill(); g.restore();
+      const y0 = sy - (c.length - 1) * fs * 0.52 + fs * 0.36;
+      g.font = `400 12px ${MONO}`;
+      const ruta = '~/alejandro/portfolio';
+      teclea(ruta, sx - g.measureText(ruta.toUpperCase()).width / 2, y0 - fs - 14, 12, τ - 250, 350, '#d5fff5', ve * salida);
+      g.globalAlpha = salida;
+      c.forEach((l, i) => rotulo(l, sx - letras(l, fs).w / 2, y0 + i * fs * 1.08, fs, τ - 260 - i * 60, τ - AGUANTE + 180 - i * 40, WHITE, 600, 10));
+      g.globalAlpha = 1;
     }
   }
 

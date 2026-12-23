@@ -1,0 +1,309 @@
+{
+  "cargo": {
+    "es": "Ingeniero de Software · C# y .NET",
+    "en": "Software Engineer · C# and .NET"
+  },
+  "filtros": ["C#", ".NET", "Python", "Django", "SQL", "APIs REST", "Agentes IA", "Docker", "C++", "Redes", "Git", "Power BI"],
+  "traducciones": {
+    "APIs REST": "REST APIs",
+    "Agentes IA": "AI agents",
+    "Redes": "Networking"
+  },
+  "secciones": [
+    {
+      "id": "perfil",
+      "titulo": {
+        "es": "Perfil",
+        "en": "Profile"
+      },
+      "items": [
+        {
+          "titulo": {
+            "es": "Ingeniero en Telemática especializado en software",
+            "en": "Telematics engineer specialized in software"
+          },
+          "sub": null,
+          "fecha": null,
+          "tecnologias": [],
+          "puntos": {
+            "es": [
+              "Desarrollo backend en C# y .NET: diseño y mantengo servicios y APIs REST.",
+              "Uso agentes de IA en el día a día del desarrollo.",
+              "Me interesan la arquitectura de software y la integración de IA en productos y procesos."
+            ],
+            "en": [
+              "Backend development in C# and .NET: I design and maintain services and REST APIs.",
+              "I use AI agents in day-to-day development.",
+              "I am interested in software architecture and in bringing AI into products and processes."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "puesto",
+      "titulo": {
+        "es": "Experiencia",
+        "en": "Experience"
+      },
+      "items": [
+        {
+          "titulo": {
+            "es": "Ingeniero de Software",
+            "en": "Software Engineer"
+          },
+          "sub": {
+            "es": "FCC Industrial · División de Sistemas",
+            "en": "FCC Industrial · Systems Division"
+          },
+          "fecha": {
+            "es": "sept. 2026 – actualidad",
+            "en": "Sep 2026 – present"
+          },
+          "tecnologias": ["C#", ".NET", "APIs REST", "SQL", "Agentes IA", "Git"],
+          "puntos": {
+            "es": [
+              "Aplicaciones web y de escritorio para el sector Defensa.",
+              "Diseño, implementación y mantenimiento de servicios y APIs REST.",
+              "Modelado y operaciones sobre bases de datos SQL.",
+              "Agentes de IA (GitHub Copilot), skills y hooks en el flujo del equipo.",
+              "Revisión de código, pull requests e issues."
+            ],
+            "en": [
+              "Web and desktop applications for the Defense sector.",
+              "Design, implementation and maintenance of services and REST APIs.",
+              "Data modeling and operations on SQL databases.",
+              "AI agents (GitHub Copilot), skills and hooks in the team's workflow.",
+              "Code reviews, pull requests and issues."
+            ]
+          }
+        },
+        {
+          "titulo": {
+            "es": "Prácticas de Ingeniería",
+            "en": "Engineering Internship"
+          },
+          "sub": {
+            "es": "Robert Bosch España",
+            "en": "Robert Bosch España"
+          },
+          "fecha": {
+            "es": "may. – ago. 2026",
+            "en": "May – Aug 2026"
+          },
+          "tecnologias": ["SQL", "Power BI"],
+          "puntos": {
+            "es": [
+              "Análisis de grandes volúmenes de datos de producción.",
+              "Diseño y limpieza de bases de datos de producción.",
+              "Dashboards en Excel y Power BI para seguir KPIs."
+            ],
+            "en": [
+              "Analysis of large volumes of production data.",
+              "Design and cleaning of production databases.",
+              "Excel and Power BI dashboards to track KPIs."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proyecto",
+      "titulo": {
+        "es": "Proyectos",
+        "en": "Projects"
+      },
+      "items": [
+        {
+          "titulo": {
+            "es": "WebBuilder (TFG)",
+            "en": "WebBuilder (Thesis)"
+          },
+          "sub": {
+            "es": "9,9 · Propuesto para Matrícula de Honor",
+            "en": "9.9/10 · Proposed for highest honors"
+          },
+          "fecha": {
+            "es": "2026",
+            "en": "2026"
+          },
+          "tecnologias": ["Python", "Django", "Docker", "SQL", "Agentes IA", "APIs REST"],
+          "puntos": {
+            "es": [
+              "Convierte una API pública en un proyecto Django desplegable.",
+              "Un LLM analiza los datos, propone el esquema y genera el código."
+            ],
+            "en": [
+              "Turns a public API into a deployable Django project.",
+              "An LLM analyzes the data, proposes the schema and generates the code."
+            ]
+          },
+          "proyecto": "webbuilder"
+        },
+        {
+          "titulo": {
+            "es": "GameRank",
+            "en": "GameRank"
+          },
+          "sub": {
+            "es": "Matrícula de Honor (9,9)",
+            "en": "Highest honors (9.9/10)"
+          },
+          "fecha": {
+            "es": "2025",
+            "en": "2025"
+          },
+          "tecnologias": ["Python", "Django", "APIs REST"],
+          "puntos": {
+            "es": [
+              "Catálogo y ranking de videojuegos con datos de fuentes públicas.",
+              "Comentarios con HTMX."
+            ],
+            "en": [
+              "Video game catalog and ranking built from public sources.",
+              "Comments with HTMX."
+            ]
+          },
+          "proyecto": "gamerank"
+        },
+        {
+          "titulo": {
+            "es": "Invernadero",
+            "en": "Greenhouse"
+          },
+          "sub": {
+            "es": "Simulador en C++",
+            "en": "C++ simulator"
+          },
+          "fecha": {
+            "es": "2023",
+            "en": "2023"
+          },
+          "tecnologias": ["C++"],
+          "puntos": {
+            "es": [
+              "Sensores, usuarios, interfaz por terminal y persistencia."
+            ],
+            "en": [
+              "Sensors, users, terminal interface and persistence."
+            ]
+          },
+          "proyecto": "invernadero"
+        },
+        {
+          "titulo": {
+            "es": "Tactical Battle",
+            "en": "Tactical Battle"
+          },
+          "sub": {
+            "es": "Cliente-servidor en Python",
+            "en": "Client-server in Python"
+          },
+          "fecha": {
+            "es": "2025",
+            "en": "2025"
+          },
+          "tecnologias": ["Python", "Redes"],
+          "puntos": {
+            "es": [
+              "Combate táctico por turnos sobre sockets TCP."
+            ],
+            "en": [
+              "Turn-based tactical combat over TCP sockets."
+            ]
+          },
+          "proyecto": "tactical-battle"
+        }
+      ]
+    },
+    {
+      "id": "carrera",
+      "titulo": {
+        "es": "Formación",
+        "en": "Education"
+      },
+      "items": [
+        {
+          "titulo": {
+            "es": "Ingeniería de Telecomunicaciones, mención Telemática",
+            "en": "Telecommunications Engineering, Telematics"
+          },
+          "sub": {
+            "es": "Universidad Rey Juan Carlos",
+            "en": "Universidad Rey Juan Carlos"
+          },
+          "fecha": {
+            "es": "2021 – 2026",
+            "en": "2021 – 2026"
+          },
+          "tecnologias": ["C", "C++", "Go", "Python", "SQL", "Redes", "Git"],
+          "puntos": {
+            "es": [
+              "Sistemas operativos, sistemas distribuidos y redes.",
+              "Ponente en la I Jornada sobre Software Libre e IA Abierta."
+            ],
+            "en": [
+              "Operating systems, distributed systems and networking.",
+              "Speaker at the 1st Conference on Free Software and Open AI."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "habilidades": [
+    {
+      "titulo": {
+        "es": "Backend",
+        "en": "Backend"
+      },
+      "items": ["C#", ".NET", "Python", "Django", "APIs REST", "C", "C++", "Go", "Shell"]
+    },
+    {
+      "titulo": {
+        "es": "Frontend",
+        "en": "Frontend"
+      },
+      "items": ["TypeScript", "JavaScript", "HTML/CSS", "HTMX", "Tailwind"]
+    },
+    {
+      "titulo": {
+        "es": "Bases de datos",
+        "en": "Databases"
+      },
+      "filtro": "SQL",
+      "items": ["SQL Server", "PostgreSQL", "MySQL"]
+    },
+    {
+      "titulo": {
+        "es": "Redes",
+        "en": "Networking"
+      },
+      "filtro": "Redes",
+      "items": ["TCP/IP", "OSPF", "HTTP", "SSH", "Wireshark"]
+    },
+    {
+      "titulo": {
+        "es": "Herramientas",
+        "en": "Tools"
+      },
+      "items": ["Git", "GitHub", "GitLab", "Docker", "Linux", "Visual Studio", "VS Code", "Power BI", "SAP"]
+    }
+  ],
+  "idiomas": {
+    "titulo": {
+      "es": "Idiomas",
+      "en": "Languages"
+    },
+    "items": {
+      "es": [
+        "Español nativo",
+        "Inglés B1, preparando B2"
+      ],
+      "en": [
+        "Spanish, native",
+        "English B1, working towards B2"
+      ]
+    }
+  }
+}
