@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Visor from '../../../components/Visor.astro';
 import Diagrama from '../../../components/Diagrama.astro';
+import FichaDatos from '../../../components/FichaDatos.astro';
 import PipelineWebBuilder from '../../../components/firmas/PipelineWebBuilder.astro';
 import RankingGameRank from '../../../components/firmas/RankingGameRank.astro';
 import PanelInvernadero from '../../../components/firmas/PanelInvernadero.astro';
@@ -39,7 +40,9 @@ const laterales: Record<string, any> = { 'gamerank': CabeceraGameRank };
 const Lateral = laterales[p.id];
 // WebBuilder coloca el diagrama junto al vídeo, dentro de su propia pieza
 const diagramaEnFirma = ['webbuilder', 'gamerank', 'invernadero', 'tactical-battle'];
-// La página entera (barra, pie y telón incluidos) toma los colores del proyecto: su paleta oscura o su versión clara
+// WebBuilder lleva la ficha de datos junto a su captura; a la derecha del título van los enlaces
+const fichaEnFirma = p.id === 'webbuilder';
+// Fondo y textos de toda la web; del proyecto, solo su color de acento
 const paleta = paletaProyecto(p.tema, p.temaClaro);
 const enlaces = Object.entries(p.enlaces);
 ---
@@ -47,33 +50,18 @@ const enlaces = Object.entries(p.enlaces);
   <style is:inline set:html={paleta}></style>
   <div class="phead" data-proyecto={p.id}>
     <a class="back" href={ruta(idioma, '/proyectos/')}>← {ficha.volver}</a>
-    <div class:list={['grid', { lat: !!Lateral }]}>
-      <div class="obs">
+    <div class:list={['grid', { lat: !!Lateral, enl: fichaEnFirma }]}>
+      <div class="obs texto">
         <h1 class="page-title">{p.titulo}</h1>
         <p class="sum">{p.resumen[idioma].split(' - ')[0]}</p>
         <div class="row">
-          {enlaces.map(([clave, url], i) => <a class:list={['pill', { main: i === 0 }]} href={url} target="_blank" rel="noopener">{etiquetas[clave] ?? clave} ↗</a>)}
-          {!Firma && p.youtube.map((v) => <a class="pill" href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener">{v.titulo[idioma]} ↗</a>)}
+          {enlaces.map(([clave, url], i) => <a class:list={['enlace', { main: i === 0 }]} href={url} target="_blank" rel="noopener">{etiquetas[clave] ?? clave}<span aria-hidden="true">↗</span></a>)}
+          {!Firma && p.youtube.map((v) => <a class="enlace" href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener">{v.titulo[idioma]} ↗</a>)}
         </div>
-        {Lateral && (
-          <div class="ficha-baja">
-            <dl>
-              <div><dt>{ficha.periodo}</dt><dd>{p.periodo}</dd></div>
-              {p.nota && <div><dt>{ficha.nota}</dt><dd>{p.nota[idioma]}</dd></div>}
-            </dl>
-            <div class="tags">{p.tecnologias.map((x, n) => <span class="tag" style={`--n:${n}`}>{x}</span>)}</div>
-          </div>
-        )}
+        {Lateral && <div class="baja"><FichaDatos idioma={idioma} proyecto={p} /></div>}
       </div>
-      {Lateral
-        ? <Lateral idioma={idioma} proyecto={p} />
-        : <div>
-            <dl>
-              <div><dt>{ficha.periodo}</dt><dd>{p.periodo}</dd></div>
-              {p.nota && <div><dt>{ficha.nota}</dt><dd>{p.nota[idioma]}</dd></div>}
-            </dl>
-            <div class="tags">{p.tecnologias.map((x, n) => <span class="tag" style={`--n:${n}`}>{x}</span>)}</div>
-          </div>}
+      {Lateral && <Lateral idioma={idioma} proyecto={p} />}
+      {!Lateral && !fichaEnFirma && <FichaDatos idioma={idioma} proyecto={p} />}
     </div>
   </div>
 
@@ -95,26 +83,32 @@ const enlaces = Object.entries(p.enlaces);
   <div class="fin"></div>
 </Base>
 <style>
-.phead{padding:120px var(--pad) 0}
-.back{display:inline-block;color:var(--muted);font-weight:600;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.page-title{font-size:clamp(40px,6vw,88px)}
-.sum{font-size:clamp(18px,1.6vw,22px);color:var(--muted);max-width:640px;margin-top:22px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.row .pill{height:44px;padding:0 18px;font-size:15px}
-.row .pill.main{background:var(--mark);border-color:var(--mark);color:var(--bg)}
-dl{border-top:1px solid var(--line)}
-dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
-dt{color:var(--muted)}dd{text-align:right;font-weight:600}
-.tags{margin-top:20px}
-/* cabecera con imagen a la derecha: mitad y mitad, y la ficha compacta bajo los enlaces */
-.grid.lat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
-.ficha-baja{margin-top:34px;max-width:520px}
+.phead{padding:clamp(92px,11.5svh,112px) var(--pad) 0}
+.back{display:inline-block;color:var(--muted);font-weight:500;font-size:15px;margin-bottom:clamp(18px,2.8svh,30px);transition:color .25s}
+.back:hover{color:var(--text)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,29vw,560px);gap:clamp(28px,5vw,90px);align-items:end}
+.page-title{font-size:clamp(46px,5.5vw,104px)}
+.sum{font-size:clamp(18px,1.35vw,22px);line-height:1.4;color:var(--muted);max-width:640px;margin-top:20px}
+/* enlaces: el principal en blanco (oscuro en modo claro) y el resto como texto subrayado */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:28px}
+.enlace{font-weight:600;font-size:16px;text-decoration:underline 1px color-mix(in srgb,var(--text) 32%,transparent);text-underline-offset:6px;transition:text-decoration-color .25s,transform .45s var(--ease)}
+.enlace span{display:inline-block;margin-left:6px;text-decoration:none}
+.enlace:not(.main) span{font-size:.85em;color:var(--muted)}
+.enlace:hover{text-decoration-color:var(--text)}
+.enlace.main{height:46px;display:inline-flex;align-items:center;padding:0 22px;border-radius:99px;background:var(--text);color:var(--bg);text-decoration:none}
+.enlace.main:hover{transform:translateY(-2px)}
+/* WebBuilder: los enlaces, a la derecha del título */
+.grid.enl{display:block}
+@media(min-width:901px){
+ .enl .texto{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end}
+ .enl .page-title{grid-column:1/-1}.enl .sum{max-width:760px}.enl .row{margin-top:20px}
+}
+/* cabecera con imagen a la derecha (GameRank): la ficha baja hasta alinearse con el pie de la imagen */
+.grid.lat{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch}
+.lat .texto{display:flex;flex-direction:column}
+.baja{margin-top:auto;padding-top:34px}
 /* títulos de sección de la ficha más contenidos que los de la portada (aplica a todas las firmas) */
 .phead~:global(section.block h2){font-size:clamp(30px,3.6vw,52px)}
-/* las etiquetas entran una tras otra */
-.tags .tag{animation:etiqueta .7s calc(.35s + var(--n,0)*70ms) var(--ease) both}
-@keyframes etiqueta{from{opacity:0;transform:translateY(10px)}}
 .hero-shot{margin:44px 0 0 var(--pad);width:min(980px,calc(100% - 2*var(--pad)));border-radius:24px;background:var(--panel);padding:clamp(14px,3vw,44px) clamp(14px,4vw,64px) 0;overflow:hidden}
 .hero-shot img{width:100%;max-height:46svh;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;animation:rise 1.2s .2s var(--ease) both;transition:scale .9s var(--ease);transform-origin:top center}
 .hero-shot:hover img{scale:1.03}
@@ -130,5 +124,5 @@ dt{color:var(--muted)}dd{text-align:right;font-weight:600}
 .arq-centro :global(.en-linea){display:flex;flex-direction:column;align-items:center;text-align:center;width:min(560px,100%)}
 .arq-centro :global(.en-linea .diagram){width:100%}
 .fin{height:clamp(80px,9vw,130px)}
-@media(max-width:900px){.phead{padding-top:100px}.grid,.grid.lat{grid-template-columns:1fr}}
+@media(max-width:900px){.phead{padding-top:100px}.grid,.grid.lat{grid-template-columns:minmax(0,1fr)}}
 </style>

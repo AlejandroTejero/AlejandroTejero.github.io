@@ -166,7 +166,7 @@ const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unid
 .srv{border-radius:18px;border:1px dashed var(--mark);padding:16px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
 .srv b{display:block;font:600 18px "JetBrains Mono",monospace}
 .srv small{font:12.5px "JetBrains Mono",monospace;color:var(--muted)}
-.wire{position:relative;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
+.wire{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
 .wire i{position:absolute;top:0;width:24%;height:100%;background:var(--mark);border-radius:3px;animation:pkt 1.4s linear infinite}
 .wire.back i{animation-direction:reverse}
 @keyframes pkt{from{left:-25%}to{left:100%}}
@@ -174,11 +174,11 @@ const datos = JSON.stringify({ turnos, equipos, pasos: T.pasos, unidades: T.unid
 .msg :global(p){animation:pop .4s var(--ease) both}
 @keyframes pop{from{opacity:0;transform:translateY(4px)}}
 .turnbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:18px}
-.turnbar button{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
+.turnbar button{height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
 .turnbar button:disabled{opacity:.4;cursor:default}
-.turnbar button.main{background:var(--mark);color:var(--bg);border-color:var(--mark)}
+.turnbar button.main{background:var(--text);color:var(--bg);border-color:var(--text)}
 .pips{display:flex;gap:6px;margin:0 8px}
-.pips i{width:28px;height:6px;border-radius:3px;background:var(--bg2);transition:background .3s}
+.pips i{width:28px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 13%,transparent);transition:background .3s}
 .pips i.on{background:var(--mark)}
 .stepname{width:100%;text-align:center;font:600 15px "JetBrains Mono",monospace;margin-top:12px}
 .note{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}

@@ -15,15 +15,16 @@ export const variables = (t: Tema) => [
 ].join(';');
 
 /**
- * CSS de la página de un proyecto: su paleta oscura y su versión clara, según el botón de tema.
- * Las terminales (--term*) se quedan oscuras en los dos modos, con los colores de la paleta oscura.
+ * CSS de la página de un proyecto: el fondo y los textos son los de toda la web, en oscuro y en claro.
+ * Del proyecto solo se usa su color de acento (--mark), para detalles: la nota, las gráficas, los pasos…
+ * Las terminales (--term*) son oscuras en los dos modos.
  */
 export const paletaProyecto = (oscuro: Tema, claro: Tema) => {
+  const acento = (color: string) => `--mark:${color};--ac:${color}`;
   const term = [
-    `--term:color-mix(in srgb,${oscuro.fondo} 70%,#000)`, `--term-text:${oscuro.texto}`,
-    `--term-muted:${oscuro.suave}`, `--term-mark:${oscuro.acento}`,
-    `--term-bg:${oscuro.fondo}`, `--term-panel:${oscuro.panel}`, `--term-line:${oscuro.linea}`,
+    '--term:#060c22', '--term-text:#e6ebfb', '--term-muted:#97a3d1', `--term-mark:${oscuro.acento}`,
+    '--term-bg:#0a1434', '--term-panel:#0e1a42', '--term-line:rgba(150,170,240,.16)',
   ].join(';');
-  return `:root,:root[data-theme=dark]{${variables(oscuro)};${term};color-scheme:dark}`
-    + `:root[data-theme=light]{${variables(claro)};${term};color-scheme:light}`;
+  return `:root,:root[data-theme=dark]{${acento(oscuro.acento)};${term};color-scheme:dark}`
+    + `:root[data-theme=light]{${acento(claro.acento)};${term};color-scheme:light}`;
 };

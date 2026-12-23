@@ -60,7 +60,7 @@ const coma = (n: number) => (idioma === 'es' ? String(n).replace('.', ',') : Str
   <div class="cols">
     <div>
       <h3>{T.depsT}</h3><p class="sub">{T.depsP}</p>
-      <div class="deps">{grupos.map(([n, c, l]) => <div class="dg"><span>{n} · {l.length}</span><div>{l.map((x) => <i class={c}>{x}</i>)}</div></div>)}</div>
+      <div class="deps">{grupos.map(([n, c, l]) => <div class={`dg ${c}`}><span>{n} · {l.length}</span><p>{l.join(', ')}</p></div>)}</div>
       <div class="scroll">
         <table>
           <thead><tr>{T.cols.map((c) => <th>{c}</th>)}</tr></thead>
@@ -113,12 +113,12 @@ const coma = (n: number) => (idioma === 'es' ? String(n).replace('.', ',') : Str
 h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.025em;line-height:1.2}
 h3.small{font-size:18px;margin-top:30px}
 .sub{color:var(--muted);font-size:15px;margin:6px 0 18px}
-.deps{display:grid;gap:8px}
-.dg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
-.dg>span{font-weight:600;font-size:14px}
-.dg div{display:flex;flex-wrap:wrap;gap:5px}
-.dg i{font-style:normal;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;color:#fff}
-.dg i.maj{background:#e5484d}.dg i.min{background:#d98a0b}.dg i.ok{background:#30a46c}
+.deps{display:grid;gap:10px}
+.dg{display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;align-items:baseline}
+.dg>span{font-weight:600;font-size:15px}
+.dg>span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--p)}
+.dg p{font-size:15px}
+.maj{--p:#e5484d}.min{--p:#e09a1a}.ok{--p:#30a46c}
 .scroll{overflow-x:auto;margin-top:22px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--text);padding:8px 6px}

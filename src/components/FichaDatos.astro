@@ -1,0 +1,24 @@
+---
+import type proyectos from '../data/proyectos.json';
+import { t, type Idioma } from '../lib/idioma';
+interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
+const { idioma, proyecto: p } = Astro.props;
+const { ficha } = t(idioma);
+// "9,9 - Matrícula de Honor": la nota va en el color del proyecto y el resto en texto normal
+const [nota, ...resto] = p.nota ? p.nota[idioma].split(' - ') : [];
+const hechoCon = 'hechoCon' in p ? (p.hechoCon as Record<Idioma, string>)[idioma] : p.tecnologias.join(', ');
+type Dato = { nombre: Record<Idioma, string>; valor: Record<Idioma, string> };
+const datos = 'datos' in p ? (p.datos as Dato[]) : [];
+---
+<dl class="datos">
+  <div><dt>{ficha.periodo}</dt><dd>{p.periodo}</dd></div>
+  {nota && <div><dt>{ficha.nota}</dt><dd><em>{nota}</em>{resto.length > 0 && ` · ${resto.join(' - ')}`}</dd></div>}
+  {datos.map((d) => <div><dt>{d.nombre[idioma]}</dt><dd>{d.valor[idioma]}</dd></div>)}
+  <div><dt>{ficha.hechoCon}</dt><dd>{hechoCon}</dd></div>
+</dl>
+<style>
+.datos{border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.datos div{display:grid;grid-template-columns:clamp(92px,7vw,130px) minmax(0,1fr);gap:16px;padding:clamp(12px,1.7svh,16px) 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}dd{font-weight:500}
+em{font-style:normal;font-weight:600;color:var(--mark)}
+</style>

@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import proyectos from '../data/proyectos.json';
 import { imagen } from '../lib/imagenes';
 import { ruta, t, type Idioma } from '../lib/idioma';
-import { variables } from '../lib/tema';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const textos = t(idioma).proyectos;
@@ -15,7 +14,7 @@ const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
   <div class="head obs"><h2>{textos.titulo}</h2></div>
   <div class="cols">
     {destacados.map((p, i) => (
-      <article class:list={['col', { on: i === 0 }]} style={variables(p.tema)} tabindex="0" aria-label={p.titulo}>
+      <article class:list={['col', { on: i === 0 }]} style={`--osc:${p.tema.acento};--cla:${p.temaClaro.acento}`} tabindex="0" aria-label={p.titulo}>
         <div class="pic"><Image src={imagen(p.tarjeta)} alt="" widths={[640, 1200, 1800]} sizes="(max-width:900px) 92vw, 950px" /></div>
         <span class="num">{String(i + 1).padStart(2, '0')}</span>
         <span class="name">{p.titulo}</span>
@@ -39,13 +38,19 @@ const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
   import '../scripts/posters';
 </script>
 <style>
+/* Tarjetas con los colores de la web; el de cada proyecto solo aparece en la nota */
+.col{--mark:var(--osc)}
+:global([data-theme=light]) .col{--mark:var(--cla)}
 #destacados>*{max-width:1420px;margin-inline:auto}
 .cols{display:flex;gap:12px;height:clamp(460px,calc(100svh - 300px),700px)}
 .col{color:var(--text);position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);cursor:pointer;transition:flex-grow .8s var(--ease),border-color .4s}
-.col.on{flex-grow:5;border-color:var(--mark);cursor:default}
+.col.on{flex-grow:5;border-color:color-mix(in srgb,var(--text) 28%,transparent);cursor:default}
 .pic{position:absolute;inset:0;overflow:hidden;background:var(--bg2);transition:inset .8s var(--ease)}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--bg) 1.2px,transparent 1.7px) 0 0/6px 6px,linear-gradient(color-mix(in srgb,var(--bg2) 80%,transparent),color-mix(in srgb,var(--bg) 95%,transparent));transition:opacity .6s}
+/* en claro: la captura se ve más, y el velo se cierra arriba y abajo para leer el número y el nombre */
+:global([data-theme=light]) .pic::after{background:radial-gradient(circle,#fff 1.1px,transparent 1.6px) 0 0/6px 6px,linear-gradient(#fff 34px,color-mix(in srgb,#e3e8f7 62%,transparent) 96px,color-mix(in srgb,#e3e8f7 66%,transparent) 45%,#fff 88%)}
+:global([data-theme=light]) .col:not(.on) .num{color:var(--text)}
 .on .pic{inset:14px 14px 224px;border-radius:14px}
 .on .pic::after{opacity:0}
 .num{position:absolute;top:18px;left:0;right:0;text-align:center;font:13px "JetBrains Mono",monospace;color:var(--muted)}

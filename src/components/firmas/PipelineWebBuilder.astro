@@ -4,6 +4,7 @@ import type proyectos from '../../data/proyectos.json';
 import { imagen } from '../../lib/imagenes';
 import type { Idioma } from '../../lib/idioma';
 import Diagrama from '../Diagrama.astro';
+import FichaDatos from '../FichaDatos.astro';
 interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
 const { idioma, proyecto: p } = Astro.props;
 
@@ -21,11 +22,6 @@ const T = {
     propone: 'El LLM propone el modelo',
     ejemplo: 'Dataset de ejemplo',
     nuevo: 'nuevo proyecto',
-    kpis: [
-      ['', 'Nota del TFG', ''],
-      ['5 pasos', 'Del dato al despliegue', 'Análisis con LLM, esquema, código y despliegue'],
-      ['JSON · XML · CSV', 'Cualquier API pública', 'Los formatos que admite como entrada'],
-    ],
   },
   en: {
     titulo: 'From raw data to deployment, in five steps',
@@ -40,17 +36,10 @@ const T = {
     propone: 'The LLM proposes the model',
     ejemplo: 'Sample dataset',
     nuevo: 'new project',
-    kpis: [
-      ['', 'Thesis grade', ''],
-      ['5 steps', 'From raw data to deployment', 'LLM analysis, schema, code and deployment'],
-      ['JSON · XML · CSV', 'Any public API', 'The input formats it supports'],
-    ],
   },
 }[idioma];
 
 // La primera tarjeta sale de la nota del proyecto ("9,9 - Propuesto para…")
-const [notaNum, ...notaResto] = (p.nota?.[idioma] ?? '').split(' - ');
-const kpis = T.kpis.map((k, i) => (i === 0 ? [notaNum, k[1], notaResto.join(' - ')] : k));
 
 const urls = ['api.datos.ejemplo/bibliotecas.json', 'webbuilder · análisis', 'webbuilder · esquema', 'webbuilder · models.py', 'webbuilder · n8n + docker'];
 const campos = [['nombre', 'CharField'], ['direccion', 'CharField'], ['distrito', 'ForeignKey'], ['lat · lon', 'FloatField'], ['horario', 'TextField'], ['wifi', 'BooleanField']];
@@ -60,14 +49,8 @@ const poster = async (r: typeof flujo) => (await getImage({ src: imagen(r.imagen
 const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(flujo), poster(esquema), poster(local)]);
 ---
 <div class="wb-hero">
-  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>webbuilder · landing</span></div>
-    <Image src={imagen(p.imagen)} alt={p.titulo} widths={[720, 1200, 1600]} sizes="(max-width:900px) 92vw, 60vw" loading="eager" />
-  </div>
-  <div class="kpis">
-    {kpis.map(([valor, titulo, detalle], i) => (
-      <div class="kpi" style={`--n:${i}`}><b>{valor}</b><strong>{titulo}</strong>{detalle && <span>{detalle}</span>}</div>
-    ))}
-  </div>
+  <div class="captura"><Image src={imagen(p.imagen)} alt={p.titulo} widths={[720, 1200, 1600]} sizes="(max-width:900px) 92vw, 68vw" loading="eager" /></div>
+  <div class="datos"><FichaDatos idioma={idioma} proyecto={p} /></div>
 </div>
 
 <section class="block wb">
@@ -169,23 +152,17 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
 
 <style>
 /* Medidas de referencia para las demás fichas: portada ≤ 980px y 46svh, bloques ≤ 1040px, títulos de bloque ≤ 26px */
-/* Misma rejilla que la cabecera de la ficha: las tarjetas quedan bajo los datos de periodo y nota */
-.wb-hero{padding:clamp(32px,4vw,52px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:stretch}
-.wb-hero .browser{width:100%;animation:entra 1s .15s var(--ease) both}
-.kpis{display:flex;flex-direction:column;gap:12px}
-.kpi{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);animation:entra .9s calc(.35s + var(--n)*.12s) var(--ease) both;transition:border-color .4s,translate .6s var(--ease)}
-.kpi:hover{border-color:var(--mark);translate:-4px 0}
-.kpi b{font-size:clamp(26px,2.7vw,40px);letter-spacing:-.05em;line-height:1.05;font-weight:600;color:var(--mark)}
-.kpi strong{font-size:16px;font-weight:600;letter-spacing:-.01em}
-.kpi span{font-size:14px;color:var(--muted);line-height:1.35}
-.wb-hero .browser:hover img{scale:1.03}
+/* La captura y, a su derecha, la ficha de datos */
+.wb-hero{padding:clamp(24px,4.4svh,44px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,23.5vw,450px);gap:clamp(28px,3.4vw,64px);align-items:start}
+.captura{border-radius:14px;overflow:hidden;border:1px solid var(--line);animation:entra 1s .15s var(--ease) both}
+.captura img{width:100%;height:clamp(340px,calc(100svh - 390px),760px);object-fit:cover;object-position:top;transition:scale .9s var(--ease);transform-origin:top center}
+.captura:hover img{scale:1.02}
+.datos{animation:entra .9s .3s var(--ease) both}
 @keyframes entra{from{opacity:0;transform:translateY(28px)}}
 .browser{border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
 .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
 .bar i{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent)}
 .bar span{margin-left:10px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-hero img{width:100%;height:auto;max-height:46svh;object-fit:cover;object-position:top;transition:scale .9s var(--ease);transform-origin:top center}
-.wb-hero .browser{overflow:hidden}
 /* la sección de los pasos va centrada */
 .wb>.head{text-align:center}
 .wb>.head p{margin-inline:auto}
@@ -228,5 +205,5 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
 :is(.pipe,.real).obs.in{opacity:1;translate:0 0}
 .real p{color:var(--muted)}
 .real video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000}
-@media(max-width:900px){.pipe,.real,.wb-hero{grid-template-columns:1fr}.kpi{flex:none}.wb>.head{text-align:left}.vwrap{flex:none;min-height:0;aspect-ratio:16/10}.real .vid{order:1}.real .vdesc{order:2;grid-column:auto}.real .arqcol{order:3}}
+@media(max-width:900px){.pipe,.real,.wb-hero{grid-template-columns:1fr}.captura img{height:auto;aspect-ratio:16/10}.wb>.head{text-align:left}.vwrap{flex:none;min-height:0;aspect-ratio:16/10}.real .vid{order:1}.real .vdesc{order:2;grid-column:auto}.real .arqcol{order:3}}
 </style>

@@ -184,27 +184,30 @@ const imgGdb = imagen(gdb.imagen);
 </script>
 
 <style>
-.inv{padding:clamp(40px,5vw,70px) var(--pad) 0}
-.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
-.gauges,.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.acts{margin-top:14px}
-.gg{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px}
+.inv{padding:clamp(32px,6svh,64px) var(--pad) 0}
+/* misma rejilla que la cabecera; los sensores se separan con líneas, sin cajas */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,29vw,560px);gap:clamp(28px,3.4vw,64px)}
+.gauges,.acts{--h:clamp(14px,1.9vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.acts{border-bottom:1px solid var(--line)}
+.gg{padding:clamp(18px,2.8svh,26px) var(--h) clamp(16px,2.2svh,22px)}
+:is(.gg,.act)+:is(.gg,.act){border-left:1px solid var(--line)}
+:is(.gg,.act):first-child{padding-left:0;padding-right:calc(var(--h)*2)}
 .gg svg{width:100%;height:auto;display:block}
-.track,.arc{fill:none;stroke-width:10;stroke-linecap:round}
+.track,.arc{fill:none;stroke-width:3.5;stroke-linecap:round}
 .track{stroke:color-mix(in srgb,var(--text) 10%,transparent)}
 .arc{stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .8s var(--ease)}
 .v{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:-6px;font-variant-numeric:tabular-nums}
 .v small{font-size:.45em;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:3px}
 .n{display:block;font-weight:600;margin-top:6px;color:var(--muted);font-size:15px}
-.act{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);font-weight:600}
+.act{display:flex;align-items:center;gap:12px;padding:16px var(--h);font-weight:600}
 .act i{width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent);flex:none;transition:background .3s,box-shadow .3s}
 .act.on i{background:var(--mark);box-shadow:0 0 0 5px color-mix(in srgb,var(--mark) 22%,transparent),0 0 18px var(--mark)}
 .act small{display:block;font-weight:500;color:var(--muted);font-size:13px}
-.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.ctrl button{height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);font-weight:600;transition:background .2s}
-.ctrl button:hover{background:var(--soft)}
-.ctrl button.main{background:var(--text);color:var(--bg);border-color:var(--text)}
-.term{border-radius:20px;background:var(--term);--text:var(--term-text);--muted:var(--term-muted);--mark:var(--term-mark);--bg:var(--term-bg);--bg2:var(--term-panel);--line:var(--term-line);border:1px solid var(--line);color:#d9e8c9;padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",monospace;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
+.ctrl{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-top:20px}
+.ctrl button{height:44px;font-weight:600;text-decoration:underline 1px color-mix(in srgb,var(--text) 32%,transparent);text-underline-offset:6px;transition:text-decoration-color .25s}
+.ctrl button:hover{text-decoration-color:var(--text)}
+.ctrl button.main{padding:0 20px;border-radius:99px;background:var(--text);color:var(--bg);text-decoration:none}
+.term{border-radius:14px;background:var(--term);--text:var(--term-text);--muted:var(--term-muted);--mark:var(--term-mark);--bg:var(--term-bg);--bg2:var(--term-panel);--line:var(--term-line);border:1px solid var(--line);color:var(--text);padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",monospace;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
 .term header{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-bottom:10px;font-size:12.5px}
 .log{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .log :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -228,6 +231,7 @@ const imgGdb = imagen(gdb.imagen);
 .gdb .abrir img{height:auto}
 figcaption{padding:12px 16px;font-weight:600;font-size:15px}
 figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.uml figcaption small{color:#a9c0d8}
 /* arquitectura: centrada bajo las dos capturas */
 .arq{display:flex;justify-content:center}
 .arq :global(.en-linea){display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -253,5 +257,5 @@ figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px
 .hood figure.obs,.fila2 figure.obs{transition:opacity .7s var(--ease),transform .7s var(--ease)}
 :where(.js) .hood figure.obs.in,:where(.js) .fila2 figure.obs.in{opacity:1;transform:none}
 @media(max-width:900px){.lab,.fila2{grid-template-columns:1fr}}
-@media(max-width:560px){.acts{grid-template-columns:1fr}.gauges{gap:8px}.gg{padding:10px 10px 12px;border-radius:16px}.v{font-size:22px}.n{font-size:13px}.term{min-height:260px}}
+@media(max-width:560px){.acts{grid-template-columns:1fr}.act,.act:first-child{padding:14px 0}.act+.act{border-left:0;border-top:1px solid var(--line)}.gauges{--h:10px}.v{font-size:22px}.n{font-size:13px}.term{min-height:260px}}
 </style>

@@ -37,6 +37,10 @@
       "LLMs",
       "OAuth"
     ],
+    "datos": [
+      { "nombre": { "es": "Entrada", "en": "Input" }, "valor": { "es": "Cualquier API pública en JSON, XML o CSV", "en": "Any public API in JSON, XML or CSV" } },
+      { "nombre": { "es": "Salida", "en": "Output" }, "valor": { "es": "Un proyecto Django, generado y desplegado en 5 pasos", "en": "A Django project, generated and deployed in 5 steps" } }
+    ],
     "periodo": "2025 - 2026",
     "nota": {
       "es": "9,9 - Propuesto para Matrícula de Honor",
@@ -126,6 +130,7 @@
       "REST API",
       "XML/JSON"
     ],
+    "hechoCon": { "es": "Django, HTMX, APIs REST, XML/JSON", "en": "Django, HTMX, REST APIs, XML/JSON" },
     "periodo": "2025",
     "nota": {
       "es": "9,9 - Matrícula de Honor",
@@ -190,6 +195,7 @@
       "POO",
       "Doxygen"
     ],
+    "hechoCon": { "es": "C++ orientado a objetos, documentado con Doxygen", "en": "Object-oriented C++, documented with Doxygen" },
     "periodo": "2023",
     "nota": { "es": "9,5", "en": "9.5/10" },
     "enlaces": {
@@ -272,6 +278,11 @@
       "Python",
       "Sockets TCP",
       "Cliente-Servidor"
+    ],
+    "hechoCon": { "es": "Python", "en": "Python" },
+    "datos": [
+      { "nombre": { "es": "Estructura", "en": "Structure" }, "valor": { "es": "Cliente-servidor sobre sockets TCP", "en": "Client-server over TCP sockets" } },
+      { "nombre": { "es": "Servidor", "en": "Server" }, "valor": { "es": "Emparejamiento, partidas simultáneas y ranking", "en": "Matchmaking, simultaneous matches and ranking" } }
     ],
     "periodo": "2025",
     "nota": null,
@@ -359,6 +370,9 @@
       "PostgreSQL",
       "SQLAlchemy",
       "PyGithub"
+    ],
+    "datos": [
+      { "nombre": { "es": "Datos", "en": "Data" }, "valor": { "es": "Historial de GitHub y versiones de PyPI", "en": "GitHub history and PyPI versions" } }
     ],
     "periodo": "2026",
     "nota": null,
