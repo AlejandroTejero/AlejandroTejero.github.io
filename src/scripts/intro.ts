@@ -26,7 +26,7 @@ const DUR = T_FIN + CIERRE;
 const RADIO = 7.6, TOR_W = 652, TOR_H = 790, TOR_X = 124, TOR_Y = 54;
 
 /* ---------- paleta ---------- */
-const ORANGE = '#ff6d5a', LIME = '#c4ff3a', SQL = '#0f6ccc', INK = '#0b1020', NAVY = '#0a1434', WHITE = '#f4f6fb', ICE = '#a9c4ff', MINT = '#5eead4', VIOLET = '#8b7bff', AZUL = '#3352ff', SOMBRA = '#111c4e';
+const ORANGE = '#ff6d5a', LIME = '#c4ff3a', SQL = '#0f6ccc', INK = '#0b1020', GRAFITO = '#0e1013', WHITE = '#f4f6fb', ICE = '#a9c4ff', MINT = '#5eead4', VIOLET = '#8b7bff', AZUL = '#3352ff';
 const SANS = '"Inter Tight Variable","Inter Tight",system-ui,sans-serif';
 const MONO = '"JetBrains Mono",ui-monospace,monospace';
 
@@ -678,14 +678,14 @@ async function arrancar(el: HTMLElement) {
   /* ================= 4 · Final: nube de puntos 3D que se convierte en la torre ================= */
   const capas: number[][] = Array.from({ length: 8 }, () => []);
   function final(τ: number, salida: number) {
-    // fondo: azul y una trama de puntos que lo cambia al azul noche de la portada
+    // fondo: azul y una trama de puntos que lo cambia al grafito de la portada
     const ps = tramo(τ - SH, 760, 700);
     if (ps < 1) {
       fondoAzul(salida);
       rejilla(WHITE, 0.08 * salida, 1);
       if (ps > 0) {
         const s = movil ? 16 : 20;
-        g.fillStyle = NAVY; g.globalAlpha = salida; g.beginPath();
+        g.fillStyle = GRAFITO; g.globalAlpha = salida; g.beginPath();
         for (let r = 0, y = 0; y < H + s; r++, y += s * 0.866) {
           for (let x = r % 2 ? s / 2 : 0; x < W + s; x += s) {
             const d = (x / W) * 0.5 + (1 - y / H) * 0.5;
@@ -695,7 +695,7 @@ async function arrancar(el: HTMLElement) {
         }
         g.fill(); g.globalAlpha = 1;
       }
-    } else { g.globalAlpha = salida; g.fillStyle = NAVY; g.fillRect(0, 0, W, H); rejilla(ICE, 0.08 * salida, 1); g.globalAlpha = 1; }
+    } else { g.globalAlpha = salida; g.fillStyle = GRAFITO; g.fillRect(0, 0, W, H); rejilla(WHITE, 0.08 * salida, 1); g.globalAlpha = 1; }
 
     // partículas: estallan desde el centro, forman una esfera que gira y se colocan como la torre
     const ay = τ * 0.0007 + 0.6, ax = 0.38, ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
@@ -726,6 +726,7 @@ async function arrancar(el: HTMLElement) {
     });
     g.globalAlpha = 1;
     // la torre: círculo blanco y encima la sombra de cada punto, igual que en la portada
+    const SOMBRA = getComputedStyle(document.querySelector('#tower') ?? raiz).getPropertyValue('--trama').trim() || '#111c4e';
     for (const sombra of [false, true]) {
       g.fillStyle = sombra ? SOMBRA : WHITE; g.beginPath();
       for (let n = 0; n < torre.length; n += 5) {

@@ -20,6 +20,8 @@ async function enchufe(c: HTMLCanvasElement) {
   });
   pedir();
 
+  // Al cambiar de tema cambia el color de la sombra
+  new MutationObserver(pedir).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   addEventListener('resize', () => { g = ajustar(c); pedir(); });
   new IntersectionObserver(([e]) => { meta = e.intersectionRatio > 0.7 ? 1 : 0; pedir(); }, { threshold: [0, 0.7, 1] }).observe(c);
 }

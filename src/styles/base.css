@@ -10,7 +10,7 @@ h2{font-size:clamp(40px,6vw,90px)}
 
 .pill{height:38px;min-width:38px;padding:0 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .pill svg{width:17px;height:17px}
-.arrow{width:40px;height:40px;border-radius:50%;background:#fff;color:#0a1434;display:grid;place-items:center;flex:none;transition:transform .45s var(--ease)}
+.arrow{width:40px;height:40px;border-radius:50%;background:#fff;color:#0e1013;display:grid;place-items:center;flex:none;transition:transform .45s var(--ease)}
 a:hover>.arrow,button:hover>.arrow{transform:rotate(-45deg)}
 section.block{padding:clamp(80px,9.4vw,138px) var(--pad) 0;scroll-margin-top:0}
 .head{margin-bottom:clamp(32px,4.3vw,60px)}

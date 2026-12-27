@@ -219,7 +219,7 @@ const imgGdb = imagen(gdb.imagen);
 .abrir{position:relative;display:block;width:100%;cursor:zoom-in;overflow:hidden;padding:0}
 .abrir img{display:block;width:100%;transition:transform .8s var(--ease)}
 .abrir:hover img,.abrir:focus-visible img{transform:scale(1.02)}
-.zoom-hint{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#0a1434;color:#fff;font-size:12.5px;font-weight:600;opacity:0;translate:0 6px;transition:opacity .35s,translate .45s var(--ease)}
+.zoom-hint{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#0e1013;color:#fff;font-size:12.5px;font-weight:600;opacity:0;translate:0 6px;transition:opacity .35s,translate .45s var(--ease)}
 .zoom-hint svg{width:15px;height:15px}
 .abrir:hover .zoom-hint,.abrir:focus-visible .zoom-hint{opacity:1;translate:0 0}
 @media(hover:none){.zoom-hint{opacity:1;translate:0 0}}
@@ -249,7 +249,7 @@ figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px
 #zoomHood img{display:none;max-width:100%;max-height:calc(94vh - 40px);width:auto;height:auto;object-fit:contain;margin:auto}
 #zoomHood[data-cual="uml"] .z-uml{display:block;filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen}
 #zoomHood[data-cual="gdb"] .z-gdb{display:block}
-#zoomHood .cerrar{position:absolute;right:20px;top:20px;z-index:2;background:#0a1434;color:#fff;border-radius:99px;padding:9px 18px;font-weight:600}
+#zoomHood .cerrar{position:absolute;right:20px;top:20px;z-index:2;background:#0e1013;color:#fff;border-radius:99px;padding:9px 18px;font-weight:600}
 @keyframes ampliar{from{opacity:0;transform:scale(.12)}}
 @keyframes reducir{to{opacity:0;transform:scale(.12)}}
 @keyframes velo{from{opacity:0}}

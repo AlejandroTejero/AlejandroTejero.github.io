@@ -19,9 +19,10 @@ export interface Opciones {
 }
 
 export function pintar(g: CanvasRenderingContext2D, puntos: ArrayLike<number>, { escala: k, x: ox, y: oy, crecer, cerca }: Opciones) {
-  // Primera pasada: círculos blancos. Segunda: la sombra azul de cada uno.
+  // Primera pasada: círculos blancos. Segunda: la sombra de cada uno, en el color del tema (--trama)
+  const oscuro = getComputedStyle(g.canvas).getPropertyValue('--trama').trim() || '#111c4e';
   for (const sombra of [false, true]) {
-    g.fillStyle = sombra ? '#111c4e' : '#fff';
+    g.fillStyle = sombra ? oscuro : '#fff';
     g.beginPath();
     for (let i = 0; i < puntos.length; i += 3) {
       const e = crecer ? crecer(puntos[i], puntos[i + 1]) : 1;

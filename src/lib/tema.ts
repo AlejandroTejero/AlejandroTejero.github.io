@@ -22,8 +22,8 @@ export const variables = (t: Tema) => [
 export const paletaProyecto = (oscuro: Tema, claro: Tema) => {
   const acento = (color: string) => `--mark:${color};--ac:${color}`;
   const term = [
-    '--term:#060c22', '--term-text:#e6ebfb', '--term-muted:#97a3d1', `--term-mark:${oscuro.acento}`,
-    '--term-bg:#0a1434', '--term-panel:#0e1a42', '--term-line:rgba(150,170,240,.16)',
+    '--term:#090a0c', '--term-text:#eef0f4', '--term-muted:#9a9fab', `--term-mark:${oscuro.acento}`,
+    '--term-bg:#0e1013', '--term-panel:#171a1f', '--term-line:rgba(255,255,255,.12)',
   ].join(';');
   return `:root,:root[data-theme=dark]{${acento(oscuro.acento)};${term};color-scheme:dark}`
     + `:root[data-theme=light]{${acento(claro.acento)};${term};color-scheme:light}`;
