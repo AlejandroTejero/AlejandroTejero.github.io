@@ -26,7 +26,7 @@ const DUR = T_FIN + CIERRE;
 const RADIO = 7.6, TOR_W = 652, TOR_H = 790, TOR_X = 124, TOR_Y = 54;
 
 /* ---------- paleta ---------- */
-const ORANGE = '#ff6d5a', LIME = '#c4ff3a', SQL = '#0f6ccc', INK = '#0b1020', GRAFITO = '#0e1013', WHITE = '#f4f6fb', ICE = '#a9c4ff', MINT = '#5eead4', VIOLET = '#8b7bff', AZUL = '#3352ff';
+const ORANGE = '#ff6d5a', LIME = '#c4ff3a', SQL = '#0f6ccc', INK = '#0b1020', GRAFITO = '#0e1013', GRIS = '#e5e7ea', WHITE = '#f4f6fb', ICE = '#a9c4ff', MINT = '#5eead4', VIOLET = '#8b7bff', AZUL = '#3352ff';
 const SANS = '"Inter Tight Variable","Inter Tight",system-ui,sans-serif';
 const MONO = '"JetBrains Mono",ui-monospace,monospace';
 
@@ -676,16 +676,18 @@ async function arrancar(el: HTMLElement) {
   }
 
   /* ================= 4 · Final: nube de puntos 3D que se convierte en la torre ================= */
+  // el cierre acaba en el fondo de la portada, que depende del tema (--bg de variables.css)
+  const enClaro = raiz.dataset.theme === 'light', FONDO = enClaro ? GRIS : GRAFITO;
   const capas: number[][] = Array.from({ length: 8 }, () => []);
   function final(τ: number, salida: number) {
-    // fondo: azul y una trama de puntos que lo cambia al grafito de la portada
+    // fondo: azul y una trama de puntos que lo cambia al color de la portada
     const ps = tramo(τ - SH, 760, 700);
     if (ps < 1) {
       fondoAzul(salida);
       rejilla(WHITE, 0.08 * salida, 1);
       if (ps > 0) {
         const s = movil ? 16 : 20;
-        g.fillStyle = GRAFITO; g.globalAlpha = salida; g.beginPath();
+        g.fillStyle = FONDO; g.globalAlpha = salida; g.beginPath();
         for (let r = 0, y = 0; y < H + s; r++, y += s * 0.866) {
           for (let x = r % 2 ? s / 2 : 0; x < W + s; x += s) {
             const d = (x / W) * 0.5 + (1 - y / H) * 0.5;
@@ -695,7 +697,7 @@ async function arrancar(el: HTMLElement) {
         }
         g.fill(); g.globalAlpha = 1;
       }
-    } else { g.globalAlpha = salida; g.fillStyle = GRAFITO; g.fillRect(0, 0, W, H); rejilla(WHITE, 0.08 * salida, 1); g.globalAlpha = 1; }
+    } else { g.globalAlpha = salida; g.fillStyle = FONDO; g.fillRect(0, 0, W, H); rejilla(enClaro ? GRAFITO : WHITE, 0.08 * salida, 1); g.globalAlpha = 1; }
 
     // partículas: estallan desde el centro, forman una esfera que gira y se colocan como la torre
     const ay = τ * 0.0007 + 0.6, ax = 0.38, ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
@@ -718,20 +720,31 @@ async function arrancar(el: HTMLElement) {
       const a = lerp(0.25 + 0.75 * (1 - prof), 1, m / 0.6), menta = i % 17 === 0 && m < 0.3;
       capas[(menta ? 4 : 0) + Math.min(3, Math.floor(((a - 0.25) / 0.75) * 4))].push(X, Y, lerp(r0, RADIO * k, v));
     }
+    // sobre fondo claro los puntos se oscurecen a la vez que cambia el fondo
+    const punto = enClaro ? mezcla(WHITE, GRAFITO, ps * 1.4) : WHITE;
     capas.forEach((L, j) => {
       if (!L.length) return;
-      g.globalAlpha = 0.3 + 0.7 * ((j % 4) / 3); g.fillStyle = j >= 4 ? MINT : WHITE; g.beginPath();
+      g.globalAlpha = 0.3 + 0.7 * ((j % 4) / 3); g.fillStyle = j >= 4 && !(enClaro && ps > 0.3) ? MINT : punto; g.beginPath();
       for (let n = 0; n < L.length; n += 3) { g.moveTo(L[n] + L[n + 2], L[n + 1]); g.arc(L[n], L[n + 1], L[n + 2], 0, TAU); }
       g.fill();
     });
     g.globalAlpha = 1;
     // la torre: círculo blanco y encima la sombra de cada punto, igual que en la portada
     const SOMBRA = getComputedStyle(document.querySelector('#tower') ?? raiz).getPropertyValue('--trama').trim() || '#111c4e';
+    if (enClaro) {
+      // en claro llegan oscuros y el blanco de cada punto crece por dentro
+      g.fillStyle = GRAFITO; g.beginPath();
+      for (let n = 0; n < torre.length; n += 5) {
+        const r = lerp(torre[n + 4], RADIO * k, torre[n + 3] ** 2);
+        g.moveTo(torre[n] + r, torre[n + 1]); g.arc(torre[n], torre[n + 1], r, 0, TAU);
+      }
+      g.fill();
+    }
     for (const sombra of [false, true]) {
       g.fillStyle = sombra ? SOMBRA : WHITE; g.beginPath();
       for (let n = 0; n < torre.length; n += 5) {
         const i = torre[n + 2], m = torre[n + 3], v = m * m;
-        const r = sombra ? puntos[i * 3 + 2] * k * v : lerp(torre[n + 4], RADIO * k, v);
+        const r = sombra ? puntos[i * 3 + 2] * k * v : lerp(torre[n + 4], RADIO * k, v) * (enClaro ? clamp((m - 0.6) / 0.4) : 1);
         if (r <= 0.05) continue;
         g.moveTo(torre[n] + r, torre[n + 1]); g.arc(torre[n], torre[n + 1], r, 0, TAU);
       }
@@ -853,13 +866,14 @@ async function arrancar(el: HTMLElement) {
     T0.forEach((s0, k) => { if (k && t >= s0) cur = k; });
     const p = cur ? tramo(t, T0[cur], D[cur]) : 1;
     const vista = p > 0.5 ? cur : cur - 1;   // escena que domina en pantalla (3 = el cierre)
-    ponTono(vista === 3 ? 'oscuro' : TEMAS[vista].tono);
+    const aclarado = enClaro && t > T_FIN + AGUANTE + 420;   // el fondo del cierre ya es claro
+    ponTono(vista === 3 ? (aclarado ? 'claro' : 'oscuro') : TEMAS[vista].tono);
     if (cur === 3 && p >= 1) final(t - T_FIN, salida);
     else if (p >= 1) escena(cur, t);
     else if (cur === 1) abreVentana(t, p);
     else if (cur === 2) filas(t, T0[2]);
     else mosaico(t, T0[3]);
-    reloj(t, cur >= 2 ? WHITE : TEMAS[cur].fg, salida * tramo(t, 300, 300));
+    reloj(t, aclarado ? INK : cur >= 2 ? WHITE : TEMAS[cur].fg, salida * tramo(t, 300, 300));
   }
   function dibujar(t: number) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
