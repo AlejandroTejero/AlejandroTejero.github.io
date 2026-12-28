@@ -2,6 +2,7 @@
 import { ruta, t, type Idioma } from '../lib/idioma';
 import perfil from '../data/perfil.json';
 import { iconos } from '../lib/iconos';
+import MenuMovil from './MenuMovil.astro';
 interface Props { idioma: Idioma; camino: string; seccion: 'inicio' | 'proyectos' | null; sinContacto?: boolean }
 // sinContacto: la página no tiene sección de contacto, así que el enlace lleva a la de la portada
 const { idioma, camino, seccion, sinContacto = false } = Astro.props;
@@ -39,9 +40,10 @@ const otro: Idioma = idioma === 'es' ? 'en' : 'es';
       <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
       <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
-    <button class="pill" id="burger" aria-expanded="false" aria-controls="nav">{nav.menu}</button>
+    <button class="pill" id="burger" aria-expanded="false" aria-controls="menu" data-menu={nav.menu} data-cerrar={nav.cerrar} aria-label={nav.menu}><span aria-hidden="true">{nav.menu}</span><span aria-hidden="true">{nav.cerrar}</span></button>
   </div>
 </header>
+<MenuMovil idioma={idioma} enlaces={enlaces} seccion={seccion} />
 <script>import '../scripts/navbar';</script>
 <style>
 .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
@@ -64,16 +66,15 @@ const otro: Idioma = idioma === 'es' ? 'en' : 'es';
 :global([data-theme=dark]) .luna,:global([data-theme=light]) .sol{display:none}
 @media(max-width:900px){
  .bar{gap:10px}.tools{gap:6px}.nav{font-size:16px}.tools .pill{height:40px;min-width:40px;padding:0 11px;font-size:14px}
- #burger{display:inline-flex}
+ #burger{display:inline-grid;place-items:center;overflow:hidden}
  .soc{display:none}
  .nav a:not(.brand){display:none}.nav a.brand{display:block}
- /* menú abierto: nombre y botones arriba, enlaces debajo a todo el ancho */
- .bar.open{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--bg);padding-bottom:22px}
- .bar.open .nav{display:contents}
- .bar.open .tools{grid-row:1;grid-column:2}
- .bar.open .nav a.brand{grid-row:1;grid-column:1}
- .bar.open .nav a:not(.brand){display:block;grid-column:1/-1;justify-self:start;font-size:30px;padding:6px 0}
- .bar.open .nav a[data-n=inicio]{margin-top:18px}
+ /* con el menú abierto la barra se queda sin fondo, y "Menú" rueda hasta "Cerrar" */
+ .bar.con-menu{background:none;backdrop-filter:none;border-color:transparent}
+ #burger span{grid-area:1/1;transition:transform .35s var(--ease)}
+ #burger[aria-expanded=true] span:first-child{transform:translateY(-250%)}
+ #burger span:last-child{transform:translateY(250%)}
+ #burger[aria-expanded=true] span:last-child{transform:none}
 }
 @media(max-width:380px){.nav{font-size:15px}.tools{gap:5px}.tools .pill{padding:0 9px}}
 </style>

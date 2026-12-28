@@ -2,7 +2,7 @@ import { calma, local, sesion } from './util';
 
 const raiz = document.documentElement;
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
-const barra = $('#bar'), tema = $('#theme'), idioma = $('#lang'), menu = $('#burger');
+const barra = $('#bar'), tema = $('#theme'), idioma = $('#lang');
 
 /* Tema: el nuevo se abre en círculo desde el botón */
 const etiquetar = () => tema.setAttribute('aria-label', (raiz.dataset.theme === 'dark' ? tema.dataset.claro : tema.dataset.oscuro)!);
@@ -30,16 +30,8 @@ if (altura !== null) {
   scrollTo({ top: Number(altura), behavior: 'instant' });
 }
 
-/* Menú móvil */
-const abrir = (abierto: boolean) => {
-  barra.classList.toggle('open', abierto);
-  menu.setAttribute('aria-expanded', String(abierto));
-};
-menu.addEventListener('click', () => abrir(!barra.classList.contains('open')));
-$('#nav').addEventListener('click', () => abrir(false));
-
-/* Fondo de la barra y sección actual */
-const enlaces = [...document.querySelectorAll<HTMLElement>('.nav a[data-n]')];
+/* Fondo de la barra y sección actual (en la barra y en el menú del móvil) */
+const enlaces = [...document.querySelectorAll<HTMLElement>('#nav a[data-n],#menu a[data-n]')];
 const enInicio = !barra.classList.contains('inner');
 const alDesplazar = () => {
   barra.classList.toggle('solid', scrollY > 30);
