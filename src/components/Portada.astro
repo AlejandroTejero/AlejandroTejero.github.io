@@ -23,8 +23,7 @@ const cinta = Array(4).fill(portada.cinta).flat();
   <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero-main">
     <div class="hero-left">
-      <p class="path">~/alejandro/portfolio<b>_</b></p>
-      <p class="desc">{portada.descripcion} <span>{portada.remate}</span></p>
+      <p class="desc"><b>{portada.puesto}</b> {portada.descripcion}</p>
       <nav class="quick" id="hero-links" aria-label={contacto.titulo}>
         <details class="cv" id="cv-menu">
           <summary class="q main"><Fragment set:html={iconos.cv} /><span>CV</span><svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -74,12 +73,9 @@ const cinta = Array(4).fill(portada.cinta).flat();
 @keyframes lineIn{from{transform:scaleY(0)}}
 .hero{container-type:inline-size;--name:min(15.4vw,29svh);--hi:7.3cqw;position:relative;height:100svh;min-height:640px;display:grid;grid-template-rows:1fr auto auto;padding:84px var(--pad) 0}
 .hero-main{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:0;gap:20px calc(var(--off)*2)}
-.hero-left{display:flex;flex-direction:column;gap:20px;padding:14px 0 calc(var(--hi)*1.04);min-height:0}
-.path{font:12px "JetBrains Mono",monospace;color:var(--muted)}
-.path b{color:var(--mark);font-weight:400;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.desc{max-width:360px;font-size:clamp(14px,calc(1.35vw - 2px),19px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
-.desc span{color:var(--muted)}
+.hero-left{display:flex;flex-direction:column;gap:20px;padding:4px 0 calc(var(--hi)*1.04);min-height:0}
+.desc{max-width:360px;font-size:clamp(14px,calc(1.35vw - 2px),19px);line-height:1.4;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+.desc b{display:block;font-weight:600;margin-bottom:.2em;color:var(--text)}
 /* Enlaces directos bajo la descripción: CV destacado, el resto discretos */
 .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .q{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;transition:transform .45s var(--ease),background .3s}
@@ -121,7 +117,6 @@ const cinta = Array(4).fill(portada.cinta).flat();
  .lines{grid-template-columns:1fr}.lines i:nth-child(n+2){display:none}.lines i:first-child{border-right:1px solid var(--line)}
  .hero{display:flex;flex-direction:column;height:auto;min-height:100svh;min-height:max(100svh,620px);padding-top:76px;--name:min(19.4vw,150px,22svh);--hi:calc(var(--name)*.54)}
  .hero-main,.hero-left{display:contents}
- .path{order:1;margin-top:6px}
  .name{order:2;flex-direction:column;margin:clamp(14px,3svh,30px) 0 0 -.02em}
  .name .hi{position:static;translate:none;margin:0 0 .1em calc(var(--name)*.02 - .0636em)}
  .desc{order:3;margin-top:clamp(14px,2.4svh,24px);max-width:560px;font-size:clamp(14px,calc(4.1vw - 2px),18px)}

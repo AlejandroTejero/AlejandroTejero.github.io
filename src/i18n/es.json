@@ -15,8 +15,8 @@
   },
   "portada": {
     "saludo": "Hola, soy",
-    "descripcion": "Ingeniero telemático y de software. Desarrollo productos y aplicaciones web, integrando IA y automatización.",
-    "remate": "De la idea al despliegue.",
+    "puesto": "Ingeniero de Software en FCC Industrial.",
+    "descripcion": "Desarrollo productos y aplicaciones web, integrando IA y automatización.",
     "verProyectos": "Ver proyectos",
     "cinta": [
       "C#",

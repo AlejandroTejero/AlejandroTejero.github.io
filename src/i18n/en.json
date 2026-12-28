@@ -15,8 +15,8 @@
   },
   "portada": {
     "saludo": "Hi, I’m",
-    "descripcion": "Telematics and software engineer. I build web products and applications, integrating AI and automation.",
-    "remate": "From idea to deployment.",
+    "puesto": "Software Engineer at FCC Industrial.",
+    "descripcion": "I build web products and applications, integrating AI and automation.",
     "verProyectos": "View projects",
     "cinta": [
       "C#",
