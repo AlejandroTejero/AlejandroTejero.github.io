@@ -67,7 +67,9 @@ const fichas = Array.from({ length: n * vueltas }, (_, i) => ({ p: proyectos[i %
 .cuenta b{color:var(--mark);font-weight:700}
 .mandos{display:flex;gap:10px}
 .mando{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);color:var(--text);cursor:pointer;transition:background .3s,transform .3s var(--ease)}
-.mando:hover{background:var(--text);color:var(--bg);transform:scale(1.06)}
+@media(hover:hover){.mando:hover{background:var(--text);color:var(--bg);transform:scale(1.06)}}
 .resumen{justify-self:end;text-align:right;color:var(--muted);font-size:14px;line-height:1.45;max-width:340px}
+/* en móvil el título cabe en una línea y deja aire con el selector de arriba */
+@media(max-width:900px){.titulo{font-size:min(10.4vw,72px);flex-wrap:nowrap;margin-top:22px}}
 @media(max-width:700px){.pie{grid-template-columns:1fr auto;height:auto}.resumen{display:none}}
 </style>

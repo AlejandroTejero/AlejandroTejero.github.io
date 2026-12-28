@@ -34,7 +34,7 @@ function iniciar(raiz: HTMLElement) {
   let R = 300;            // radio del anillo en px
   let rot = calma ? 0 : 110; // giro actual (grados); arranca girado y entra rodando
   let meta = 0;           // giro al que se acerca
-  let arrastra = false, movido = 0, ultimoX = 0, vel = 0, tUlt = 0;
+  let arrastra = false, movido = 0, inicioX = 0, ultimoX = 0, vel = 0, tUlt = 0, desde = 0;
   let giroEsfera = 0, visible = true, previo = performance.now(), frente = -1;
 
   const delante = () => ((Math.round(-rot / paso) % n) + n) % n;
@@ -119,7 +119,7 @@ function iniciar(raiz: HTMLElement) {
   /* Arrastre con el ratón o el dedo; el desplazamiento vertical de la página sigue funcionando */
   escena.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    arrastra = true; movido = 0; ultimoX = e.clientX; vel = 0; tUlt = e.timeStamp;
+    arrastra = true; movido = 0; inicioX = ultimoX = e.clientX; desde = Math.round(meta / paso); vel = 0; tUlt = e.timeStamp;
     const ficha = (e.target as HTMLElement).closest<HTMLElement>('.ficha');
     (ficha ?? escena).setPointerCapture(e.pointerId);
   });
@@ -140,10 +140,14 @@ function iniciar(raiz: HTMLElement) {
     const dt = Math.max(1, e.timeStamp - tUlt); tUlt = e.timeStamp;
     vel = vel * 0.6 + (dg / dt) * 0.4;
   });
-  const suelta = () => {
+  const suelta = (e: PointerEvent) => {
     if (!arrastra) return;
     arrastra = false;
-    meta = Math.round((rot + vel * 260) / paso) * paso;
+    let hasta = Math.round((rot + vel * 260) / paso);
+    // Con el dedo, un gesto corto ya pasa de tarjeta, y siempre de una en una
+    const recorrido = ultimoX - inicioX;
+    if (e.pointerType === 'touch') hasta = desde + (Math.abs(recorrido) > 28 ? Math.sign(recorrido) : 0);
+    meta = hasta * paso;
   };
   escena.addEventListener('pointerup', suelta);
   escena.addEventListener('pointercancel', suelta);
