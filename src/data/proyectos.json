@@ -202,7 +202,7 @@
       "github": "https://github.com/AlejandroTejero/Invernadero"
     },
     "imagen": "proyectos/Invernadero/portada.png",
-    "tarjeta": "proyectos/Invernadero/terminal-simulacion.png",
+    "tarjeta": "proyectos/Invernadero/tarjeta.png",
     "diagrama": "diagramas/invernadero_diagram.png",
     "resultados": [
       {
@@ -290,7 +290,7 @@
       "github": "https://github.com/AlejandroTejero/TacticalBattle"
     },
     "imagen": "proyectos/TacticalBattle/tacticalbattle.png",
-    "tarjeta": "proyectos/TacticalBattle/paso3.png",
+    "tarjeta": "proyectos/TacticalBattle/tarjeta.png",
     "diagrama": "diagramas/tacticalbattle_diagram.png",
     "resultados": [
       {
@@ -380,7 +380,7 @@
       "github": "https://github.com/AlejandroTejero/RepoAnalyzer"
     },
     "imagen": "proyectos/RepoAnalyzer/portada.png",
-    "tarjeta": "proyectos/RepoAnalyzer/portada.png",
+    "tarjeta": "proyectos/RepoAnalyzer/tarjeta.png",
     "diagrama": "diagramas/repoanalyzer_diagram.png",
     "resultados": [
       {

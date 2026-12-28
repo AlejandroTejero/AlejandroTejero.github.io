@@ -6,6 +6,8 @@ import '../styles/base.css';
 import Navbar from '../components/Navbar.astro';
 import Intro from '../components/Intro.astro';
 import Contacto from '../components/Contacto.astro';
+import perfil from '../data/perfil.json';
+import { imagen } from '../lib/imagenes';
 import { ruta, t, type Idioma } from '../lib/idioma';
 
 interface Props {
@@ -23,6 +25,27 @@ const textos = t(idioma);
 const url = (i: Idioma) => new URL(ruta(i, camino), Astro.site).href;
 const tituloPagina = titulo ? `${titulo} · Alejandro Tejero` : `Alejandro Tejero · ${textos.meta.titulo}`;
 const desc = descripcion ?? textos.meta.descripcion;
+const tarjeta = new URL(idioma === 'es' ? '/og-es.png' : '/og.png', Astro.site).href;
+// Datos para buscadores: quién es, a qué se dedica y cuáles son sus otros perfiles
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: url(idioma),
+  inLanguage: idioma,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Alejandro Tejero de la Morena',
+    alternateName: perfil.nombre,
+    url: new URL('/', Astro.site).href,
+    image: new URL(imagen(perfil.foto).src, Astro.site).href,
+    jobTitle: textos.meta.titulo,
+    description: textos.meta.descripcion,
+    worksFor: { '@type': 'Organization', name: 'FCC Industrial' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Rey Juan Carlos' },
+    knowsAbout: ['C#', '.NET', 'Python', 'Django', 'SQL', 'Docker', idioma === 'es' ? 'Telemática' : 'Telematics', idioma === 'es' ? 'Agentes de IA' : 'AI agents'],
+    sameAs: [perfil.linkedin, perfil.github],
+  },
+};
 ---
 <!doctype html>
 <html lang={idioma} data-theme="dark">
@@ -39,9 +62,17 @@ const desc = descripcion ?? textos.meta.descripcion;
     <meta property="og:title" content={tituloPagina} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={url(idioma)} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:site_name" content={perfil.nombre} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:image" content={tarjeta} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Alejandro Tejero · ${textos.meta.titulo}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {seccion === 'inicio' && <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)}></script>}
     <script is:inline>
       // Antes de pintar: tema guardado y telón de la página anterior
       (function (r) {
