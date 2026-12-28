@@ -53,7 +53,8 @@
   },
   "curriculum": {
     "titulo": "Currículum",
-    "intro": "Ingeniero de Software, C# y .NET. Ábrelo entero o pulsa una tecnología para ver dónde la he usado.",
+    "intro": "Ingeniero de Software, C# y .NET. Ábrelo entero y mira dónde he usado cada tecnología.",
+    "cursos": "Cursos",
     "abrir": "Abrir CV",
     "pdf": "Descargar PDF",
     "cerrar": "Cerrar",

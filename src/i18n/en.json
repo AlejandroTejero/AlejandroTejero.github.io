@@ -53,7 +53,8 @@
   },
   "curriculum": {
     "titulo": "My CV",
-    "intro": "Software Engineer, C# and .NET. Open it in full, or pick a technology to see where I have used it.",
+    "intro": "Software Engineer, C# and .NET. Open it in full and see where I have used each technology.",
+    "cursos": "Courses",
     "abrir": "Open CV",
     "pdf": "Download PDF",
     "cerrar": "Close",

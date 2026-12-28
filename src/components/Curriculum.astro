@@ -1,5 +1,6 @@
 ---
 import HojaCV from './HojaCV.astro';
+import cursos from '../data/cursos.json';
 import cv from '../data/cv.json';
 import perfil from '../data/perfil.json';
 import { t, type Idioma } from '../lib/idioma';
@@ -12,6 +13,10 @@ const cuenta = JSON.stringify({ puesto: c.puesto, proyecto: c.proyecto, carrera:
 ---
 <section class="block" id="cv">
   <div class="duo obs">
+    <div class="mini" id="cv-mini">
+      <div class="escala" inert aria-hidden="true"><HojaCV idioma={idioma} /></div>
+      <button type="button" class="tapa" data-abrir-cv aria-label={c.abrir}><span aria-hidden="true">⤢</span></button>
+    </div>
     <div class="texto">
       <h2>{c.titulo}</h2>
       <p class="intro">{c.intro}</p>
@@ -19,13 +24,11 @@ const cuenta = JSON.stringify({ puesto: c.puesto, proyecto: c.proyecto, carrera:
         <button type="button" class="b lleno" data-abrir-cv>{c.abrir}<span aria-hidden="true">⤢</span></button>
         <a class="b" href={perfil.cv[idioma]} download>{c.pdf}<span aria-hidden="true">↓</span></a>
       </div>
-      <div class="chips" role="group" aria-label={c.tecnologias}>
-        {filtros.map((f) => <button type="button" class="chip" data-abrir-cv={f.k}>{f.texto}</button>)}
-      </div>
     </div>
-    <div class="mini" id="cv-mini">
-      <div class="escala" inert aria-hidden="true"><HojaCV idioma={idioma} /></div>
-      <button type="button" class="tapa" data-abrir-cv aria-label={c.abrir}><span aria-hidden="true">⤢</span></button>
+    <div class="cursos">
+      <h3>{c.cursos}</h3>
+      <p>Claude Academy · 2026</p>
+      <ul>{cursos.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.titulo}<span aria-hidden="true">↗</span></a></li>)}</ul>
     </div>
   </div>
   <dialog id="cv-grande" aria-label={c.titulo} data-cuenta={cuenta}>
@@ -44,14 +47,21 @@ const cuenta = JSON.stringify({ puesto: c.puesto, proyecto: c.proyecto, carrera:
   import '../scripts/cv';
 </script>
 <style>
-.duo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(30px,6vw,100px);align-items:center;max-width:1040px;margin-inline:auto}
+/* el CV manda: hoja y título grandes; los cursos, en pequeño al lado */
+.duo{display:grid;grid-template-columns:310px minmax(0,1fr) minmax(0,340px);gap:clamp(32px,3.6vw,56px);align-items:center;max-width:1240px;margin-inline:auto}
 .intro{color:var(--muted);font-size:17px;max-width:480px;margin:22px 0 26px}
 .botones{display:flex;flex-wrap:wrap;gap:10px}
 .b{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:15px;transition:transform .45s var(--ease)}
 .b:hover{transform:translateY(-2px)}
 .b.lleno{background:var(--text);color:var(--bg);border-color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.texto .chips{margin-top:30px;max-width:520px}
+.cursos{border-left:1px solid var(--line);padding-left:clamp(26px,2.6vw,40px)}
+.cursos h3{font-size:28px;letter-spacing:-.035em}
+.cursos p{color:var(--muted);font-size:15px;margin:8px 0 14px}
+.cursos li{border-top:1px solid var(--line)}
+.cursos a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;font-weight:500;font-size:16px;line-height:1.3;letter-spacing:-.01em}
+.cursos a span{color:var(--muted);transition:transform .45s var(--ease),color .25s}
+.cursos a:hover span{color:var(--text);transform:translate(3px,-3px)}
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap;transition:border-color .25s,background .25s,color .25s}
 .chip:hover{border-color:var(--mark)}
 .chip[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--bg)}
@@ -75,9 +85,14 @@ dialog::backdrop{background:rgba(8,9,11,.78)}
 .previa{position:absolute;left:0;top:0;z-index:2;width:300px;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 20px 50px rgba(3,7,22,.5);pointer-events:none;opacity:0;scale:.96;transition:opacity .2s,scale .3s var(--ease)}
 .previa.on{opacity:1;scale:1}
 .previa img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-@media(max-width:900px){
+@media(max-width:1180px){
+ .duo{grid-template-columns:minmax(0,1fr) 310px;max-width:860px}
+ .mini{grid-area:1/2}
+ .cursos{grid-column:1/-1;border-left:0;padding:20px 0 0}
+}
+@media(max-width:760px){
  .duo{grid-template-columns:minmax(0,1fr);gap:44px}
- .texto .chips{max-width:none}
+ .mini{grid-area:auto;order:1}.cursos{order:2;padding-top:0}
 }
 @media(max-width:600px){
  .barra{padding:12px 12px 0}.barra .chips{flex-wrap:nowrap;overflow-x:auto;padding:3px 0 6px;scrollbar-width:none}

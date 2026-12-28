@@ -21,6 +21,7 @@ El inglés está en `/` y el español en `/es/`.
 | Trayectoria | `src/data/timeline.json` |
 | Proyectos | `src/data/proyectos.json` (imágenes en `src/assets/img/`, vídeos en `public/video/`) |
 | Repositorios de la carrera | `src/data/repositorios.json` |
+| Cursos | `src/data/cursos.json` |
 | CV interactivo | `src/data/cv.json` |
 | Colores, tipografía y márgenes | `src/styles/variables.css` |
 | Aspecto de una sección | El `<style>` de su archivo en `src/components/` |
