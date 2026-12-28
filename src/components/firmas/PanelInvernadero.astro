@@ -9,27 +9,42 @@ const { idioma, proyecto: p } = Astro.props;
 
 const T = {
   es: {
-    sensores: ['Temperatura', 'Humedad', 'Luz'],
-    actuadores: [['Ventilador', 'si temperatura > 28 ºC'], ['Riego', 'si humedad < 45 %'], ['Lámpara', 'si luz < 300 lux']],
-    pausar: 'Pausar', reanudar: 'Reanudar', calor: 'Provocar ola de calor', noche: 'Hacer de noche',
-    nota: 'Simulación en el navegador que imita la lógica del programa: los actuadores se activan al cruzar los umbrales.',
-    log: { hola: 'Bienvenido, admin. Sesión iniciada.', carga: 'Cargando sensores desde fichero... 3 sensores, 3 actuadores', sensor: 'Sensor', actuador: 'Actuador', calor: 'Evento: ola de calor', noche: 'Evento: anochece' },
-    capo: 'Bajo el capó', capoIntro: 'Cómo está hecho: el diseño orientado a objetos, la documentación generada y la depuración de la herencia.',
-    uml: ['Diagrama de clases', 'Sensores, actuadores y usuarios'],
+    disp: ['Aire', 'Temperatura', 'Humedad', 'Iluminación', 'Cámara RGB', 'Cámara térmica'],
+    niveles: ['baja', 'media', 'alta', 'muy alta'],
+    leer: 'Leer', alarma: 'Activar alarma', desactivar: 'Desactivar alarma', guardar: 'Guardar en sensors.dat',
+    abiertas: 'Puertas abiertas', bloqueadas: 'Puertas bloqueadas',
+    nota: 'Reproduce en el navegador lo que hace el programa: lecturas al azar de 0 a 100, repartidas en cuatro niveles. Pulsa un dispositivo para volver a leerlo.',
+    capo: 'Diseño del programa', capoIntro: 'De las clases al programa en marcha: herencia, ficheros y depuración con GDB.',
+    uml: ['Diagrama de clases', 'El diseño de partida: sensores, cámaras, alarma y usuarios'],
+    puntos: [
+      ['Una clase, seis dispositivos', 'Sensores y cámaras heredan de SensorCamara. El menú los trata a todos igual, sin saber cuál es cuál.'],
+      ['Dos formas de guardar', 'Los usuarios van a un fichero de texto. Las lecturas, a uno binario: el nombre y su valor en 4 bytes.'],
+      ['Dos perfiles', 'El usuario consulta sensores. El administrador activa la alarma y edita o elimina usuarios.'],
+      ['A prueba de despistes', 'Escribir una letra donde va un número no lo rompe: salta una excepción, avisa y vuelve a preguntar.'],
+    ],
   },
   en: {
-    sensores: ['Temperature', 'Humidity', 'Light'],
-    actuadores: [['Fan', 'if temperature > 28 ºC'], ['Irrigation', 'if humidity < 45 %'], ['Lamp', 'if light < 300 lux']],
-    pausar: 'Pause', reanudar: 'Resume', calor: 'Trigger a heatwave', noche: 'Make it night',
-    nota: 'In-browser simulation that mimics the program logic: actuators switch on when a threshold is crossed.',
-    log: { hola: 'Welcome, admin. Session started.', carga: 'Loading sensors from file... 3 sensors, 3 actuators', sensor: 'Sensor', actuador: 'Actuator', calor: 'Event: heatwave', noche: 'Event: nightfall' },
-    capo: 'Under the hood', capoIntro: 'How it is built: the object-oriented design, the generated documentation and debugging the inheritance chain.',
-    uml: ['Class diagram', 'Sensors, actuators and users'],
+    disp: ['Air', 'Temperature', 'Humidity', 'Light', 'RGB camera', 'Thermal camera'],
+    niveles: ['low', 'medium', 'high', 'very high'],
+    leer: 'Read', alarma: 'Trigger the alarm', desactivar: 'Turn the alarm off', guardar: 'Save to sensors.dat',
+    abiertas: 'Doors open', bloqueadas: 'Doors locked',
+    nota: 'Reproduces in the browser what the program does (its output is in Spanish): random readings from 0 to 100, split into four levels. Press a device to read it again.',
+    capo: 'Program design', capoIntro: 'From the classes to the running program: inheritance, files and debugging with GDB.',
+    uml: ['Class diagram', 'The initial design: sensors, cameras, alarm and users'],
+    puntos: [
+      ['One class, six devices', 'Sensors and cameras inherit from SensorCamara. The menu treats them all alike, without knowing which is which.'],
+      ['Two ways to save', 'Users go to a text file. Readings go to a binary one: the name and its value in 4 bytes.'],
+      ['Two profiles', 'Users check the sensors. Administrators trigger the alarm and edit or remove users.'],
+      ['Mistake-proof', 'Typing a letter where a number goes does not break it: it throws an exception, warns you and asks again.'],
+    ],
   },
 }[idioma];
 
-const colores = ['#f0643f', '#4aa8f0', '#f2b33d'];
-const unidades = ['ºC', '%', 'lux'];
+// Orden y nombres del menú del programa; las cuatro primeras dan un valor y las cámaras, una matriz de 3x3
+const dispositivos = [
+  { c: '#46b98c', u: '%', nombre: 'Sensor de Aire' }, { c: '#f0643f', u: 'ºC', nombre: 'Sensor de Temperatura' }, { c: '#4aa8f0', u: '%', nombre: 'Sensor de Humedad' },
+  { c: '#f2b33d', u: '%', nombre: 'Sensor de Iluminacion' }, { c: '#8f7cf0', u: '', nombre: 'Camara Rgb' }, { c: '#f0643f', u: '', nombre: 'Camara Termica' },
+];
 const { ficha } = t(idioma);
 // De los resultados del proyecto solo se muestra la depuración con GDB (el último)
 const gdb = p.resultados[p.resultados.length - 1];
@@ -37,27 +52,25 @@ const imgUml = imagen(p.imagen);
 const imgGdb = imagen(gdb.imagen);
 ---
 <section class="inv">
-  <div class="lab" id="invLab" data-tx={JSON.stringify({ ...T.log, sensores: T.sensores, actuadores: T.actuadores.map((a) => a[0]), pausar: T.pausar, reanudar: T.reanudar })}>
+  <div class="lab" id="invLab" data-tx={JSON.stringify({ niveles: T.niveles, alarma: T.alarma, desactivar: T.desactivar, abiertas: T.abiertas, bloqueadas: T.bloqueadas, nombres: dispositivos.map((d) => d.nombre) })}>
     <div>
       <div class="gauges">
-        {T.sensores.map((s, i) => (
-          <div class="gg">
-            <svg viewBox="0 0 120 68" aria-hidden="true"><path class="track" d="M10 62 A50 50 0 0 1 110 62" /><path class="arc" d="M10 62 A50 50 0 0 1 110 62" stroke={colores[i]} /></svg>
-            <div class="v"><span>-</span><small>{unidades[i]}</small></div>
-            <span class="n">{s}</span>
-          </div>
+        {dispositivos.map((d, i) => (
+          <button type="button" class:list={['gg', { cam: i > 3 }]} style={`--c:${d.c}`} aria-label={`${T.leer}: ${T.disp[i]}`}>
+            {i > 3
+              ? <span class="mat">{Array.from({ length: 9 }, () => <i></i>)}</span>
+              : <Fragment><svg viewBox="0 0 120 68" aria-hidden="true"><path class="track" d="M10 62 A50 50 0 0 1 110 62" /><path class="arc" d="M10 62 A50 50 0 0 1 110 62" /></svg><span class="v"><span>-</span><small>{d.u}</small></span></Fragment>}
+            <span class="n">{T.disp[i]}<em></em></span>
+          </button>
         ))}
       </div>
-      <div class="acts">
-        {T.actuadores.map(([n, d]) => <div class="act"><i></i><span>{n}<small>{d}</small></span></div>)}
-      </div>
       <div class="ctrl">
-        <button type="button" class="main" id="invPausa">{T.pausar}</button>
-        <button type="button" id="invCalor">{T.calor}</button>
-        <button type="button" id="invNoche">{T.noche}</button>
+        <button type="button" class="main" id="invAlarma" aria-pressed="false">{T.alarma}</button>
+        <button type="button" id="invGuardar">{T.guardar}</button>
+        <span class="puertas" id="invPuertas" role="status">{T.abiertas}</span>
       </div>
     </div>
-    <div class="term"><header><span>./invernadero --usuario admin</span><span id="invReloj">12:00:00</span></header><div class="log" id="invLog" aria-live="off"></div></div>
+    <div class="term"><header><span>./main</span><span>Alejandro</span></header><div class="log" id="invLog" aria-live="off"></div></div>
   </div>
   <p class="note">{T.nota}</p>
 </section>
@@ -73,6 +86,7 @@ const imgGdb = imagen(gdb.imagen);
       <figcaption>{T.uml[0]}<small>{T.uml[1]}</small></figcaption>
     </figure>
   </div>
+  <dl class="puntos obs">{T.puntos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
   <div class="fila2">
     <figure class="gdb obs">
       <button type="button" class="abrir" data-zoom="gdb" aria-label={`${ficha.ampliar}: ${gdb.titulo[idioma]}`}>
@@ -85,8 +99,8 @@ const imgGdb = imagen(gdb.imagen);
   </div>
   <dialog id="zoomHood" aria-label={ficha.ampliar}>
     <button type="button" class="cerrar">{ficha.cerrar}</button>
-    <Image id="zoomHoodUml" class="z-uml" src={imgUml} alt={T.uml[0]} width={Math.min(imgUml.width, 2600)} loading="lazy" />
-    <Image id="zoomHoodGdb" class="z-gdb" src={imgGdb} alt={gdb.titulo[idioma]} width={Math.min(imgGdb.width, 2200)} loading="lazy" />
+    <span class="hoja h-uml"><Image src={imgUml} alt={T.uml[0]} width={Math.min(imgUml.width, 2600)} loading="lazy" /></span>
+    <span class="hoja h-gdb"><Image src={imgGdb} alt={gdb.titulo[idioma]} width={Math.min(imgGdb.width, 2200)} loading="lazy" /></span>
   </dialog>
 </section>
 
@@ -121,98 +135,125 @@ const imgGdb = imagen(gdb.imagen);
   import { calma } from '../../scripts/util';
   const lab = document.querySelector<HTMLElement>('#invLab')!;
   const tx = JSON.parse(lab.dataset.tx!);
-  const arcos = [...lab.querySelectorAll<SVGPathElement>('.arc')];
-  const valores = [...lab.querySelectorAll<HTMLElement>('.v span')];
-  const acts = [...lab.querySelectorAll<HTMLElement>('.act')];
+  const disp = [...lab.querySelectorAll<HTMLButtonElement>('.gg')];
   const log = document.querySelector<HTMLElement>('#invLog')!;
-  const reloj = document.querySelector<HTMLElement>('#invReloj')!;
+  const bAlarma = document.querySelector<HTMLButtonElement>('#invAlarma')!;
+  const bGuardar = document.querySelector<HTMLButtonElement>('#invGuardar')!;
+  const puertas = document.querySelector<HTMLElement>('#invPuertas')!;
   const LARGO = 157; // longitud del arco del medidor
-
-  const sens = [
-    { v: 24.5, min: 5, max: 40, u: 'ºC' },
-    { v: 58, min: 0, max: 100, u: '%' },
-    { v: 620, min: 0, max: 1000, u: 'lux' },
+  const azar = () => Math.floor(Math.random() * 101);
+  const nivel = (v: number) => (v <= 25 ? 0 : v <= 50 ? 1 : v <= 75 ? 2 : 3);
+  const NIVEL = ['baja', 'media', 'alta', 'muy alta'];
+  // Las frases del programa, tal y como salen por la terminal
+  const frases = [
+    (v: number) => `Calidad del aire: ${v}% - Calidad ${NIVEL[nivel(v)]}`,
+    (v: number) => `Temperatura actual: ${v}º celsius - Temperatura ${NIVEL[nivel(v)]}`,
+    (v: number) => `Humedad en el ambiente: ${v}% - Humedad ${NIVEL[nivel(v)]}`,
+    (v: number) => `Iluminación: ${v}% - Iluminación ${NIVEL[nivel(v)]}`,
   ];
-  const reglas = [() => sens[0].v > 28, () => sens[1].v < 45, () => sens[2].v < 300];
-  let seg = 12 * 3600, pausa = false, calor = 0, noche = 0, antes = reglas.map(() => false), timer = 0;
+  let turno = 0, reloj = 0; // primera pasada: lee los seis, de uno en uno
+  const datos: number[] = disp.map(() => 0);
 
-  const hora = () => [seg / 3600 % 24, seg / 60 % 60, seg % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
   const linea = (t: string, c = '') => {
-    const p = document.createElement('p'); p.textContent = t; if (c) p.className = c;
-    log.append(p); while (log.children.length > 14) log.firstElementChild!.remove();
+    const p = document.createElement('p'); p.textContent = t || '\u00a0'; if (c) p.className = c;
+    log.append(p); while (log.children.length > 24) log.firstElementChild!.remove();
   };
-  const fmt = (i: number) => (i === 2 ? String(Math.round(sens[i].v)) : sens[i].v.toFixed(1));
-  const pintar = () => {
-    sens.forEach((s, i) => {
-      arcos[i].style.strokeDashoffset = String(LARGO * (1 - Math.max(0, Math.min(1, (s.v - s.min) / (s.max - s.min)))));
-      valores[i].textContent = fmt(i).replace('.', document.documentElement.lang === 'es' ? ',' : '.');
-    });
-    reglas.forEach((r, i) => {
-      const on = r();
-      acts[i].classList.toggle('on', on);
-      if (on !== antes[i]) { linea(`[${hora()}] ${tx.actuador} ${tx.actuadores[i]}: ${on ? 'ON' : 'OFF'}`, on ? 'w' : 'a'); antes[i] = on; }
-    });
-    reloj.textContent = hora();
+  const leer = (i: number) => {
+    const d = disp[i];
+    turno = Math.max(turno, i + 1);
+    linea(`Seleccione el dispositivo:  ${i + 1}`, 'a');
+    if (i > 3) {
+      const m = Array.from({ length: 9 }, azar);
+      d.querySelectorAll<HTMLElement>('.mat i').forEach((c, k) => { c.textContent = String(m[k]); c.style.setProperty('--v', `${m[k]}%`); });
+      datos[i] = m.reduce((a, b) => a + b, 0);
+      linea(`Datos de la matriz de la cámara ${i === 4 ? 'RGB' : 'térmica'}:`);
+      [0, 3, 6].forEach((k) => linea(m.slice(k, k + 3).join(' ')));
+    } else {
+      const v = datos[i] = azar();
+      d.querySelector<SVGPathElement>('.arc')!.style.strokeDashoffset = String(LARGO * (1 - v / 100));
+      d.querySelector('.v span')!.textContent = String(v);
+      d.querySelector('em')!.textContent = tx.niveles[nivel(v)];
+      linea(frases[i](v));
+    }
+    d.classList.remove('leido'); void d.offsetWidth; d.classList.add('leido');
   };
-  const andar = (s: typeof sens[0], meta: number, k: number) => {
-    s.v += (meta - s.v) * k + (Math.random() - 0.5) * (s.max - s.min) * 0.03;
-    s.v = Math.max(s.min, Math.min(s.max, s.v));
-  };
-  const tic = () => {
-    if (pausa) return;
-    seg += 7;
-    andar(sens[0], calor ? 34 : 24.5, 0.12);
-    andar(sens[1], reglas[1]() ? 62 : calor ? 38 : 56, 0.1);
-    andar(sens[2], noche ? 120 : 620, 0.18);
-    if (calor) calor--; if (noche) noche--;
-    const i = Math.floor(Math.random() * 3);
-    linea(`[${hora()}] ${tx.sensor} ${tx.sensores[i]}: ${fmt(i)} ${sens[i].u}`);
-    pintar();
-  };
+  disp.forEach((d, i) => d.addEventListener('click', () => { parar(); leer(i); }));
 
-  linea(tx.hola, 'a'); linea(tx.carga);
-  pintar();
-  new IntersectionObserver(([e]) => {
-    clearInterval(timer);
-    timer = e.isIntersecting ? window.setInterval(tic, calma ? 2500 : 900) : 0;
-  }, { threshold: 0.2 }).observe(lab);
-  document.querySelector('#invPausa')!.addEventListener('click', (e) => {
-    pausa = !pausa; (e.currentTarget as HTMLElement).textContent = pausa ? tx.reanudar : tx.pausar;
+  // Como en el programa, con la alarma puesta no se puede hacer nada más hasta desactivarla
+  let alarma = false;
+  bAlarma.addEventListener('click', () => {
+    parar();
+    alarma = !alarma;
+    lab.classList.toggle('alarma', alarma);
+    bAlarma.setAttribute('aria-pressed', String(alarma));
+    bAlarma.textContent = alarma ? tx.desactivar : tx.alarma;
+    puertas.textContent = alarma ? tx.bloqueadas : tx.abiertas;
+    [...disp, bGuardar].forEach((b) => { b.disabled = alarma; });
+    if (alarma) { linea('ALARMA ACTIVADA', 'w'); linea('Puertas bloqueadas', 'w'); linea('Para desactivar la alarma, introduzca el número 1:'); }
+    else linea('1', 'a');
   });
-  document.querySelector('#invCalor')!.addEventListener('click', () => { calor = 14; linea(`[${hora()}] ${tx.calor}`, 'w'); });
-  document.querySelector('#invNoche')!.addEventListener('click', () => { noche = 14; linea(`[${hora()}] ${tx.noche}`, 'w'); });
+  // sensors.dat es binario: nombre, un cero y el dato como entero de 4 bytes
+  bGuardar.addEventListener('click', () => {
+    parar();
+    linea('$ hexdump sensors.dat', 'a');
+    datos.forEach((v, i) => {
+      const b = [v & 255, (v >> 8) & 255, 0, 0].map((x) => x.toString(16).padStart(2, '0')).join(' ');
+      linea(`${(tx.nombres[i] + '\\0').padEnd(24)}${b}`);
+    });
+  });
+
+  // Al llegar, lee los seis una vez; después manda quien visita
+  // si alguien pulsa antes de que acabe, se leen de golpe los que faltan
+  function parar() { clearInterval(reloj); while (turno < disp.length) leer(turno); }
+  linea('----OPCIONES DE USUARIO----'); linea('1. Ver Sensores'); linea('2. Abandonar Sesión'); linea('');
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    if (calma) return disp.forEach((_, i) => leer(i));
+    reloj = window.setInterval(() => { if (turno >= disp.length) return clearInterval(reloj); leer(turno); }, 420);
+  }, { threshold: 0.2 }).observe(lab);
 </script>
 
 <style>
 .inv{padding:clamp(32px,6svh,64px) var(--pad) 0}
 /* misma rejilla que la cabecera; los sensores se separan con líneas, sin cajas */
 .lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,29vw,560px);gap:clamp(28px,3.4vw,64px)}
-.gauges,.acts{--h:clamp(14px,1.9vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.acts{border-bottom:1px solid var(--line)}
-.gg{padding:clamp(18px,2.8svh,26px) var(--h) clamp(16px,2.2svh,22px)}
-:is(.gg,.act)+:is(.gg,.act){border-left:1px solid var(--line)}
-:is(.gg,.act):first-child{padding-left:0;padding-right:calc(var(--h)*2)}
-.gg svg{width:100%;height:auto;display:block}
+.gauges{--h:clamp(14px,1.9vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.gg{position:relative;display:block;text-align:left;padding:clamp(16px,2.4svh,24px) var(--h) clamp(14px,2svh,20px);border-bottom:1px solid var(--line);transition:background .3s,opacity .3s}
+.gg:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.gg:hover{background:var(--soft)}
+.gg:disabled{opacity:.4;cursor:not-allowed;background:none}
+.gg svg{width:100%;height:auto;display:block;max-width:230px}
 .track,.arc{fill:none;stroke-width:3.5;stroke-linecap:round}
 .track{stroke:color-mix(in srgb,var(--text) 10%,transparent)}
-.arc{stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .8s var(--ease)}
-.v{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:-6px;font-variant-numeric:tabular-nums}
+.arc{stroke:var(--c);stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset .8s var(--ease)}
+.v{display:block;font-size:clamp(30px,3.2vw,44px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:-6px;font-variant-numeric:tabular-nums}
 .v small{font-size:.45em;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:3px}
-.n{display:block;font-weight:600;margin-top:6px;color:var(--muted);font-size:15px}
-.act{display:flex;align-items:center;gap:12px;padding:16px var(--h);font-weight:600}
-.act i{width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent);flex:none;transition:background .3s,box-shadow .3s}
-.act.on i{background:var(--mark);box-shadow:0 0 0 5px color-mix(in srgb,var(--mark) 22%,transparent),0 0 18px var(--mark)}
-.act small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.n{display:flex;flex-wrap:wrap;gap:0 8px;font-weight:600;margin-top:6px;font-size:15px}
+.n em{font-style:normal;font-weight:500;color:var(--muted)}
+.gg.cam{display:flex;flex-direction:column;justify-content:space-between}
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:230px;width:100%}
+.mat i{aspect-ratio:1.55;display:grid;place-items:center;border-radius:5px;font:600 13px "JetBrains Mono",monospace;font-style:normal;background:color-mix(in srgb,var(--c) var(--v,0%),color-mix(in srgb,var(--text) 7%,transparent));transition:background .6s var(--ease)}
+.leido :is(.v,.mat){animation:leido .5s var(--ease)}
+@keyframes leido{from{opacity:.25}}
+.puertas{font-weight:600;font-size:15px;color:var(--muted)}
+.puertas::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:#46b98c}
+.alarma .puertas{color:var(--text)}.alarma .puertas::before{background:#e5484d}
+.puntos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.6vw,44px);margin-top:clamp(36px,4vw,60px)}
+.puntos>div{border-top:1px solid var(--line);padding:18px 0}
+.puntos dt{font-size:clamp(18px,1.4vw,21px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.puntos dd{color:var(--muted);font-size:15.5px;line-height:1.5;margin-top:8px;text-wrap:pretty}
 .ctrl{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-top:20px}
 .ctrl button{height:44px;font-weight:600;text-decoration:underline 1px color-mix(in srgb,var(--text) 32%,transparent);text-underline-offset:6px;transition:text-decoration-color .25s}
 .ctrl button:hover{text-decoration-color:var(--text)}
 .ctrl button.main{padding:0 20px;border-radius:99px;background:var(--text);color:var(--bg);text-decoration:none}
 .term{border-radius:14px;background:var(--term);--text:var(--term-text);--muted:var(--term-muted);--mark:var(--term-mark);--bg:var(--term-bg);--bg2:var(--term-panel);--line:var(--term-line);border:1px solid var(--line);color:var(--text);padding:16px 18px;font:13.5px/1.6 "JetBrains Mono",monospace;min-height:340px;display:flex;flex-direction:column;overflow:hidden}
 .term header{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-bottom:10px;font-size:12.5px}
-.log{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.log :global(p){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log{flex:1;contain:size;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.log :global(p){white-space:pre-wrap;flex:none}
 .log :global(.w){color:#f2b33d}.log :global(.a){color:var(--mark)}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
+.capo .head{text-align:center}.capo .head p{margin-inline:auto;text-wrap:balance}
 .hood{max-width:1100px;margin-inline:auto}
 .fila2{display:grid;grid-template-columns:minmax(0,620px) minmax(0,620px);justify-content:center;gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(28px,3.5vw,48px)}
 .hood figure,.fila2 figure{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;margin:0}
@@ -239,17 +280,18 @@ figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px
 .arq :global(.en-linea .diagram){width:100%}
 .arq :global(.en-linea .diagram img){max-height:clamp(380px,36vw,540px);width:auto;height:auto}
 /* zoom (UML y GDB) */
-#zoomHood{margin:auto;width:96vw;height:94vh;border:0;border-radius:18px;overflow:auto;padding:20px;transform-origin:var(--ox,50%) var(--oy,50%);background:#fff}
+/* sin panel de fondo: solo la imagen, con la página difuminada detrás */
+#zoomHood{margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;overflow:hidden;padding:0;transform-origin:var(--ox,50%) var(--oy,50%);background:none;cursor:zoom-out}
 #zoomHood[open]{display:flex;align-items:center;justify-content:center;animation:ampliar .55s var(--ease) both}
 #zoomHood[open]::backdrop{animation:velo .45s ease both}
 #zoomHood.saliendo{animation:reducir .4s var(--ease) both}
 #zoomHood.saliendo::backdrop{animation:velo .4s ease reverse both}
-#zoomHood::backdrop{background:rgba(8,9,11,.85)}
-#zoomHood[data-cual="uml"]{background:#13304f}
-#zoomHood img{display:none;max-width:100%;max-height:calc(94vh - 40px);width:auto;height:auto;object-fit:contain;margin:auto}
-#zoomHood[data-cual="uml"] .z-uml{display:block;filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen}
-#zoomHood[data-cual="gdb"] .z-gdb{display:block}
-#zoomHood .cerrar{position:absolute;right:20px;top:20px;z-index:2;background:#0e1013;color:#fff;border-radius:99px;padding:9px 18px;font-weight:600}
+#zoomHood::backdrop{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hoja{display:none;isolation:isolate;overflow:hidden;border-radius:14px;cursor:default;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
+#zoomHood[data-cual="uml"] .h-uml,#zoomHood[data-cual="gdb"] .h-gdb{display:block}
+.hoja img{display:block;max-width:94vw;max-height:88dvh;width:auto;height:auto}
+.h-uml{background:#13304f}.h-uml img{filter:invert(1) hue-rotate(180deg) brightness(1.1);mix-blend-mode:screen}
+#zoomHood .cerrar{position:absolute;right:20px;top:20px;z-index:2;background:var(--text);color:var(--bg);border-radius:99px;padding:9px 18px;font-weight:600}
 @keyframes ampliar{from{opacity:0;transform:scale(.12)}}
 @keyframes reducir{to{opacity:0;transform:scale(.12)}}
 @keyframes velo{from{opacity:0}}
@@ -257,5 +299,6 @@ figcaption small{display:block;font-weight:500;color:var(--muted);font-size:13px
 .hood figure.obs,.fila2 figure.obs{transition:opacity .7s var(--ease),transform .7s var(--ease)}
 :where(.js) .hood figure.obs.in,:where(.js) .fila2 figure.obs.in{opacity:1;transform:none}
 @media(max-width:900px){.lab,.fila2{grid-template-columns:1fr}}
-@media(max-width:560px){.acts{grid-template-columns:1fr}.act,.act:first-child{padding:14px 0}.act+.act{border-left:0;border-top:1px solid var(--line)}.gauges{--h:10px}.v{font-size:22px}.n{font-size:13px}.term{min-height:260px}}
+@media(max-width:1000px){.puntos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gauges{--h:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.gg:nth-child(n){border-left:0}.gg:nth-child(even){border-left:1px solid var(--line)}.v{font-size:28px}.term{min-height:300px;font-size:12px}.puntos{grid-template-columns:1fr}}
 </style>

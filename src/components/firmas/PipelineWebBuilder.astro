@@ -5,6 +5,8 @@ import { imagen } from '../../lib/imagenes';
 import type { Idioma } from '../../lib/idioma';
 import Diagrama from '../Diagrama.astro';
 import FichaDatos from '../FichaDatos.astro';
+import InternosWebBuilder from './InternosWebBuilder.astro';
+import WebsGeneradas from './WebsGeneradas.astro';
 interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
 const { idioma, proyecto: p } = Astro.props;
 
@@ -49,9 +51,11 @@ const poster = async (r: typeof flujo) => (await getImage({ src: imagen(r.imagen
 const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(flujo), poster(esquema), poster(local)]);
 ---
 <div class="wb-hero">
-  <div class="captura"><Image src={imagen(p.imagen)} alt={p.titulo} widths={[720, 1200, 1600]} sizes="(max-width:900px) 92vw, 68vw" loading="eager" /></div>
+  <div class="captura"><Image src={imagen(`proyectos/WebBuilder/portada-${idioma}.png`)} alt={p.titulo} quality={92} widths={[720, 1080, 1460]} sizes="(max-width:900px) 92vw, 68vw" loading="eager" /></div>
   <div class="datos"><FichaDatos idioma={idioma} proyecto={p} /></div>
 </div>
+
+<WebsGeneradas idioma={idioma} />
 
 <section class="block wb">
   <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
@@ -113,6 +117,8 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
     <p class="vdesc">{local.descripcion[idioma]}</p>
   </div>
 </section>
+
+<InternosWebBuilder idioma={idioma} />
 
 <script>
   import { calma } from '../../scripts/util';

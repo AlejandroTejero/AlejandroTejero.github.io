@@ -1,6 +1,7 @@
 ---
 import type proyectos from '../../data/proyectos.json';
 import type { Idioma } from '../../lib/idioma';
+import httpx from '../../data/httpx.json';
 interface Props { idioma: Idioma; proyecto: (typeof proyectos)[number] }
 const { idioma } = Astro.props;
 
@@ -9,7 +10,7 @@ const T = {
     repo: 'Análisis real del repositorio encode/httpx',
     kpis: [
       ['46,7%', 'de los commits son de una sola persona'],
-      ['1 → 2', 'bus factor: personas que reúnen más de la mitad del conocimiento'],
+      ['1 → 2', 'bus factor: personas que reúnen más de la mitad de los commits'],
       ['5/15', 'dependencias con una versión major pendiente'],
       ['4', 'dependencias al día con PyPI'],
     ],
@@ -17,17 +18,22 @@ const T = {
     depsP: 'Versión fijada en el proyecto frente a la última publicada en PyPI.',
     grupos: ['Major', 'Minor', 'Al día'],
     cols: ['Dependencia', 'Fijada', 'Última'],
-    busT: 'El conocimiento estuvo años en una sola persona',
-    busP: 'Evolución mensual del bus factor desde el primer commit.',
-    busSube: 'el bus factor sube a 2', inicio: 'primer commit', hoy: 'hoy',
+    serieT: 'Siete años de httpx, semana a semana', serieP: 'Puse a prueba la herramienta con httpx, una librería de Python muy usada para hacer peticiones web. Cada barra es una semana.',
+    series: [
+      ['Commits', '1.523 commits. La semana con más trabajo, en mayo de 2019, llegó a 53.'],
+      ['Autores activos', 'Han participado 240 personas, pero nunca más de 12 en la misma semana.'],
+      ['Bus factor', 'Hasta julio de 2023, una sola persona reunía más de la mitad de los commits.'],
+    ],
+    semana: 'Semana del', semanas: '4 semanas desde el', uds: ['commits', 'autores', 'bus factor'], ud1: ['commit', 'autor', 'bus factor'], maximo: 'máximo', anio: 'Año',
+    autoresP: 'Dos personas suman el 57 % de los commits. El resto se reparte entre otras 238.',
     autoresT: 'Aportación por autor',
-    autores: [['Autor principal', 46.7], ['Segundo autor', 9.7], ['Resto de autores', 43.6]],
+    autores: [['Autor principal', 46.7], ['Segundo autor', 9.9], ['Resto de autores', 43.3]],
   },
   en: {
     repo: 'Real analysis of the encode/httpx repository',
     kpis: [
       ['46.7%', 'of all commits come from a single person'],
-      ['1 → 2', 'bus factor: people who hold over half of the knowledge'],
+      ['1 → 2', 'bus factor: people who hold over half of the commits'],
       ['5/15', 'dependencies with a pending major version'],
       ['4', 'dependencies up to date with PyPI'],
     ],
@@ -35,11 +41,16 @@ const T = {
     depsP: 'Version pinned in the project versus the latest one on PyPI.',
     grupos: ['Major', 'Minor', 'Up to date'],
     cols: ['Dependency', 'Pinned', 'Latest'],
-    busT: 'Knowledge sat with one person for years',
-    busP: 'Monthly bus factor since the first commit.',
-    busSube: 'bus factor rises to 2', inicio: 'first commit', hoy: 'today',
+    serieT: 'Seven years of httpx, week by week', serieP: 'I put the tool to the test with httpx, a widely used Python library for making web requests. Each bar is one week.',
+    series: [
+      ['Commits', '1,523 commits. The busiest week, in May 2019, reached 53.'],
+      ['Active authors', '240 people have contributed, but never more than 12 in the same week.'],
+      ['Bus factor', 'Until July 2023, a single person held over half of the commits.'],
+    ],
+    semana: 'Week of', semanas: '4 weeks from', uds: ['commits', 'authors', 'bus factor'], ud1: ['commit', 'author', 'bus factor'], maximo: 'maximum', anio: 'Year',
+    autoresP: 'Two people account for 57% of the commits. The rest is spread across another 238.',
     autoresT: 'Share of commits by author',
-    autores: [['Main author', 46.7], ['Second author', 9.7], ['Everyone else', 43.6]],
+    autores: [['Main author', 46.7], ['Second author', 9.9], ['Everyone else', 43.3]],
   },
 }[idioma];
 
@@ -49,6 +60,13 @@ const minor = ['mkdocs-material', 'build', 'coverage', 'ruff', 'trio', 'uvicorn'
 const aldia = ['mkdocs', 'mkautodoc', 'trio-typing', 'trustme'];
 const grupos = [[T.grupos[0], 'maj', major.map((d) => d[0])], [T.grupos[1], 'min', minor], [T.grupos[2], 'ok', aldia]] as const;
 const colores = ['var(--mark)', 'color-mix(in srgb,var(--text) 45%,transparent)', 'color-mix(in srgb,var(--text) 18%,transparent)'];
+// Resumen por años: la tabla que leen los lectores de pantalla en lugar de la gráfica
+const base = Date.parse(httpx.inicio);
+const anios = new Map<number, [number, number]>();
+httpx.commits.forEach((c, i) => {
+  const a = new Date(base + i * 6048e5).getUTCFullYear(), [x, y] = anios.get(a) ?? [0, 0];
+  anios.set(a, [x + c, Math.max(y, httpx.autores[i])]);
+});
 const coma = (n: number) => (idioma === 'es' ? String(n).replace('.', ',') : String(n));
 ---
 <section class="ra">
@@ -56,22 +74,33 @@ const coma = (n: number) => (idioma === 'es' ? String(n).replace('.', ',') : Str
   <div class="kpis">{T.kpis.map(([n, d]) => <div class="kpi"><b>{n}</b><span>{d}</span></div>)}</div>
 </section>
 
+<section class="block serie">
+  <div class="head obs"><h2>{T.serieT}</h2><p>{T.serieP}</p></div>
+  <div class="pest" role="group" aria-label={T.serieT}>
+    {T.series.map(([n], i) => <button type="button" class:list={{ on: i === 0 }} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+  </div>
+  <div class="lecturas">{T.series.map(([, p], i) => <p class:list={{ on: i === 0 }}>{p}</p>)}</div>
+  <div class="graf">
+    <svg id="raSerie" role="img" tabindex="0" aria-label={T.serieT} data-d={JSON.stringify(httpx)} data-tx={JSON.stringify({ semana: T.semana, semanas: T.semanas, uds: T.uds, ud1: T.ud1, maximo: T.maximo })}></svg>
+    <div class="globo" id="raGlobo" role="status"></div>
+  </div>
+  <table class="sr"><thead><tr><th>{T.anio}</th><th>{T.series[0][0]}</th><th>{T.series[1][0]} ({T.maximo})</th></tr></thead><tbody>{[...anios].map(([a, [c, m]]) => <tr><td>{a}</td><td>{c}</td><td>{m}</td></tr>)}</tbody></table>
+</section>
+
 <section class="block informe">
   <div class="cols">
     <div>
       <h3>{T.depsT}</h3><p class="sub">{T.depsP}</p>
       <div class="deps">{grupos.map(([n, c, l]) => <div class={`dg ${c}`}><span>{n} · {l.length}</span><p>{l.join(', ')}</p></div>)}</div>
-      <div class="scroll">
-        <table>
-          <thead><tr>{T.cols.map((c) => <th>{c}</th>)}</tr></thead>
-          <tbody>{major.map(([n, a, b]) => <tr><td>{n}</td><td>{a}</td><td class="jump">{b}</td></tr>)}</tbody>
-        </table>
-      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr>{T.cols.map((c) => <th>{c}</th>)}</tr></thead>
+        <tbody>{major.map(([n, a, b]) => <tr><td>{n}</td><td>{a}</td><td class="jump">{b}</td></tr>)}</tbody>
+      </table>
     </div>
     <div>
-      <h3>{T.busT}</h3><p class="sub">{T.busP}</p>
-      <svg id="raBus" role="img" aria-label={`${T.busT}: 1 → 2`} data-tx={JSON.stringify({ sube: T.busSube, inicio: T.inicio, hoy: T.hoy })}></svg>
-      <h3 class="small">{T.autoresT}</h3>
+      <h3>{T.autoresT}</h3><p class="sub">{T.autoresP}</p>
       <div class="share" id="raShare">
         {T.autores.map(([n, v], i) => <div><span>{n}</span><s style={`--c:${colores[i]};--w:${v}%`}></s><b>{coma(v as number)}%</b></div>)}
       </div>
@@ -80,22 +109,67 @@ const coma = (n: number) => (idioma === 'es' ? String(n).replace('.', ',') : Str
 </section>
 
 <script>
-  const svg = document.querySelector<SVGSVGElement>('#raBus')!;
-  const tx = JSON.parse(svg.dataset.tx!);
-  const salto = 0.63; // el bus factor pasa de 1 a 2 hacia el 63 % de la historia del repositorio
+  const svg = document.querySelector<SVGSVGElement>('#raSerie')!;
+  const globo = document.querySelector<HTMLElement>('#raGlobo')!;
+  const D = JSON.parse(svg.dataset.d!), tx = JSON.parse(svg.dataset.tx!);
+  const pest = [...document.querySelectorAll<HTMLElement>('.serie .pest button')];
+  const lecturas = [...document.querySelectorAll<HTMLElement>('.serie .lecturas p')];
+  const SEM = 6048e5, t0 = Date.parse(D.inicio), total = D.commits.length;
+  const corte = Math.round((Date.parse(D.busSube) - t0) / SEM); // semana en la que el bus factor pasa de 1 a 2
+  const lengua = document.documentElement.lang;
+  const fecha = (i: number) => new Date(t0 + i * SEM).toLocaleDateString(lengua, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const L = 34, R = 6, T = 14, B = 26;
+  let modo = 0, marca = -1, barras: number[] = [], paso = 1, W = 0, H = 0;
+
+  const x = (i: number) => L + (i / total) * (W - L - R);
   const dibujar = () => {
-    const W = svg.clientWidth, H = svg.clientHeight, L = 34, B = 26, T = 22, R = 10;
-    const x = (f: number) => L + f * (W - L - R), y = (v: number) => T + (1 - v / 2.2) * (H - T - B);
-    const camino = `M${x(0)} ${y(1)} H${x(salto)} V${y(2)} H${x(1)}`;
-    const etiquetaFin = x(salto) + 10 + tx.sube.length * 7 > W;
-    svg.innerHTML = [0, 1, 2].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')
-      + `<path d="${camino} V${y(0)} H${x(0)}Z" class="area"/><path d="${camino}" class="line"/>`
-      + `<circle cx="${x(salto)}" cy="${y(2)}" r="6" class="dot"/>`
-      + `<text x="${etiquetaFin ? x(salto) - 10 : x(salto) + 10}" y="${y(2) - 10}" text-anchor="${etiquetaFin ? 'end' : 'start'}" class="lbl"></text>`
-      + `<text x="${x(0)}" y="${H - 6}"></text><text x="${x(1)}" y="${H - 6}" text-anchor="end"></text>`;
-    const t = svg.querySelectorAll('text');
-    t[3].textContent = tx.sube; t[4].textContent = tx.inicio; t[5].textContent = tx.hoy;
+    W = svg.clientWidth; H = svg.clientHeight;
+    // en pantallas estrechas no cabe una barra por semana: se agrupan de cuatro en cuatro
+    paso = (W - L - R) / total >= 2.6 ? 1 : 4;
+    const serie: number[] = modo === 0 ? D.commits : modo === 1 ? D.autores : D.commits.map((_: number, i: number) => (i < corte ? 1 : 2));
+    barras = [];
+    for (let i = 0; i < total; i += paso) {
+      const tramo = serie.slice(i, i + paso);
+      barras.push(modo === 0 ? tramo.reduce((a, b) => a + b, 0) : Math.max(...tramo));
+    }
+    const max = modo === 2 ? 2 : Math.max(...barras), salto = modo === 2 ? 1 : max > 80 ? 40 : max > 30 ? 20 : max > 12 ? 5 : 4;
+    const techo = Math.ceil(max / salto) * salto, y = (v: number) => T + (1 - v / techo) * (H - T - B);
+    let h = '';
+    for (let v = 0; v <= techo; v += salto) h += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    for (let a = 2020; a <= 2026; a++) { const px = x((Date.UTC(a, 0, 1) - t0) / SEM); if (W > 600 || a % 2 === 0) h += `<text x="${px}" y="${H - 6}" text-anchor="${a === 2026 ? 'end' : 'middle'}">${a}</text>`; }
+    if (modo === 2) h += `<path class="linea" pathLength="1" d="M${x(0)} ${y(1)} H${x(corte)} V${y(2)} H${x(total)}"/>`;
+    else {
+      const an = Math.max(1, x(paso) - x(0) - (paso === 1 ? 1 : 2));
+      h += barras.map((v, i) => (v ? `<rect class="b" x="${x(i * paso)}" y="${y(v)}" width="${an}" height="${y(0) - y(v)}" rx="${Math.min(1.5, an / 3)}"/>` : '')).join('');
+    }
+    svg.innerHTML = h + `<line class="guia" y1="${T}" y2="${H - B}"/>`;
+    marca = -1; globo.classList.remove('on');
   };
+  const señalar = (k: number) => {
+    marca = Math.max(0, Math.min(barras.length - 1, k));
+    const px = x((marca + 0.5) * paso), guia = svg.querySelector('.guia')!, v = barras[marca];
+    guia.setAttribute('x1', String(px)); guia.setAttribute('x2', String(px)); guia.classList.add('on');
+    const u = (v === 1 ? tx.ud1 : tx.uds)[modo];
+    globo.innerHTML = '<b></b><span></span>';
+    globo.firstElementChild!.textContent = modo === 2 ? `${u} ${v}` : `${v} ${u}${modo === 1 && paso > 1 ? ` (${tx.maximo})` : ''}`;
+    globo.lastElementChild!.textContent = `${paso > 1 ? tx.semanas : tx.semana} ${fecha(marca * paso)}`;
+    globo.style.left = `${Math.max(86, Math.min(W - 86, px))}px`;
+    globo.classList.add('on');
+  };
+  const quitar = () => { marca = -1; svg.querySelector('.guia')?.classList.remove('on'); globo.classList.remove('on'); };
+  svg.addEventListener('pointermove', (e) => señalar(Math.floor(((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R)) * barras.length)));
+  svg.addEventListener('pointerleave', quitar);
+  svg.addEventListener('blur', quitar);
+  svg.addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); señalar(marca < 0 ? (d > 0 ? 0 : barras.length - 1) : marca + d); }
+  });
+  pest.forEach((b, i) => b.addEventListener('click', () => {
+    modo = i;
+    pest.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-pressed', String(i === j)); });
+    lecturas.forEach((x, j) => x.classList.toggle('on', i === j));
+    dibujar();
+  }));
   new ResizeObserver(dibujar).observe(svg);
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { document.querySelector('#raShare')!.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 })
     .observe(document.querySelector('#raShare')!);
@@ -111,7 +185,6 @@ const coma = (n: number) => (idioma === 'es' ? String(n).replace('.', ',') : Str
 .kpi span{display:block;color:var(--muted);margin-top:10px;font-size:15px;line-height:1.35}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
 h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.025em;line-height:1.2}
-h3.small{font-size:18px;margin-top:30px}
 .sub{color:var(--muted);font-size:15px;margin:6px 0 18px}
 .deps{display:grid;gap:10px}
 .dg{display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;align-items:baseline}
@@ -119,23 +192,38 @@ h3.small{font-size:18px;margin-top:30px}
 .dg>span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--p)}
 .dg p{font-size:15px}
 .maj{--p:#e5484d}.min{--p:#e09a1a}.ok{--p:#30a46c}
-.scroll{overflow-x:auto;margin-top:22px}
+.scroll{overflow-x:auto;grid-area:1/2/3/3;align-self:center}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--text);padding:8px 6px}
 td{padding:10px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 td:first-child{font-weight:600}
 .jump{color:#e5484d;font-weight:700}
-#raBus{width:100%;height:250px;display:block;overflow:visible}
-#raBus :global(.grid){stroke:var(--line)}
-#raBus :global(text){font-size:12px;fill:var(--muted)}
-#raBus :global(.lbl){font-size:13px;font-weight:600;fill:var(--text)}
-#raBus :global(.area){fill:color-mix(in srgb,var(--mark) 8%,transparent)}
-#raBus :global(.line){fill:none;stroke:var(--mark);stroke-width:3}
-#raBus :global(.dot){fill:var(--mark)}
-.share div{display:grid;grid-template-columns:130px minmax(0,1fr) 64px;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.serie .head p{text-wrap:balance}
+.pest{display:flex;gap:clamp(18px,2.4vw,34px);border-bottom:1px solid var(--line)}
+.pest button{position:relative;padding:10px 0 14px;font-size:clamp(16px,1.3vw,19px);font-weight:600;letter-spacing:-.02em;opacity:.55;transition:opacity .3s}
+.pest button:hover,.pest .on{opacity:1}
+.pest button::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--text);scale:0 1;transform-origin:left;transition:scale .5s var(--ease)}
+.pest .on::after{scale:1}
+.lecturas{display:grid;margin:20px 0 14px}
+.lecturas p{grid-area:1/1;opacity:0;font-size:clamp(17px,1.4vw,20px);letter-spacing:-.01em;line-height:1.4;transition:opacity .3s;text-wrap:pretty}
+.lecturas .on{opacity:1}
+.graf{position:relative}
+#raSerie{width:100%;height:clamp(220px,24vw,340px);display:block;overflow:visible;touch-action:pan-y;border-radius:6px}
+#raSerie :global(.grid){stroke:var(--line)}
+#raSerie :global(text){font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+#raSerie :global(.b){fill:var(--mark)}
+#raSerie :global(.linea){fill:none;stroke:var(--mark);stroke-width:2;stroke-dasharray:1;animation:trazo 1.1s var(--ease)}
+@keyframes trazo{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#raSerie :global(.guia){stroke:var(--text);stroke-width:1;opacity:0}
+#raSerie :global(.guia.on){opacity:.5}
+.globo{position:absolute;top:100%;margin-top:8px;translate:-50% 0;padding:8px 12px;border-radius:9px;background:var(--text);color:var(--bg);font-size:13px;line-height:1.35;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.globo.on{opacity:1}
+.globo :global(b){display:block;font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.share div{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:10px;align-items:center;margin-top:10px;font-size:14px}
 .share s{display:block;height:22px;border-radius:4px;background:var(--c);width:0;transition:width 1.1s var(--ease)}
 .share.in s{width:var(--w)}
 .share b{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.cols{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.scroll{grid-area:auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){.share s{width:var(--w)}}
 </style>

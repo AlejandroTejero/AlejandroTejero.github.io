@@ -51,8 +51,8 @@
       "landing": "https://alejandrotejero.github.io/WebBuilder-landing/",
       "memoria": "https://github.com/AlejandroTejero/MemoriaTFG-WebBuilder"
     },
-    "imagen": "proyectos/WebBuilder/WebBuilder.png",
-    "tarjeta": "proyectos/WebBuilder/WebBuilder.png",
+    "imagen": "proyectos/WebBuilder/portada-es.png",
+    "tarjeta": "proyectos/WebBuilder/tarjeta.png",
     "diagrama": "diagramas/webbuilder_diagram.png",
     "resultados": [
       {
@@ -121,8 +121,8 @@
       "en": "Social videogame catalog and ranking with external APIs - Highest honors"
     },
     "descripcion": {
-      "es": "Aplicación web integrada con la API de RAWG para descubrir, valorar y comparar videojuegos agregados desde distintas fuentes (XML + APIs REST). Incluye sistema de reviews, likes/dislikes, rankings dinámicos, búsqueda avanzada y carga dinámica de comentarios con HTMX.",
-      "en": "Web application integrated with the RAWG API to discover, rate and compare videogames aggregated from different sources (XML + REST APIs). Includes a review system, likes/dislikes, dynamic rankings, advanced search and HTMX-powered dynamic comment loading."
+      "es": "Aplicación web que reúne en un solo catálogo videojuegos de tres fuentes: un XML y las APIs de FreeToGame y MMOBomb. Los usuarios puntúan, comentan y siguen los juegos, y el ranking se ordena por la nota media. Incluye filtro por fuente, votos en los comentarios, descarga en JSON y comentarios que se actualizan solos con HTMX.",
+      "en": "Web application that brings videogames from three sources into a single catalog: an XML file and the FreeToGame and MMOBomb APIs. Users rate, comment on and follow games, and the ranking is sorted by average score. It includes filtering by source, votes on comments, JSON download and comments that refresh themselves with HTMX."
     },
     "tecnologias": [
       "Django",
@@ -140,7 +140,7 @@
       "github": "https://github.com/AlejandroTejero/GameRank"
     },
     "imagen": "proyectos/GameRank/portada.png",
-    "tarjeta": "proyectos/GameRank/listajuegos.png",
+    "tarjeta": "proyectos/GameRank/tarjeta.png",
     "diagrama": "diagramas/gamerank_diagram.png",
     "resultados": [],
     "youtube": [
@@ -183,12 +183,12 @@
     },
     "titulo": "Invernadero IoT",
     "resumen": {
-      "es": "Simulador de invernadero automatizado con sensores y actuadores en C++, mi primer proyecto grande de la carrera",
-      "en": "Automated greenhouse simulator with sensors and actuators in C++, my first major project in the degree"
+      "es": "Simulador de invernadero en C++ con sensores, cámaras y alarma, mi primer proyecto grande de la carrera",
+      "en": "Greenhouse simulator in C++ with sensors, cameras and an alarm, my first major project in the degree"
     },
     "descripcion": {
-      "es": "Sistema orientado a objetos que simula un invernadero automatizado: sensores de temperatura, humedad y luz, actuadores, sistema de usuarios con login y persistencia de datos en ficheros. Interfaz por terminal, proyecto documentado con Doxygen.",
-      "en": "Object-oriented system simulating an automated greenhouse: temperature, humidity and light sensors, actuators, a user login system and file-based data persistence. Terminal interface, documented with Doxygen."
+      "es": "Programa orientado a objetos que simula el control de un invernadero: sensores de aire, temperatura, humedad e iluminación, cámaras RGB y térmica, alarma con bloqueo de puertas y gestión de usuarios y administradores. Los usuarios se guardan en texto y las lecturas en un fichero binario. Interfaz por terminal, documentado con Doxygen.",
+      "en": "Object-oriented program that simulates the control of a greenhouse: air, temperature, humidity and light sensors, RGB and thermal cameras, an alarm that locks the doors, and user and administrator management. Users are saved as text and readings in a binary file. Terminal interface, documented with Doxygen."
     },
     "tecnologias": [
       "C++",
@@ -251,7 +251,7 @@
       "fondo": "#040a0e",
       "texto": "#d9f6fb",
       "suave": "#7fb3bd",
-      "acento": "#22d3ee",
+      "acento": "#cc8659",
       "panel": "#0a1820",
       "linea": "rgba(34,211,238,.2)",
       "degradado": "linear-gradient(160deg,#0f4a57 0%,#061a20 100%)"
@@ -260,7 +260,7 @@
       "fondo": "#d3f3fa",
       "texto": "#08303a",
       "suave": "#3d6a76",
-      "acento": "#0b6b82",
+      "acento": "#92502a",
       "panel": "#e7f9fd",
       "linea": "rgba(11,107,130,.18)",
       "degradado": "linear-gradient(160deg,#b3e8f4 0%,#e4f8fc 100%)"
@@ -271,8 +271,8 @@
       "en": "Turn-based tactical combat simulator, client-server built in Python with sockets"
     },
     "descripcion": {
-      "es": "Juego de estrategia por turnos en Python con arquitectura cliente-servidor sobre sockets TCP. El servidor gestiona el lobby de emparejamiento, múltiples partidas simultaneas, varios oponentes multihilo y el ranking de jugadores.",
-      "en": "Turn-based strategy game in Python with a client-server architecture over TCP sockets. The server manages the matchmaking lobby, several simultaneous matches, multithreaded opponents and the player ranking."
+      "es": "Juego de estrategia por turnos en Python con arquitectura cliente-servidor sobre sockets TCP. El servidor empareja a los jugadores, lleva varias partidas a la vez con hilos y guarda el ranking. Cada cliente guarda su propio tablero y calcula el daño que recibe.",
+      "en": "Turn-based strategy game in Python with a client-server architecture over TCP sockets. The server pairs up players, runs several matches at once with threads and stores the ranking. Each client keeps its own board and works out the damage it takes."
     },
     "tecnologias": [
       "Python",
@@ -311,8 +311,8 @@
           "en": "The Sniper's shot"
         },
         "descripcion": {
-          "es": "Acción elegida y resuelta por el servidor: el Médico rival es alcanzado y eliminado.",
-          "en": "Action chosen and resolved by the server: the rival Medic is hit and eliminated."
+          "es": "El disparo viaja por el servidor y lo resuelve el cliente rival: su Médico es alcanzado y eliminado.",
+          "en": "The shot travels through the server and the rival client resolves it: its Medic is hit and eliminated."
         },
         "imagen": "proyectos/TacticalBattle/paso1.png",
         "video": null

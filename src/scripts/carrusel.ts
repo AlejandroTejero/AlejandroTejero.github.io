@@ -26,6 +26,10 @@ function iniciar(raiz: HTMLElement) {
   const proyectos = Number(fichas[fichas.length - 1].dataset.p) + 1;
   const paso = 360 / n;
   const k = Math.PI / 180;
+  // cuánto más grandes se dibujan las fichas para que salgan nítidas. Con más, las de los lados pierden líneas finas
+  const DIBUJO = devicePixelRatio >= 1.5 ? 2 : 2.4;
+  raiz.style.setProperty('--dibujo', String(DIBUJO));
+  const LADO = Math.cos(paso * k); // coseno de la ficha vecina a la de delante
 
   let R = 300;            // radio del anillo en px
   let rot = calma ? 0 : 110; // giro actual (grados); arranca girado y entra rodando
@@ -43,7 +47,7 @@ function iniciar(raiz: HTMLElement) {
 
   /* Medidas: dependen del ancho de la ficha, que cambia con la pantalla */
   const medir = () => {
-    const w = fichas[0].offsetWidth;
+    const w = fichas[0].offsetWidth / DIBUJO;
     if (!w) return;
     R = (w / 2) / Math.tan(Math.PI / n) * 1.05;
     escena.style.perspective = `${R * 3.4}px`;
@@ -82,7 +86,9 @@ function iniciar(raiz: HTMLElement) {
       const c = Math.cos(a * k);
       const q = ((c + 1) / 2) ** 1.6;
       const f = fichas[i];
-      f.style.transform = `rotateY(${a}deg) translateZ(${R}px)`;
+      // la de delante crece un poco, y solo cuando llega al centro
+      const centro = Math.max(0, (c - LADO) / (1 - LADO));
+      f.style.transform = `rotateY(${a}deg) translateZ(${R}px) scale(${(1 + 0.07 * centro * centro) / DIBUJO})`;
       f.style.opacity = String(0.16 + 0.84 * q);
       f.style.filter = c < 0 ? `brightness(${0.55 + 0.45 * (c + 1)})` : '';
       f.style.pointerEvents = c < 0.1 ? 'none' : '';

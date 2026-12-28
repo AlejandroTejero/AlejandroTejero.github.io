@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../../lib/imagenes';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+
+const T = {
+  es: {
+    titulo: 'Tres fuentes, un solo catálogo',
+    intro: 'Cada una entrega los juegos a su manera. GameRank los traduce al mismo modelo y recuerda de dónde viene cada uno.',
+    juegos: 'juegos', api: 'API REST, JSON', llega: 'Lo que llega', guarda: 'Lo que se guarda',
+    nota: 'Juegos y cantidades de la base de datos del proyecto.',
+    campos: ['Título', 'Género', 'Plataforma', 'Lanzamiento', 'Ficha original', 'Identificador'],
+    dentro: 'Dentro de cada juego', alt: 'Ficha de un juego en GameRank, con la nota media, la valoración y los comentarios',
+    puntos: [
+      ['Una nota por persona', 'Del 1 al 5. Si cambias de idea, tu nota anterior se sustituye y la media se recalcula.'],
+      ['Comentarios que se votan', 'Con me gusta o no me gusta. Pulsar otra vez retira el voto, y pulsar el contrario lo cambia.'],
+      ['Siempre al día', 'En la vista dinámica, HTMX refresca los comentarios cada 30 segundos sin recargar la página.'],
+      ['Tuyos para llevar', 'Se pueden seguir los juegos y descargar los datos de cada uno en JSON.'],
+    ],
+  },
+  en: {
+    titulo: 'Three sources, one catalog',
+    intro: 'Each one delivers its games in its own way. GameRank translates them into a single model and remembers where each came from.',
+    juegos: 'games', api: 'REST API, JSON', llega: 'What comes in', guarda: 'What gets stored',
+    nota: 'Games and totals from the project database.',
+    campos: ['Title', 'Genre', 'Platform', 'Released', 'Original page', 'Identifier'],
+    dentro: 'Inside each game', alt: 'A game page in GameRank, with the average score, the user rating and the comments',
+    puntos: [
+      ['One score per person', 'From 1 to 5. Change your mind and your previous score is replaced and the average recalculated.'],
+      ['Comments you can vote on', 'Like or dislike. Pressing again removes the vote, and pressing the other one switches it.'],
+      ['Always up to date', 'In the dynamic view, HTMX refreshes the comments every 30 seconds without reloading the page.'],
+      ['Yours to take', 'Games can be followed, and the data for each one downloaded as JSON.'],
+    ],
+  },
+}[idioma];
+
+// Un juego real de cada fuente, con los nombres de campo que lee manageData.py
+const fuentes = [
+  { n: 'XML', d: 'listado1.xml', c: 77, pre: 'LIS1', id: 345, t: 'Forge of Empires', g: 'Strategy', p: 'Web Browser', f: '2012-04-17', u: 'freetogame.com/forge-of-empires', k: 'freetogame_profile_url' },
+  { n: 'FreeToGame', c: 360, pre: 'FTP', id: 540, t: 'Overwatch', g: 'Shooter', p: 'PC (Windows)', f: '2022-10-04', u: 'freetogame.com/overwatch', k: 'freetogame_profile_url' },
+  { n: 'MMOBomb', c: 37, pre: 'MMO', id: 1170, t: 'THE FINALS', g: 'Shooter', p: 'PC (Windows)', f: '2023-12-07', u: 'mmobomb.com/the-finals', k: 'profile_url' },
+];
+const crudo = (f: (typeof fuentes)[number]) => {
+  const pares: [string, string | number][] = [['id', f.id], ['title', f.t], ['genre', f.g], ['platform', f.p], ['release_date', f.f], [f.k, f.u]];
+  return f.n === 'XML'
+    ? ['<game>', ...pares.map(([k, v]) => `  <${k}>${v}</${k}>`), '</game>'].join('\n')
+    : ['{', ...pares.map(([k, v], i) => `  "${k}": ${typeof v === 'number' ? v : `"${v}"`}${i < pares.length - 1 ? ',' : ''}`), '}'].join('\n');
+};
+---
+<section class="block fg">
+  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="caja obs">
+    <div class="fuentes" role="group" aria-label={T.titulo}>
+      {fuentes.map((f, i) => (
+        <button type="button" class:list={{ on: i === 0 }} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <b>{f.n}</b><small>{f.d ?? T.api}</small><span>{f.c} {T.juegos}</span>
+        </button>
+      ))}
+    </div>
+    <div class="paso">
+      {fuentes.map((f, i) => (
+        <div class:list={['par', { on: i === 0 }]}>
+          <div class="llega"><h3>{T.llega}</h3><pre tabindex="0">{crudo(f)}</pre></div>
+          <div class="guarda"><h3>{T.guarda}</h3>
+            <dl>{[f.t, f.g, f.p, f.f, f.u, `${f.pre}-${f.id}`].map((v, j) => <div class:list={{ clave: j === 5 }}><dt>{T.campos[j]}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="nota">{T.nota}</p>
+  </div>
+
+  <div class="dentro obs">
+    <div class="captura"><Image src={imagen('proyectos/GameRank/detalle-juego.png')} alt={T.alt} widths={[640, 960, 1592]} sizes="(max-width:900px) 92vw, 44vw" /></div>
+    <div>
+      <h2 class="sub">{T.dentro}</h2>
+      <dl class="puntos">{T.puntos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    </div>
+  </div>
+</section>
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('.fg .fuentes button')];
+  const pares = [...document.querySelectorAll<HTMLElement>('.fg .par')];
+  botones.forEach((b, i) => b.addEventListener('click', () => {
+    botones.forEach((x, j) => { x.classList.toggle('on', i === j); x.setAttribute('aria-pressed', String(i === j)); });
+    pares.forEach((x, j) => x.classList.toggle('on', i === j));
+  }));
+</script>
+<style>
+.head p{text-wrap:balance}
+.fuentes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.fuentes button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;text-align:left;padding:16px 4px 18px;opacity:.55;transition:opacity .3s}
+.fuentes button+button{margin-left:clamp(14px,2vw,30px)}
+.fuentes button:hover,.fuentes .on{opacity:1}
+.fuentes button::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--text);scale:0 1;transform-origin:left;transition:scale .5s var(--ease)}
+.fuentes .on::after{scale:1}
+.fuentes b{font-size:clamp(18px,1.6vw,23px);font-weight:600;letter-spacing:-.03em}
+.fuentes small{grid-row:2;font-size:14px;color:var(--muted)}
+.fuentes span{font-size:15px;font-variant-numeric:tabular-nums}
+.paso{display:grid;margin-top:28px}
+.par{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);visibility:hidden;opacity:0;translate:0 10px;transition:opacity .25s,translate .25s,visibility 0s .25s}
+.par.on{visibility:visible;opacity:1;translate:0 0;transition:opacity .5s .15s var(--ease),translate .5s .15s var(--ease)}
+h3{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-bottom:10px}
+pre{font:14px/1.75 "JetBrains Mono",monospace;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow-x:auto}
+.guarda dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.guarda dt{color:var(--muted)}.guarda dd{overflow-wrap:anywhere}
+.guarda .clave{border:0}.guarda .clave dd{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--mark)}
+.nota{font-size:13px;color:var(--muted);margin-top:18px}
+.dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,76px);align-items:center;margin-top:clamp(64px,8vw,116px)}
+.captura{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}.captura img{width:100%;height:auto}
+.sub{font-size:clamp(28px,2.8vw,42px);letter-spacing:-.05em;line-height:1.05;margin-bottom:18px}
+.puntos>div{padding:14px 0;border-top:1px solid var(--line)}
+.puntos dt{font-weight:600;font-size:17px;letter-spacing:-.02em}
+.puntos dd{color:var(--muted);font-size:15.5px;line-height:1.5;margin-top:3px;text-wrap:pretty}
+:where(.js) :is(.caja,.dentro).obs{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+:is(.caja,.dentro).obs.in{opacity:1;translate:0 0}
+@media(max-width:900px){.par,.dentro{grid-template-columns:minmax(0,1fr)}
+ .fuentes button{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px 0 14px}.fuentes small{display:none}.fuentes b{font-size:16px}.fuentes span{font-size:13.5px;color:var(--muted)}
+ pre{font-size:12.5px;padding:16px}.guarda dl>div{grid-template-columns:112px minmax(0,1fr)}}
+</style>

@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../../lib/imagenes';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+
+// Casos y cifras de la memoria del TFG (capítulo de experimentos y validación)
+const T = {
+  es: {
+    titulo: 'Una URL entra, una web sale',
+    intro: 'Tres webs que generó WebBuilder. En cada una, el usuario solo puso la dirección de la API y unas frases.',
+    api: 'API', pidio: 'Lo que se pidió', salio: 'Lo que salió',
+    casos: [
+      ['Carta de cócteles', '«Genera una web de recetas de cócteles con una estética elegante y clara. Muestra todos los cócteles en una cuadrícula visual…»', 'Catálogo paginado: 27 archivos, 3 páginas y 8 llamadas al LLM.'],
+      ['Panel de criptomonedas', '«Quiero un dashboard con tema oscuro […]. Botones y elementos activos en violeta. Hazlo sin imágenes, todo datos…»', 'Dashboard de 100 monedas con métricas, tendencia y ranking.'],
+      ['Personajes de una serie', '«Muestra todos los personajes en una cuadrícula con su foto, nombre, especie y estado. Cada personaje debe tener su propia página…»', 'Catálogo con el estado en colores y una ficha por personaje.'],
+    ],
+    cifras: 'En sus pruebas analizó 67 APIs y generó 61 webs, con una media de 7,5 llamadas al LLM por web.',
+  },
+  en: {
+    titulo: 'A URL goes in, a website comes out',
+    intro: 'Three websites WebBuilder generated. For each one, the user only gave the API address and a few sentences.',
+    api: 'API', pidio: 'The request', salio: 'The result',
+    casos: [
+      ['Cocktail menu', '“Generate a cocktail recipe website with an elegant, clear look. Show every cocktail in a visual grid…”', 'Paginated catalog: 27 files, 3 pages and 8 LLM calls.'],
+      ['Crypto dashboard', '“I want a dashboard with a dark theme […]. Buttons and active elements in violet. No images, just data…”', 'Dashboard for 100 coins with metrics, trend and ranking.'],
+      ['TV show characters', '“Show every character in a grid with their photo, name, species and status. Each character must have their own page…”', 'Catalog with color-coded status and a page per character.'],
+    ],
+    cifras: 'During testing it analyzed 67 APIs and generated 61 websites, averaging 7.5 LLM calls per site.',
+  },
+}[idioma];
+const webs = [
+  ['web-cocteles', 'thecocktaildb.com/api'],
+  ['web-criptomonedas', 'api.coinlore.net/api/tickers'],
+  ['web-personajes', 'rickandmortyapi.com/api/character'],
+];
+---
+<section class="block gen">
+  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="caja obs">
+    <div class="casos">
+      {T.casos.map(([nombre, pidio, salio], i) => (
+        <div class:list={['caso', { on: i === 0 }]}>
+          <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`caso-${i}`}><b>{nombre}</b><small>{webs[i][1]}</small></button>
+          <div class="mas" id={`caso-${i}`}><dl>
+            <dt>{T.pidio}</dt><dd>{pidio}</dd>
+            <dt>{T.salio}</dt><dd>{salio}</dd>
+          </dl></div>
+        </div>
+      ))}
+      <p class="cifras">{T.cifras}</p>
+    </div>
+    <div class="ventana">
+      <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>{webs[0][1]}</span></div>
+      <div class="pantalla">
+        {webs.map(([img], i) => <Image class={i ? '' : 'on'} src={imagen(`proyectos/WebBuilder/${img}.png`)} alt={T.casos[i][0]} widths={[640, 1000, 1300]} sizes="(max-width:900px) 92vw, 60vw" />)}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const casos = [...document.querySelectorAll<HTMLElement>('.gen .caso')];
+  const imagenes = [...document.querySelectorAll<HTMLElement>('.gen .pantalla img')];
+  const direccion = document.querySelector<HTMLElement>('.gen .barra span')!;
+  casos.forEach((caso, i) => caso.querySelector('button')!.addEventListener('click', () => {
+    casos.forEach((c, j) => { c.classList.toggle('on', i === j); c.querySelector('button')!.setAttribute('aria-expanded', String(i === j)); });
+    imagenes.forEach((m, j) => m.classList.toggle('on', i === j));
+    direccion.textContent = caso.querySelector('small')!.textContent;
+  }));
+</script>
+<style>
+.head{text-align:center}.head p{margin-inline:auto;text-wrap:balance}
+.caja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,3.4vw,56px);align-items:center;max-width:1240px;margin-inline:auto}
+.caso{border-top:1px solid var(--line)}.caso:nth-last-child(2){border-bottom:1px solid var(--line)}
+.caso button{display:block;width:100%;text-align:left;padding:18px 0;opacity:.55;transition:opacity .3s}
+.caso button:hover,.caso.on button{opacity:1}
+.caso b{display:block;font-size:clamp(19px,1.5vw,23px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.caso small{font:13px "JetBrains Mono",monospace;color:var(--muted)}
+.mas{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s .5s}
+.on .mas{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--ease)}
+dl{overflow:hidden;min-height:0}
+dt{font-size:13px;color:var(--muted)}
+dd{text-wrap:pretty;font-size:15.5px;line-height:1.45;margin:2px 0 14px}
+.ventana{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
+.barra{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.barra i{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent)}
+.barra span{margin-left:10px;font-size:13px;color:var(--muted)}
+.pantalla{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:inset(0 0 100% 0);transition:clip-path 0s .7s}
+.pantalla img.on{z-index:1;clip-path:inset(0);transition:clip-path .7s var(--ease)}
+.cifras{color:var(--muted);font-size:15px;line-height:1.5;margin-top:22px;text-wrap:pretty}
+:where(.js) .caja.obs{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.caja.obs.in{opacity:1;translate:0 0}
+@media(max-width:900px){.head{text-align:left}.caja{grid-template-columns:minmax(0,1fr)}.ventana{order:-1}}
+</style>

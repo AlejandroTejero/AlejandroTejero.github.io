@@ -1,0 +1,291 @@
+---
+import type { Idioma } from '../../lib/idioma';
+import { COLS } from '../../scripts/tactical';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+
+const T = {
+  es: {
+    titulo: 'Ahora juega tú', intro: 'Las reglas del original, contra la máquina. Ganas si eliminas a su Artillero y a su Francotirador.',
+    tuyo: 'Tu tablero', rival: 'Tablero rival', red: 'Lo que viaja por la red', azar: 'Colocar al azar', otra: 'Empezar de nuevo',
+    pasos: [
+      ['Coloca tu equipo', 'Pulsa cuatro casillas de tu tablero, una por unidad. El rival no las ve.'],
+      ['Elige una unidad', 'En tu turno, pulsa la que quieras usar. Solo juegas con una.'],
+      ['Muévela o usa su habilidad', 'Para moverla, pulsa una casilla con borde discontinuo. Para atacar o explorar, el tablero rival.'],
+    ],
+    j: {
+      coloca: 'Coloca a tu {u}: pulsa una casilla de tu tablero.', turno: 'Tu turno. Pulsa una de tus unidades.', rival: 'Turno del rival…',
+      FRA: 'Francotirador: dispara a una casilla rival o muévelo.', ART: 'Artillero: dispara a una zona rival de 2x2 o muévelo.', INT: 'Inteligencia: descubre una zona rival de 2x2 o muévela.', MED: 'Médico: cura a un herido o muévelo.',
+      MED0: 'Médico: nadie está herido. Puedes moverlo.', carga: '{u}: recargando la habilidad. Puedes moverlo.', otraVez: 'Toca otra vez la misma casilla para confirmar.',
+      gana: 'Has ganado en {n} turnos.', pierde: 'Has perdido en {n} turnos. Así estaba su equipo.',
+      mueve: 'te has movido', cura: 'has curado a tu {u}', mueveR: 'el rival no ha disparado', nada: 'nadie en esa zona', visto: '{u} está en {c}', herido: 'impacto en {c}: {u}, vida {v}', baja: '{u}, fuera de combate',
+      gBusca: 'Tu turno. Empieza buscando al rival: pulsa a tu Inteligencia.', gVisto: 'Su {u} está en {c}. Pulsa a tu {k} para dispararle.', gCiego: 'Aún no ves a nadie. Pulsa a tu {k} y prueba suerte.', gEspera: 'Tus unidades están recargando. Pulsa una y muévela.',
+      gINT: 'Pulsa una casilla del tablero rival: descubrirás quién hay en esa zona de 2x2.', gFuego: 'Pulsa la casilla marcada del tablero rival.', gFuegoCiego: 'Pulsa cualquier casilla del tablero rival para disparar.', gMueve: 'Pulsa una casilla con borde discontinuo para moverla.',
+      gFin: 'Ya sabes jugar. Tu turno: pulsa una de tus unidades.', verAyuda: 'Mostrar la ayuda', quitarAyuda: 'Quitar la ayuda',
+      tu: 'tú', riv: 'rival', empieza: 'Empieza el {q}', empiezaTu: 'Empiezas tú', casilla: 'Casilla',
+    },
+  },
+  en: {
+    titulo: 'Now it’s your turn', intro: 'The original rules, against the computer. You win by taking out its Gunner and its Sniper.',
+    tuyo: 'Your board', rival: 'Rival board', red: 'What travels over the network', azar: 'Place at random', otra: 'Start over',
+    pasos: [
+      ['Place your team', 'Press four squares on your board, one per unit. The rival cannot see them.'],
+      ['Choose a unit', 'On your turn, press the one you want to use. You only play with one.'],
+      ['Move it or use its ability', 'To move it, press a square with a dashed border. To attack or scout, press the rival board.'],
+    ],
+    j: {
+      coloca: 'Place your {u}: press a square on your board.', turno: 'Your turn. Press one of your units.', rival: 'Rival’s turn…',
+      FRA: 'Sniper: fire at a rival square or move it.', ART: 'Gunner: fire at a 2x2 rival area or move it.', INT: 'Intel: reveal a 2x2 rival area or move it.', MED: 'Medic: heal someone or move it.',
+      MED0: 'Medic: nobody is hurt. You can move it.', carga: '{u}: recharging its ability. You can move it.', otraVez: 'Tap the same square again to confirm.',
+      gana: 'You won in {n} turns.', pierde: 'You lost in {n} turns. This is where its team was.',
+      mueve: 'you moved', cura: 'you healed your {u}', mueveR: 'the rival did not fire', nada: 'nobody in that area', visto: '{u} seen at {c}', herido: 'hit at {c}: {u}, health {v}', baja: '{u} eliminated',
+      gBusca: 'Your turn. Start by finding the rival: press your Intel unit.', gVisto: 'Its {u} is at {c}. Press your {k} to fire at it.', gCiego: 'You can’t see anyone yet. Press your {k} and try your luck.', gEspera: 'Your units are recharging. Press one and move it.',
+      gINT: 'Press a square on the rival board: you will find out who is in that 2x2 area.', gFuego: 'Press the marked square on the rival board.', gFuegoCiego: 'Press any square on the rival board to fire.', gMueve: 'Press a square with a dashed border to move it.',
+      gFin: 'Now you know how to play. Your turn: press one of your units.', verAyuda: 'Show the help', quitarAyuda: 'Hide the help',
+      tu: 'you', riv: 'rival', empieza: 'The {q} goes first', empiezaTu: 'You go first', casilla: 'Square',
+    },
+  },
+}[idioma];
+const nombres = idioma === 'es' ? { MED: 'Médico', ART: 'Artillero', FRA: 'Francotirador', INT: 'Inteligencia' } : { MED: 'Medic', ART: 'Gunner', FRA: 'Sniper', INT: 'Intel' };
+---
+<section class="block jt">
+  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="mesa" id="jt" data-tx={JSON.stringify({ ...T.j, nombres })}>
+    <ol class="pasos" id="jtPasos">{T.pasos.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
+    <p class="estado" id="jtEstado" role="status"></p>
+    <div class="tableros">
+      {[T.tuyo, T.rival].map((n, k) => (
+        <div class="lado">
+          <h3>{n}</h3>
+          <div class="tab" data-lado={k}>
+            <span></span>{COLS.map((c) => <span class="lb">{c}</span>)}
+            {[1, 2, 3, 4].map((f) => <Fragment><span class="lb">{f}</span>{COLS.map((c) => <button type="button" class="celda" data-c={c + f}></button>)}</Fragment>)}
+          </div>
+        </div>
+      ))}
+      <div class="red">
+        <h3>{T.red}</h3>
+        <div class="hilo" id="jtRed"></div>
+        <div class="bts"><button type="button" class="main" id="jtAzar">{T.azar}</button><button type="button" id="jtOtra">{T.otra}</button><button type="button" id="jtAyuda">{T.j.quitarAyuda}</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { calma } from '../../scripts/util';
+  import { ORDEN, crear, viva, equipoAlAzar, zona, contiguas, heridos, lista, enfriar, derrotado, actuar, recibir, Maquina, type Clase, type Unidad, type Accion, type Suceso } from '../../scripts/tactical';
+  const mesa = document.querySelector<HTMLElement>('#jt')!;
+  const tx = JSON.parse(mesa.dataset.tx!);
+  const estado = document.querySelector<HTMLElement>('#jtEstado')!;
+  const red = document.querySelector<HTMLElement>('#jtRed')!;
+  const bAzar = document.querySelector<HTMLButtonElement>('#jtAzar')!;
+  const celdas = [0, 1].map((k) => new Map([...mesa.querySelectorAll<HTMLButtonElement>(`[data-lado="${k}"] .celda`)].map((b) => [b.dataset.c!, b])));
+  const base = celdas[0].get('A1')!.className; // lleva la clase con la que Astro acota los estilos
+  const tactil = matchMedia('(hover:none)').matches;
+  const pon = (s: string, o: Record<string, string | number> = {}) => s.replace(/\{(\w)\}/g, (_, k) => String(o[k] ?? ''));
+
+  let mio: Unidad[] = [], suyo: Unidad[] = [], fase: 'colocar' | 'mio' | 'suyo' | 'fin' = 'colocar';
+  let sel: Clase | null = null, mira: string | null = null, turnos = 0, ia = new Maquina(), espera = 0;
+  // Lo que sabes del rival: marcas por casilla, que se borran a los pocos turnos porque se puede haber movido
+  let marcas = new Map<string, { txt: string; que: string; t: number }>();
+  let golpe: string[] = [], quien = ''; // casillas que acaban de recibir un disparo y la unidad que lo hizo
+  // Primera partida guiada: señala qué pulsar hasta que se hace el primer disparo
+  let guia = true, recien = false;
+  const etapas = [...document.querySelectorAll<HTMLElement>('#jtPasos li')];
+  const bAyuda = document.querySelector<HTMLButtonElement>('#jtAyuda')!;
+
+  const decir = (s: string) => { if (estado.textContent !== s) estado.textContent = s; };
+  const unidad = () => mio.find((u) => u.k === sel) ?? null;
+  const apunta = () => { const u = unidad(); return !!u && u.k !== 'MED' && lista(u, mio); };
+  const area = (c: string) => (sel === 'FRA' ? [c] : zona(c));
+
+  /** Qué conviene hacer ahora: el texto, las casillas propias y las rivales que se señalan */
+  const consejo = (): { txt: string; mias: string[]; suyas: string[] } => {
+    const lista1 = (k: Clase) => { const x = mio.find((y) => y.k === k)!; return viva(x) && lista(x, mio) ? x : null; };
+    const vistos = [...marcas].filter(([, m]) => (m.que === 'visto' || m.que === 'herido') && turnos - m.t <= 3);
+    const u = unidad(), arma = lista1('FRA') ?? lista1('ART');
+    if (!u) {
+      if (vistos.length && arma) return { txt: pon(tx.gVisto, { u: tx.nombres[vistos[0][1].txt], c: vistos[0][0], k: tx.nombres[arma.k] }), mias: [arma.pos], suyas: [vistos[0][0]] };
+      const i = lista1('INT');
+      if (i) return { txt: tx.gBusca, mias: [i.pos], suyas: [] };
+      if (arma) return { txt: pon(tx.gCiego, { k: tx.nombres[arma.k] }), mias: [arma.pos], suyas: [] };
+      return { txt: tx.gEspera, mias: mio.filter((x) => viva(x) && contiguas(x, mio).length).map((x) => x.pos), suyas: [] };
+    }
+    if (!apunta()) return { txt: tx.gMueve, mias: contiguas(u, mio), suyas: [] };
+    if (u.k === 'INT') return { txt: tx.gINT, mias: [], suyas: ['B2'] };
+    return vistos.length ? { txt: tx.gFuego, mias: [], suyas: [vistos[0][0]] } : { txt: tx.gFuegoCiego, mias: [], suyas: [] };
+  };
+
+  const pintar = () => {
+    const g = guia && fase === 'mio' ? consejo() : null;
+    if (g) decir(g.txt);
+    etapas.forEach((p, i) => p.classList.toggle('on', i === (fase === 'colocar' ? 0 : fase !== 'mio' ? -1 : sel ? 2 : 1)));
+    bAyuda.textContent = guia ? tx.quitarAyuda : tx.verAyuda;
+    const u = fase === 'mio' ? unidad() : null;
+    const pasos = u ? contiguas(u, mio) : [], cura = u?.k === 'MED' && lista(u, mio) ? heridos(mio).map((x) => x.pos) : [];
+    celdas[0].forEach((b, c) => {
+      const x = mio.find((y) => y.pos === c);
+      b.innerHTML = x ? `<span class="u${viva(x) ? '' : ' dead'}" data-k="${x.k}">${x.k}<s>${Array.from({ length: x.max }, (_, i) => `<i class="${i < x.vida ? 'v' : ''}"></i>`).join('')}</s></span>` : '';
+      b.className = `${base}${x && x.k === sel ? ' sel' : ''}${pasos.includes(c) ? ' paso' : ''}${cura.includes(c) ? ' cura' : ''}${golpe.includes('0' + c) ? ' golpe' : ''}${x && viva(x) && x.enf ? ' enf' : ''}${g?.mias.includes(c) ? ' pista' : ''}`;
+      b.dataset.k = golpe.includes('0' + c) ? quien : sel ?? x?.k ?? '';
+      b.disabled = fase === 'colocar' ? !!x : fase !== 'mio' || !((x && viva(x)) || pasos.includes(c));
+      b.setAttribute('aria-label', `${tx.casilla} ${c}${x ? `: ${tx.nombres[x.k]} ${x.vida}/${x.max}` : ''}`);
+    });
+    const vista = apunta() && mira && fase === 'mio' ? area(mira) : [];
+    celdas[1].forEach((b, c) => {
+      const m = marcas.get(c), x = fase === 'fin' ? suyo.find((y) => y.pos === c) : null;
+      b.innerHTML = x ? `<span class="u${viva(x) ? '' : ' dead'}" data-k="${x.k}">${x.k}</span>` : m ? `<span class="m ${m.que}" data-k="${m.txt}">${m.txt}</span>` : '';
+      b.className = `${base}${apunta() && fase === 'mio' ? ' tiro' : ''}${vista.includes(c) ? ' mira' : ''}${golpe.includes('1' + c) ? ' golpe' : ''}${g?.suyas.includes(c) ? ' pista' : ''}`;
+      b.dataset.k = golpe.includes('1' + c) ? quien : sel ?? '';
+      b.disabled = fase !== 'mio' || !apunta();
+      b.setAttribute('aria-label', `${tx.casilla} ${c}${m ? `: ${m.txt}` : ''}`);
+    });
+    mesa.dataset.fase = fase;
+    bAzar.hidden = fase !== 'colocar';
+  };
+  const invita = () => {
+    const u = unidad();
+    if (!u) return decir(tx.turno);
+    decir(u.enf ? pon(tx.carga, { u: tx.nombres[u.k] }) : u.k === 'MED' && !lista(u, mio) ? tx.MED0 : tx[u.k]);
+  };
+  const hilo = (de: string, codigo: string, texto: string, c = '') => {
+    const p = document.createElement('p'); if (c) p.className = c;
+    [['small', de], ['b', codigo], ['span', texto]].forEach(([e, t]) => { const n = document.createElement(e); n.textContent = t; p.append(n); });
+    const k = ({ F: 'FRA', A: 'ART', I: 'INT' } as Record<string, string>)[codigo[0]];
+    if (k) p.dataset.k = k;
+    red.append(p); while (red.children.length > 14) red.firstElementChild!.remove();
+    red.scrollTop = red.scrollHeight;
+  };
+  const cuenta = (s: Suceso[]) => (s.length ? s.map((x) => pon(tx[x.que], { u: tx.nombres[x.k], c: x.pos, v: x.vida })).join(' · ') : tx.nada);
+
+  const empezar = () => {
+    clearTimeout(espera);
+    mio = []; suyo = equipoAlAzar(); marcas = new Map(); golpe = []; sel = null; mira = null; turnos = 0; ia = new Maquina(); fase = 'colocar';
+    red.replaceChildren(); hilo('·', '-', '4x4 · A1 - D4');
+    decir(pon(tx.coloca, { u: tx.nombres.MED })); pintar();
+  };
+  const arrancar = () => {
+    // como en el original, quién empieza se decide al azar
+    const yo = Math.random() < 0.5;
+    hilo('·', '-', yo ? tx.empiezaTu : pon(tx.empieza, { q: tx.riv }));
+    if (yo) mioYa(); else suyoYa();
+  };
+  const mioYa = () => { fase = 'mio'; sel = null; mira = null; enfriar(mio); decir(recien ? tx.gFin : tx.turno); recien = false; pintar(); };
+  const acabar = (gano: boolean) => { fase = 'fin'; sel = null; decir(pon(gano ? tx.gana : tx.pierde, { n: turnos })); mesa.dataset.gano = String(gano); pintar(); };
+  const suyoYa = () => {
+    fase = 'suyo'; sel = null; mira = null; decir(tx.rival); pintar();
+    espera = window.setTimeout(() => {
+      enfriar(suyo); turnos++;
+      const a = ia.decidir(suyo), codigo = a ? actuar(a, suyo) : null, s = recibir(codigo, mio);
+      ia.anotar(codigo, s);
+      hilo(tx.riv, codigo ?? 'None', codigo ? cuenta(s) : tx.mueveR, s.some((x) => x.que !== 'visto') ? 'h' : '');
+      quien = a?.u ?? '';
+      golpe = codigo ? (codigo[0] === 'F' ? [codigo.slice(1)] : zona(codigo.slice(1))).map((c) => '0' + c) : [];
+      if (derrotado(mio)) acabar(false); else mioYa();
+      window.setTimeout(() => { golpe = []; pintar(); }, 900);
+    }, calma ? 300 : 1100);
+  };
+  const jugar = (a: Accion) => {
+    turnos++;
+    const codigo = actuar(a, mio), s = recibir(codigo, suyo);
+    if (guia && codigo && codigo[0] !== 'I') { guia = false; recien = true; }
+    marcas.forEach((m, c) => { if (m.que !== 'baja' && turnos - m.t > 4) marcas.delete(c); });
+    if (codigo) {
+      const cs = codigo[0] === 'F' ? [codigo.slice(1)] : zona(codigo.slice(1));
+      cs.forEach((c) => { if (marcas.get(c)?.que !== 'baja') marcas.set(c, { txt: '·', que: 'agua', t: turnos }); });
+      s.forEach((x) => {
+        // una unidad vista en otro sitio deja de estar donde se la vio antes
+        marcas.forEach((m, c) => { if (m.txt === x.k && m.que !== 'baja' && c !== x.pos) marcas.delete(c); });
+        marcas.set(x.pos, { txt: x.k, que: x.que, t: turnos });
+      });
+      quien = a.u;
+      golpe = cs.map((c) => '1' + c);
+    }
+    hilo(tx.tu, codigo ?? 'None', codigo ? cuenta(s) : a.tipo === 'mover' ? tx.mueve : pon(tx.cura, { u: tx.nombres[mio.find((x) => x.pos === a.celda)!.k] }), s.some((x) => x.que !== 'visto') ? 'y' : '');
+    if (derrotado(suyo)) acabar(true); else suyoYa();
+    window.setTimeout(() => { golpe = []; pintar(); }, 700);
+  };
+
+  celdas[0].forEach((b, c) => b.addEventListener('click', () => {
+    if (fase === 'colocar') {
+      mio.push(crear(ORDEN[mio.length], c));
+      if (mio.length === 4) return arrancar();
+      decir(pon(tx.coloca, { u: tx.nombres[ORDEN[mio.length]] }));
+      return pintar();
+    }
+    if (fase !== 'mio') return;
+    const u = unidad(), x = mio.find((y) => y.pos === c);
+    if (u?.k === 'MED' && lista(u, mio) && x && heridos(mio).includes(x)) return jugar({ u: 'MED', tipo: 'hab', celda: c });
+    if (u && contiguas(u, mio).includes(c)) return jugar({ u: u.k, tipo: 'mover', celda: c });
+    if (x && viva(x)) { sel = sel === x.k ? null : x.k; mira = null; invita(); pintar(); }
+  }));
+  celdas[1].forEach((b, c) => {
+    const ver = () => { if (fase === 'mio' && apunta() && mira !== c) { mira = c; pintar(); } };
+    if (!tactil) b.addEventListener('pointerenter', ver);
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) ver(); });
+    b.addEventListener('click', () => {
+      if (fase !== 'mio' || !apunta()) return;
+      // en pantallas táctiles no hay cursor: el primer toque enseña la zona y el segundo dispara
+      if (tactil && sel !== 'FRA' && mira !== c) { mira = c; decir(tx.otraVez); return pintar(); }
+      jugar({ u: sel!, tipo: 'hab', celda: c });
+    });
+  });
+  mesa.querySelector('[data-lado="1"]')!.addEventListener('pointerleave', () => { if (!tactil && mira) { mira = null; pintar(); } });
+  bAzar.addEventListener('click', () => { mio = equipoAlAzar(); arrancar(); });
+  document.querySelector('#jtOtra')!.addEventListener('click', empezar);
+  bAyuda.addEventListener('click', () => { guia = !guia; recien = false; if (fase === 'mio' && !guia) invita(); pintar(); });
+  empezar();
+</script>
+
+<style>
+.jt h2{font-family:"JetBrains Mono",monospace;letter-spacing:-.06em}
+.jt .head{margin-bottom:clamp(22px,2.6vw,36px)}
+.head p{text-wrap:balance}
+.estado{font-size:clamp(18px,1.6vw,23px);font-weight:600;letter-spacing:-.02em;line-height:1.3;min-height:2.6em;display:flex;align-items:center;text-wrap:balance}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,52px);margin-bottom:26px;counter-reset:p}
+.pasos li{border-top:1px solid var(--line);padding:16px 0;opacity:.5;transition:opacity .4s,border-color .4s;counter-increment:p}
+.pasos li.on{opacity:1;border-color:var(--text)}
+.pasos b{display:block;font-size:17px;letter-spacing:-.02em}
+.pasos b::before{content:counter(p) ". "}
+.pasos span{display:block;color:var(--muted);font-size:15px;line-height:1.45;margin-top:4px;text-wrap:pretty}
+.tableros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.95fr);gap:clamp(20px,3vw,52px);align-items:stretch}
+h3{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:12px}
+.tab{display:grid;grid-template-columns:20px repeat(4,minmax(0,1fr));gap:6px;font:12.5px "JetBrains Mono",monospace}
+.lb{display:grid;place-items:center;color:var(--muted)}
+.celda{position:relative;aspect-ratio:1;border-radius:9px;background:color-mix(in srgb,var(--text) 2.5%,transparent);border:1px solid var(--line);display:grid;place-items:center;padding:0;color:var(--text);transition:background .2s,border-color .2s,opacity .3s}
+.celda:disabled{cursor:default}
+[data-fase="colocar"] [data-lado="0"] .celda:not(:disabled):hover,.celda.tiro:hover{border-color:color-mix(in srgb,var(--text) 50%,transparent)}
+[data-fase="colocar"] [data-lado="1"],[data-fase="suyo"] .tab{opacity:.62}
+.tab{transition:opacity .3s}
+.celda :global(.u){width:84%;height:84%;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-weight:600;font-size:clamp(11px,1vw,14px);background:color-mix(in srgb,var(--k) 17%,transparent);border:1px solid color-mix(in srgb,var(--k) 50%,transparent);color:color-mix(in srgb,var(--k) 66%,var(--text))}
+.celda :global(.u s){display:flex;gap:3px;text-decoration:none}
+.celda :global(.u s i){width:7px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--text) 22%,transparent)}
+.celda :global(.u s .v){background:var(--text)}
+.celda :global(.u.dead){background:none;border-color:var(--line);color:var(--muted);text-decoration:line-through;opacity:.65}
+.enf :global(.u){background:none;border-style:dashed;opacity:.6}
+.sel :global(.u){background:var(--k);color:#0e1013;border-color:var(--k);opacity:1}.sel :global(.u s .v){background:#0e1013}
+.paso{border-style:dashed;border-color:color-mix(in srgb,var(--text) 45%,transparent)}.paso:hover{background:color-mix(in srgb,var(--text) 10%,transparent)}
+.pista{border-color:var(--k,var(--text));animation:pista 1.6s ease-in-out infinite}
+@keyframes pista{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--k,var(--text)) 20%,transparent)}}
+.cura{border-color:var(--k);box-shadow:0 0 0 2px var(--k)}
+.tiro{cursor:crosshair}.mira{background:color-mix(in srgb,var(--k) 16%,transparent);border-color:color-mix(in srgb,var(--k) 65%,transparent)}
+.golpe::after{content:"";position:absolute;inset:-3px;border:2px solid var(--k);border-radius:11px;animation:onda .7s ease-out both}
+@keyframes onda{to{opacity:0;transform:scale(1.18)}}
+.celda :global(.m){font-weight:600;font-size:clamp(11px,1vw,14px);color:var(--muted)}
+.celda :global(.m.agua){font-size:26px;opacity:.6}
+.celda :global(:is(.m.visto,.m.herido)){color:color-mix(in srgb,var(--k) 72%,var(--text))}.celda :global(.m.baja){text-decoration:line-through;opacity:.7}
+.red{display:flex;flex-direction:column;min-height:0}
+.hilo{flex:1 1 0;min-height:200px;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;padding:12px 14px;font:13px/1.5 "JetBrains Mono",monospace;background:var(--term);color:var(--term-text);border:1px solid var(--term-line)}
+.hilo :global(p){display:grid;grid-template-columns:44px 46px minmax(0,1fr);gap:8px;padding:4px 0;animation:entra .3s var(--ease)}
+.hilo :global(small){color:var(--term-muted);font-size:12.5px}.hilo :global(b){font-weight:600;color:var(--k,var(--term-muted))}
+.hilo :global(:is(.h,.y) span){font-weight:600}
+@keyframes entra{from{opacity:0;transform:translateY(5px)}}
+.bts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+.bts button{height:44px;font-weight:600;text-decoration:underline 1px color-mix(in srgb,var(--text) 32%,transparent);text-underline-offset:6px}
+.bts .main{padding:0 20px;border-radius:99px;background:var(--text);color:var(--bg);text-decoration:none}
+.bts [hidden]{display:none}
+@media(max-width:1000px){.tableros{grid-template-columns:repeat(2,minmax(0,1fr))}.red{grid-column:1/-1}.hilo{flex:none;height:190px}}
+@media(max-width:640px){.pasos{grid-template-columns:1fr;margin-bottom:10px}.pasos li{padding:12px 0}.tableros{grid-template-columns:minmax(0,1fr);gap:22px}.estado{position:sticky;top:76px;z-index:3;background:var(--bg);margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);min-height:3.2em;font-size:17px}
+ .celda{aspect-ratio:1.35}.tab{gap:5px}}
+</style>

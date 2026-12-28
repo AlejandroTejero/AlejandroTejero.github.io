@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '../../lib/imagenes';
+import type { Idioma } from '../../lib/idioma';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+
+// Sacado de la memoria y de la defensa del TFG
+const T = {
+  es: {
+    titulo: 'Lo que no se ve',
+    intro: 'Pedirle código a un LLM es fácil. Que el resultado arranque siempre, no tanto.',
+    deploy: 'Del código a una web en marcha, sin tocar nada',
+    pie: 'Flujo real de n8n: descomprime el proyecto, busca un puerto libre, construye la imagen, arranca el contenedor y comprueba que sigue vivo. Otro flujo apaga los que llevan una hora sin uso.',
+    alt: 'Flujo de despliegue en n8n, desde el webhook hasta la respuesta',
+    problemas: [
+      ['La API llega desordenada', 'Los datos venían enterrados entre metadatos y paginación, y el modelo se perdía.', 'Antes de llamarlo, el sistema localiza la lista principal y le manda solo de uno a tres ejemplos.'],
+      ['El modelo se queda sin tokens', 'Los prompts grandes superaban el límite por minuto y salían páginas en blanco.', 'Prompts más cortos y una plantilla de reserva en cada paso, para que siempre haya algo que desplegar.'],
+      ['El modelo se inventa rutas', 'Usaba nombres de URL que no existían y la web fallaba al abrirse.', 'Un verificador comprueba que las rutas y los campos existen en el proyecto antes de publicarlo.'],
+    ],
+  },
+  en: {
+    titulo: 'What you don’t see',
+    intro: 'Asking an LLM for code is easy. Getting a result that always runs is the hard part.',
+    deploy: 'From code to a running website, hands off',
+    pie: 'Actual n8n workflow: it unzips the project, finds a free port, builds the image, starts the container and checks it is still alive. Another workflow shuts down containers idle for an hour.',
+    alt: 'Deployment workflow in n8n, from the webhook to the response',
+    problemas: [
+      ['The API comes in messy', 'The data was buried under metadata and pagination, and the model got lost.', 'Before calling it, the system finds the main list and sends just one to three examples.'],
+      ['The model runs out of tokens', 'Large prompts went over the per-minute limit and produced blank pages.', 'Shorter prompts and a fallback template at every step, so there is always something to deploy.'],
+      ['The model makes up routes', 'It used URL names that did not exist, and the website crashed on load.', 'A checker makes sure routes and fields exist in the project before publishing it.'],
+    ],
+  },
+}[idioma];
+---
+<section class="block int">
+  <div class="head obs"><h2>{T.titulo}</h2><p>{T.intro}</p></div>
+  <div class="problemas obs">
+    {T.problemas.map(([t, mal, bien]) => <div><h3>{t}</h3><p>{mal}</p><p class="bien">{bien}</p></div>)}
+  </div>
+  <figure class="obs">
+    <figcaption><h3>{T.deploy}</h3><p>{T.pie}</p></figcaption>
+    <div class="flujo" tabindex="0" role="group" aria-label={T.alt}><Image src={imagen('proyectos/WebBuilder/n8n-despliegue.png')} alt={T.alt} widths={[900, 1545]} sizes="(max-width:900px) 760px, 1040px" /></div>
+  </figure>
+</section>
+<style>
+.head{text-align:center}.head p{margin-inline:auto;text-wrap:balance}
+.problemas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1240px;margin-inline:auto;border-top:1px solid var(--line)}
+.problemas>div{padding:26px clamp(18px,2.2vw,34px) 6px}
+.problemas>div:first-child{padding-left:0}.problemas>div:last-child{padding-right:0}
+.problemas>div+div{border-left:1px solid var(--line)}
+h3{font-size:clamp(20px,1.6vw,24px);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+p{color:var(--muted);font-size:15.5px;line-height:1.5}
+.problemas .bien{color:var(--text);margin-top:12px}
+figure{max-width:1040px;margin:clamp(48px,5vw,76px) auto 0}
+figcaption{margin-bottom:20px}figcaption p{max-width:680px}
+.flujo{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#141414}
+.flujo img{width:100%}
+:where(.js) :is(.problemas,figure).obs{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+:is(.problemas,figure).obs.in{opacity:1;translate:0 0}
+@media(max-width:900px){.head{text-align:left}.problemas{grid-template-columns:minmax(0,1fr)}.problemas>div{padding:22px 0}.problemas>div+div{border-left:0;border-top:1px solid var(--line)}
+ /* el flujo se desliza con el dedo para que se lean los pasos */
+ .flujo{overflow-x:auto}.flujo img{width:760px;max-width:none}}
+</style>

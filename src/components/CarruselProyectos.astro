@@ -21,7 +21,7 @@ const fichas = Array.from({ length: n * vueltas }, (_, i) => ({ p: proyectos[i %
     <div class="anillo">
       {fichas.map(({ p, i, copia }) => (
         <a class="ficha" href={ruta(idioma, `/proyectos/${p.id}/`)} data-i={i} data-p={i % n} data-nombre={p.titulo} data-resumen={p.resumen[idioma].split(' - ')[0]} aria-label={p.titulo} aria-hidden={copia ? 'true' : undefined} tabindex={copia ? -1 : undefined} draggable="false">
-          <Image src={imagen(p.tarjeta)} alt="" widths={[480, 900]} sizes="(max-width:900px) 60vw, 360px" loading="eager" draggable="false" />
+          <Image src={imagen(p.tarjeta)} alt="" quality={92} widths={[640, 1120, 1600]} sizes="(max-width:900px) 90vw, (min-resolution:1.5dppx) 600px, 864px" loading="eager" draggable="false" />
         </a>
       ))}
       <canvas class="esfera" aria-hidden="true"></canvas>
@@ -50,7 +50,9 @@ const fichas = Array.from({ length: n * vueltas }, (_, i) => ({ p: proyectos[i %
 .escena:active{cursor:grabbing}
 .escena:focus-visible{outline:2px solid var(--mark);outline-offset:6px;border-radius:16px}
 .anillo{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-9deg)}
-.ficha{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:16/10;translate:-50% -50%;border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 24px 50px -18px rgba(0,0,0,.7),0 0 0 1px var(--line);display:block;will-change:transform,opacity}
+/* La perspectiva agranda las fichas y las emborrona: se dibujan más grandes (--dibujo) y carrusel.ts las reduce lo mismo.
+   En pantalla miden igual, pero salen nítidas */
+.ficha{position:absolute;left:0;top:0;width:calc(var(--w)*var(--dibujo,2));aspect-ratio:16/10;translate:-50% -50%;border-radius:calc(14px*var(--dibujo,2));overflow:hidden;background:var(--bg2);box-shadow:0 calc(24px*var(--dibujo,2)) calc(50px*var(--dibujo,2)) calc(-18px*var(--dibujo,2)) rgba(0,0,0,.7),0 0 0 calc(1px*var(--dibujo,2)) var(--line);display:block;will-change:transform,opacity}
 .ficha img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none}
 .esfera{position:absolute;left:0;top:0;translate:-50% calc(-50% - var(--w)*.3);transform:rotateX(9deg);width:calc(var(--w)*.78);height:calc(var(--w)*.78);color:var(--text);pointer-events:none}
 

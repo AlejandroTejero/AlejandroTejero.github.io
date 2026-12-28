@@ -62,16 +62,17 @@ const alt = `${ficha.arquitectura} ${titulo}`;
 :where(.js) .diagram.obs.in{opacity:.88;transform:none}
 :where(.js) .diagram.obs.in:hover{opacity:1;transform:translateY(-4px)}
 
-dialog{margin:auto;width:96vw;height:94vh;border:0;border-radius:18px;background:#fff;overflow:auto;padding:20px;transform-origin:var(--ox,50%) var(--oy,50%)}
+/* sin panel de fondo: solo el diagrama, con la página difuminada detrás */
+dialog{margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:none;overflow:hidden;padding:0;cursor:zoom-out;transform-origin:var(--ox,50%) var(--oy,50%)}
 dialog[open]{animation:ampliar .55s var(--ease) both}
 dialog[open]::backdrop{animation:velo .45s ease both}
 dialog.saliendo{animation:reducir .4s var(--ease) both}
 dialog.saliendo::backdrop{animation:velo .4s ease reverse both}
 /* La imagen se ve ENTERA: se ajusta al alto y ancho de la ventana, sin recortes ni scroll */
 dialog[open]{display:flex;align-items:center;justify-content:center}
-dialog img{display:block;max-width:100%;max-height:calc(94vh - 40px);width:auto;height:auto;object-fit:contain;margin:auto}
-dialog::backdrop{background:rgba(8,9,11,.85)}
-dialog button{position:absolute;right:20px;top:20px;z-index:2;background:#0e1013;color:#fff;border-radius:99px;padding:9px 18px}
+dialog img{display:block;box-sizing:border-box;max-width:94vw;max-height:88dvh;width:auto;height:auto;padding:18px;border-radius:14px;background:#fff;cursor:default;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
+dialog::backdrop{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+dialog button{position:absolute;right:20px;top:20px;z-index:2;background:var(--text);color:var(--bg);font-weight:600;border-radius:99px;padding:9px 18px}
 @keyframes ampliar{from{opacity:0;transform:scale(.12)}}
 @keyframes reducir{to{opacity:0;transform:scale(.12)}}
 @keyframes velo{from{opacity:0}}
