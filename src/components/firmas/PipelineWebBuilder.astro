@@ -109,7 +109,7 @@ const [posterFlujo, posterEsquema, posterLocal] = await Promise.all([poster(fluj
       <h3>{local.titulo[idioma]}</h3>
       <div class="vwrap"><video src={local.video!} poster={posterLocal} controls playsinline preload="none"></video></div>
     </div>
-    <div class="arqcol"><Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} enLinea /></div>
+    <div class="arqcol"><Diagrama idioma={idioma} diagrama={p.diagrama} titulo={p.titulo} /></div>
     <p class="vdesc">{local.descripcion[idioma]}</p>
   </div>
 </section>

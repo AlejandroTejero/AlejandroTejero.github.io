@@ -8,7 +8,7 @@ export async function cargarPuntos(url: string) {
   return puntos;
 }
 
-export interface Opciones {
+interface Opciones {
   escala: number;
   x: number;
   y: number;
@@ -20,7 +20,7 @@ export interface Opciones {
 
 export function pintar(g: CanvasRenderingContext2D, puntos: ArrayLike<number>, { escala: k, x: ox, y: oy, crecer, cerca }: Opciones) {
   // Primera pasada: círculos blancos. Segunda: la sombra de cada uno, en el color del tema (--trama)
-  const oscuro = getComputedStyle(g.canvas).getPropertyValue('--trama').trim() || '#111c4e';
+  const oscuro = getComputedStyle(g.canvas).getPropertyValue('--trama').trim() || '#0e1013';
   for (const sombra of [false, true]) {
     g.fillStyle = sombra ? oscuro : '#fff';
     g.beginPath();

@@ -35,12 +35,6 @@
   },
   "trayectoria": {
     "titulo": "Trayectoria",
-    "tipos": {
-      "educacion": "Formación",
-      "experiencia": "Experiencia",
-      "proyecto": "Proyecto",
-      "logro": "Logro"
-    },
     "ramas": {
       "main": "main",
       "proyectos": "proyectos",
@@ -76,9 +70,6 @@
     ],
     "carrera": "la carrera"
   },
-  "ia": {
-    "titulo": "Competencias"
-  },
   "proyectos": {
     "verTodos": "Ver todos los proyectos",
     "titulo": "Proyectos",
@@ -88,7 +79,6 @@
     "reposIntro": "Prácticas de asignaturas de la carrera. Abre una carpeta y elige un repositorio.",
     "t1": "Mis",
     "t2": "proyectos",
-    "unidad": "proyectos",
     "arrastrar": "Arrastrar",
     "ver": "Ver",
     "anterior": "Anterior",
@@ -125,7 +115,10 @@
     "titulo": "Contacto",
     "escribeme": "Escríbeme",
     "cv": "Descargar CV",
-    "subir": "Volver arriba"
+    "subir": "Volver arriba",
+    "hablamos": "¿Hablamos? Escríbeme",
+    "web": "Web",
+    "encuentrame": "Encuéntrame"
   },
   "noEncontrada": {
     "titulo": "No existe",

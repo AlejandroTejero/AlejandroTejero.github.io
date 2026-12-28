@@ -19,14 +19,14 @@ const colores: Record<string, string> = {
     <div class="arbol">
       {areas.map((a, i) => (
         <div class:list={['carpeta', { abierta: i === 0 }]}>
-          <button type="button" class="fila" aria-expanded={String(i === 0)} aria-controls={`carpeta-${a}`}>
+          <button type="button" class="fila" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`carpeta-${a}`}>
             <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg>
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4A1.5 1.5 0 0 1 3 2.5h3l1.6 1.8H13A1.5 1.5 0 0 1 14.5 5.8v6.2a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 12z" /></svg>
             {proyectos.areas[a]}<small>{repos.filter((r) => r.area === a).length}</small>
           </button>
           <div class="dentro" id={`carpeta-${a}`}><div>
             {repos.filter((r) => r.area === a).map((r) => (
-              <button type="button" class="fila repo" data-repo={r.slug} data-ruta={`/${proyectos.areas[a]}/${r.slug}`} aria-pressed={String(r === repos[0])}>{r.slug}</button>
+              <button type="button" class="fila repo" data-repo={r.slug} data-ruta={`/${proyectos.areas[a]}/${r.slug}`} aria-pressed={r === repos[0] ? 'true' : 'false'}>{r.slug}</button>
             ))}
           </div></div>
         </div>

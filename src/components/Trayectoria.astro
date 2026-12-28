@@ -36,7 +36,7 @@ const refs = (h: (typeof hitos)[number]) => (h.refs ?? []).map((r) =>
             <time>{h.anio}</time>
             {refs(h).map((r) => <span class:list={['ref', { tag: r.startsWith('tag') }]}>{r}</span>)}
           </p>
-          <h3><button type="button" aria-expanded={String(i === 0)} aria-controls={`commit-${i}`}><span class="tipo">{h.commit}:</span> {h.titulo![idioma]}<span class="mas" aria-hidden="true"></span></button></h3>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`commit-${i}`}><span class="tipo">{h.commit}:</span> {h.titulo![idioma]}<span class="mas" aria-hidden="true"></span></button></h3>
           {h.institucion && <p class="org">{h.institucion}</p>}
           <div class="show" id={`commit-${i}`}><div>
             <p class="cab">commit {h.hash}<br />Author: Alejandro Tejero<br />Date: {h.anio}</p>

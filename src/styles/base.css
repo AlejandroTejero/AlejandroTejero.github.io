@@ -11,14 +11,13 @@ h2{font-size:clamp(40px,6vw,90px)}
 .pill{height:38px;min-width:38px;padding:0 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .pill svg{width:17px;height:17px}
 .arrow{width:40px;height:40px;border-radius:50%;background:#fff;color:#0e1013;display:grid;place-items:center;flex:none;transition:transform .45s var(--ease)}
-a:hover>.arrow,button:hover>.arrow{transform:rotate(-45deg)}
+a:hover>.arrow{transform:rotate(-45deg)}
 section.block{padding:clamp(80px,9.4vw,138px) var(--pad) 0;scroll-margin-top:0}
 .head{margin-bottom:clamp(32px,4.3vw,60px)}
 .head p{color:var(--muted);max-width:520px;margin-top:16px;font-size:17px}
-/* titles rise through a mask */
-/* (sin JavaScript se ven siempre) */
+/* los títulos suben desde una máscara (sin JavaScript se ven siempre) */
 :where(.js) :is(.head h2,.page-title){clip-path:inset(0 0 100% 0);translate:0 .35em;transition:clip-path 1s var(--ease),translate 1s var(--ease)}
-.in>h2,.in>.page-title,h2.in,.page-title.in{clip-path:inset(-10% -5% -20% 0);translate:0 0}
+.in>h2,.in>.page-title{clip-path:inset(-10% -5% -20% 0);translate:0 0}
 .tag{font-size:13px;font-weight:600;padding:7px 13px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
 .top{padding:130px var(--pad) 0}
 .page-title{font-size:clamp(58px,11.18vw,189px);letter-spacing:-.065em;line-height:.9}
@@ -26,6 +25,9 @@ section.block{padding:clamp(80px,9.4vw,138px) var(--pad) 0;scroll-margin-top:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 
 @media(max-width:900px){.top{padding-top:100px}}
+
+/* la página va por encima del pie y se levanta al llegar al final */
+.levanta{position:relative;z-index:1;background:var(--bg);border-radius:0 0 36px 36px;padding-bottom:clamp(90px,10vw,150px)}
 
 /* telón entre páginas y cambio de tema */
 .curtain{position:fixed;inset:0;z-index:60;background:var(--panel);transform:translateY(101%);pointer-events:none}

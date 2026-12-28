@@ -16,29 +16,11 @@
         "es": "Perfil",
         "en": "Profile"
       },
-      "items": [
-        {
-          "titulo": {
-            "es": "Ingeniero en Telemática especializado en software",
-            "en": "Telematics engineer specialized in software"
-          },
-          "sub": null,
-          "fecha": null,
-          "tecnologias": [],
-          "puntos": {
-            "es": [
-              "Desarrollo backend en C# y .NET: diseño y mantengo servicios y APIs REST.",
-              "Uso agentes de IA en el día a día del desarrollo.",
-              "Me interesan la arquitectura de software y la integración de IA en productos y procesos."
-            ],
-            "en": [
-              "Backend development in C# and .NET: I design and maintain services and REST APIs.",
-              "I use AI agents in day-to-day development.",
-              "I am interested in software architecture and in bringing AI into products and processes."
-            ]
-          }
-        }
-      ]
+      "texto": {
+        "es": "Desarrollo backend en C# y .NET y uso agentes de IA en el día a día. Me interesan la arquitectura de software y llevar la IA a productos y procesos.",
+        "en": "I do backend development in C# and .NET and use AI agents every day. I am interested in software architecture and in bringing AI into products and processes."
+      },
+      "items": []
     },
     {
       "id": "puesto",
@@ -108,115 +90,6 @@
       ]
     },
     {
-      "id": "proyecto",
-      "titulo": {
-        "es": "Proyectos",
-        "en": "Projects"
-      },
-      "items": [
-        {
-          "titulo": {
-            "es": "WebBuilder (TFG)",
-            "en": "WebBuilder (Thesis)"
-          },
-          "sub": {
-            "es": "9,9 · Propuesto para Matrícula de Honor",
-            "en": "9.9/10 · Proposed for highest honors"
-          },
-          "fecha": {
-            "es": "2026",
-            "en": "2026"
-          },
-          "tecnologias": ["Python", "Django", "Docker", "SQL", "Agentes IA", "APIs REST"],
-          "puntos": {
-            "es": [
-              "Convierte una API pública en un proyecto Django desplegable.",
-              "Un LLM analiza los datos, propone el esquema y genera el código."
-            ],
-            "en": [
-              "Turns a public API into a deployable Django project.",
-              "An LLM analyzes the data, proposes the schema and generates the code."
-            ]
-          },
-          "proyecto": "webbuilder"
-        },
-        {
-          "titulo": {
-            "es": "GameRank",
-            "en": "GameRank"
-          },
-          "sub": {
-            "es": "Matrícula de Honor (9,9)",
-            "en": "Highest honors (9.9/10)"
-          },
-          "fecha": {
-            "es": "2025",
-            "en": "2025"
-          },
-          "tecnologias": ["Python", "Django", "APIs REST"],
-          "puntos": {
-            "es": [
-              "Catálogo y ranking de videojuegos con datos de fuentes públicas.",
-              "Comentarios con HTMX."
-            ],
-            "en": [
-              "Video game catalog and ranking built from public sources.",
-              "Comments with HTMX."
-            ]
-          },
-          "proyecto": "gamerank"
-        },
-        {
-          "titulo": {
-            "es": "Invernadero",
-            "en": "Greenhouse"
-          },
-          "sub": {
-            "es": "Simulador en C++",
-            "en": "C++ simulator"
-          },
-          "fecha": {
-            "es": "2023",
-            "en": "2023"
-          },
-          "tecnologias": ["C++"],
-          "puntos": {
-            "es": [
-              "Sensores, usuarios, interfaz por terminal y persistencia."
-            ],
-            "en": [
-              "Sensors, users, terminal interface and persistence."
-            ]
-          },
-          "proyecto": "invernadero"
-        },
-        {
-          "titulo": {
-            "es": "Tactical Battle",
-            "en": "Tactical Battle"
-          },
-          "sub": {
-            "es": "Cliente-servidor en Python",
-            "en": "Client-server in Python"
-          },
-          "fecha": {
-            "es": "2025",
-            "en": "2025"
-          },
-          "tecnologias": ["Python", "Redes"],
-          "puntos": {
-            "es": [
-              "Combate táctico por turnos sobre sockets TCP."
-            ],
-            "en": [
-              "Turn-based tactical combat over TCP sockets."
-            ]
-          },
-          "proyecto": "tactical-battle"
-        }
-      ]
-    },
-    {
       "id": "carrera",
       "titulo": {
         "es": "Formación",
@@ -247,6 +120,95 @@
               "Speaker at the 1st Conference on Free Software and Open AI."
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "proyecto",
+      "titulo": {
+        "es": "Proyectos",
+        "en": "Projects"
+      },
+      "items": [
+        {
+          "titulo": {
+            "es": "WebBuilder (TFG)",
+            "en": "WebBuilder (Thesis)"
+          },
+          "sub": {
+            "es": "Genera proyectos Django con IA · 9,9, propuesto para Matrícula de Honor",
+            "en": "Generates Django projects with AI · 9.9/10, proposed for highest honors"
+          },
+          "fecha": {
+            "es": "2026",
+            "en": "2026"
+          },
+          "tecnologias": ["Python", "Django", "Docker", "SQL", "Agentes IA", "APIs REST"],
+          "proyecto": "webbuilder"
+        },
+        {
+          "titulo": {
+            "es": "GameRank",
+            "en": "GameRank"
+          },
+          "sub": {
+            "es": "Matrícula de Honor (9,9)",
+            "en": "Highest honors (9.9/10)"
+          },
+          "fecha": {
+            "es": "2025",
+            "en": "2025"
+          },
+          "tecnologias": ["Python", "Django", "APIs REST"],
+          "proyecto": "gamerank"
+        },
+        {
+          "titulo": {
+            "es": "Invernadero",
+            "en": "Greenhouse"
+          },
+          "sub": {
+            "es": "Simulador en C++",
+            "en": "C++ simulator"
+          },
+          "fecha": {
+            "es": "2023",
+            "en": "2023"
+          },
+          "tecnologias": ["C++"],
+          "proyecto": "invernadero"
+        },
+        {
+          "titulo": {
+            "es": "Tactical Battle",
+            "en": "Tactical Battle"
+          },
+          "sub": {
+            "es": "Cliente-servidor en Python",
+            "en": "Client-server in Python"
+          },
+          "fecha": {
+            "es": "2025",
+            "en": "2025"
+          },
+          "tecnologias": ["Python", "Redes"],
+          "proyecto": "tactical-battle"
+        },
+        {
+          "titulo": {
+            "es": "Repo Analyzer",
+            "en": "Repo Analyzer"
+          },
+          "sub": {
+            "es": "Analítica de repositorios de GitHub",
+            "en": "GitHub repository analytics"
+          },
+          "fecha": {
+            "es": "2026",
+            "en": "2026"
+          },
+          "tecnologias": ["Python", "SQL"],
+          "proyecto": "repo-analyzer"
         }
       ]
     }

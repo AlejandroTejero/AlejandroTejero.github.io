@@ -35,12 +35,6 @@
   },
   "trayectoria": {
     "titulo": "Journey",
-    "tipos": {
-      "educacion": "Education",
-      "experiencia": "Experience",
-      "proyecto": "Project",
-      "logro": "Milestone"
-    },
     "ramas": {
       "main": "main",
       "proyectos": "projects",
@@ -76,9 +70,6 @@
     ],
     "carrera": "my degree"
   },
-  "ia": {
-    "titulo": "Skills"
-  },
   "proyectos": {
     "verTodos": "View all projects",
     "titulo": "Projects",
@@ -88,7 +79,6 @@
     "reposIntro": "Course assignments from my degree. Open a folder and pick a repository.",
     "t1": "What I've",
     "t2": "built",
-    "unidad": "projects",
     "arrastrar": "Drag",
     "ver": "View",
     "anterior": "Previous",
@@ -125,7 +115,10 @@
     "titulo": "Contact",
     "escribeme": "Email me",
     "cv": "Download CV",
-    "subir": "Back to top"
+    "subir": "Back to top",
+    "hablamos": "Let’s talk. Write to me",
+    "web": "Site",
+    "encuentrame": "Find me"
   },
   "noEncontrada": {
     "titulo": "Not found",

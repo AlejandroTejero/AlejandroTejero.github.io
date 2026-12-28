@@ -56,8 +56,8 @@ const desc = descripcion ?? textos.meta.descripcion;
   <body>
     {seccion === 'inicio' && <Intro idioma={idioma} />}
     <Navbar idioma={idioma} camino={camino} seccion={seccion} sinContacto={sinContacto} />
-    <main><slot /></main>
-    <Contacto idioma={idioma} enchufe={seccion === 'inicio'} soloPie={sinContacto} />
+    <main class:list={{ levanta: !sinContacto }}><slot /></main>
+    <Contacto idioma={idioma} soloPie={sinContacto} />
     <div class="curtain" id="curtain"></div>
     <script>
       import '../scripts/revelar';
