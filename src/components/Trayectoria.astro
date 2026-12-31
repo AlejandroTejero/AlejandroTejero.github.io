@@ -5,7 +5,7 @@ import Charla from './Charla.astro';
 import { ruta, t, type Idioma } from '../lib/idioma';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
-const { trayectoria, proyectos } = t(idioma);
+const { trayectoria, proyectos, charla } = t(idioma);
 type Rama = keyof typeof trayectoria.ramas;
 const ramas = Object.keys(trayectoria.ramas) as Rama[];
 // Como en git: el hash sale del contenido del hito
@@ -24,24 +24,20 @@ const refs = (h: (typeof hitos)[number]) => (h.refs ?? []).map((r) =>
     </div>
     <div class="log" id="git-log">
       <svg aria-hidden="true"></svg>
-      {hitos.map((h, i) => h.tipo === 'merge' ? (
-        <div class="commit merge" data-r={h.rama} data-une={h.une}>
-          <p class="meta"><span class="hash">{h.hash.slice(0, 7)}</span></p>
-          <p class="msg">Merge branch '{trayectoria.ramas[h.une as Rama]}'</p>
-        </div>
-      ) : (
-        <article class:list={['commit', { abierto: i === 0 }]} data-r={h.rama}>
+      {hitos.map((h, i) => (
+        <article class:list={['commit', { abierto: i === 0 }]} data-r={h.rama} data-une={h.une}>
           <p class="meta">
             <span class="hash">{h.hash.slice(0, 7)}</span>
-            <time>{h.anio}</time>
+            <time datetime={h.fecha.iso}>{h.fecha[idioma]}</time>
             {refs(h).map((r) => <span class:list={['ref', { tag: r.startsWith('tag') }]}>{r}</span>)}
           </p>
-          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`commit-${i}`}><span class="tipo">{h.commit}:</span> {h.titulo![idioma]}<span class="mas" aria-hidden="true"></span></button></h3>
+          <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`commit-${i}`}><span class="tipo">{h.commit}:</span> {h.titulo[idioma]}<span class="mas" aria-hidden="true"></span></button></h3>
           {h.institucion && <p class="org">{h.institucion}</p>}
           <div class="show" id={`commit-${i}`}><div>
-            <p class="cab">commit {h.hash}<br />Author: Alejandro Tejero<br />Date: {h.anio}</p>
-            <ul>{h.detalle![idioma].map((d) => <li>{d}</li>)}</ul>
+            <p class="resumen">{h.resumen[idioma]}</p>
+            <ul>{h.detalle[idioma].map((d) => <li>{d}</li>)}</ul>
             {h.proyecto && <a href={ruta(idioma, `/proyectos/${h.proyecto}/`)}>{proyectos.abrir} →</a>}
+            {h.enlace && <a href={h.enlace} target="_blank" rel="noopener">{charla.ver} →</a>}
           </div></div>
         </article>
       ))}
@@ -72,7 +68,7 @@ const refs = (h: (typeof hitos)[number]) => (h.refs ?? []).map((r) =>
 :global(.js) .commit{opacity:.1;translate:22px 0}
 :global(.js) .commit.visto{opacity:1;translate:0 0}
 :global(.js) .commit.visto.fuera{opacity:.28}
-.commit:not(.merge):hover,.commit.abierto{background:var(--soft);border-color:var(--line)}
+.commit:hover,.commit.abierto{background:var(--soft);border-color:var(--line)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:13px/1.5 "JetBrains Mono",monospace;color:var(--muted)}
 .hash{color:var(--c)}
 .ref{border:1px solid var(--c);color:var(--c);border-radius:7px;padding:0 8px;font-size:12px}
@@ -86,13 +82,11 @@ h3 button:focus-visible{outline:none}h3 button:focus-visible::after{outline:2px 
 .mas{position:absolute;right:22px;top:28px;width:14px;height:14px;background:linear-gradient(var(--muted),var(--muted)) 50%/100% 1.5px no-repeat,linear-gradient(var(--muted),var(--muted)) 50%/1.5px 100% no-repeat;transition:rotate .45s var(--ease)}
 .abierto .mas{rotate:135deg}
 .org{color:var(--muted)}
-.merge .msg{font:15px "JetBrains Mono",monospace;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
-.merge{padding-block:12px}
 .show{display:grid;grid-template-rows:1fr}
 :global(.js) .show{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--ease),visibility .55s}
 :global(.js) .abierto .show{grid-template-rows:1fr;visibility:visible}
 .show>div{overflow:hidden;min-height:0}
-.cab{padding-top:14px;font:12.5px/1.7 "JetBrains Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+.resumen{padding-top:12px;font-size:16px;line-height:1.5}
 .show ul{margin-top:12px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--mark) 11%,transparent)}
 .show li{position:relative;padding:7px 14px 7px 36px;font-size:15px}
 .show li::before{content:"+";position:absolute;left:14px;color:var(--mark);font-family:"JetBrains Mono",monospace}

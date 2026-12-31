@@ -17,7 +17,7 @@ let solo = '';
 function dibujar() {
   const carril = parseFloat(getComputedStyle(git).getPropertyValue('--carril'));
   const x = (r: string) => 9 + orden.indexOf(r) * carril;
-  const y = commits.map((c) => c.offsetTop + (c.classList.contains('merge') ? 22 : 27));
+  const y = commits.map((c) => c.offsetTop + 27);
   const M = x('main');
   alto = log.offsetHeight;
   const trazos = orden.map((r) => {
@@ -26,7 +26,7 @@ function dibujar() {
     if (r === 'main') return `<path data-t="main" d="M${M} ${y[ultimo]}V${y[primero]}" stroke="${color.main}"/>`;
     // sale de main justo debajo de su primer commit…
     let d = `M${M} ${y[ultimo] + 58}C${M} ${y[ultimo] + 26} ${x(r)} ${y[ultimo] + 34} ${x(r)} ${y[ultimo]}V${y[primero]}`;
-    // …y vuelve a main si hay un merge
+    // …y vuelve a main si un commit la une (campo "une" de timeline.json)
     const union = commits.findIndex((c) => c.dataset.une === r);
     if (union >= 0) d += `C${x(r)} ${y[primero] - 40} ${M} ${y[union] + 48} ${M} ${y[union]}`;
     return `<path data-t="${r}" d="${d}" stroke="${color[r]}"/>`;
@@ -34,8 +34,7 @@ function dibujar() {
   svg.setAttribute('width', String(x('trabajo') + 12));
   svg.setAttribute('height', String(alto));
   svg.innerHTML = trazos.join('') + commits.map((c, i) => {
-    const merge = c.classList.contains('merge');
-    return `<circle data-t="${rama(c)}" cx="${x(rama(c))}" cy="${y[i]}" r="${c.classList.contains('abierto') ? 9 : 6.5}" fill="${merge ? 'var(--bg)' : color[rama(c)]}" stroke="${color[rama(c)]}"/>`;
+    return `<circle data-t="${rama(c)}" cx="${x(rama(c))}" cy="${y[i]}" r="${c.classList.contains('abierto') ? 9 : 6.5}" fill="${color[rama(c)]}" stroke="${color[rama(c)]}"/>`;
   }).join('');
   puntos = [...svg.querySelectorAll('circle')].map((el, i) => ({ y: y[i], el }));
   resaltar();
